@@ -727,7 +727,7 @@ function compileSelect(q: Select, parent: Scope | undefined, cx: Ctx, kind: stri
       if (tr) tr.push({ stage: 'having', title: 'Keep groups that pass HAVING', cols: cols.map((c) => c.name), rows: envs.slice(0, 60).map((e) => outF.map((f) => { try { return show(f(e)) } catch { return '…' } })), kept: kept.slice(0, 60), count: kept.filter(Boolean).length })
       envs = envs.filter((_, i) => kept[i])
     }
-    if (wins.length) { for (const e of envs) e.win = []; wins.forEach((w, i) => windowed(w, envs, i)) }
+    if (wins.length) { for (const e of envs) e.win = []; let sorted: Env[] | undefined; wins.forEach((w, i) => { const o = windowed(w, envs, i); if (w.part.length || w.order.length) sorted = o }); if (sorted && !orderF.length) envs = sorted }
     for (const e of envs) e.out = outF.map((f) => f(e))
     const snap = (stage: string, title: string, list: Env[], kept?: boolean[]) => tr?.push({ stage, title, cols: cols.map((c) => c.name), rows: list.slice(0, 60).map((e) => e.out!.map(show)), kept: kept?.slice(0, 60), count: kept ? kept.filter(Boolean).length : list.length })
     snap('select', wins.length ? 'Work out the columns, including window functions' : 'Work out the columns you asked for', envs)
@@ -827,9 +827,10 @@ function checkGrouping(q: Select, sc: Scope, refs: RefUse[], groupRefs: RefUse[]
   throw new SqlError(1055, '42000', `Expression #${bad.item} of SELECT list is not in GROUP BY clause and contains nonaggregated column '${name}' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by`)
 }
 
-function windowed(w: WinSpec, envs: Env[], at: number) {
-  const parts = new Map<string, { e: Env; k: Val[] }[]>()
-  for (const e of envs) { const k = w.part.map((f) => keyOf(f(e))).join('\u0001'); const x = { e, k: w.order.map((o) => o.f(e)) }; const p = parts.get(k); if (p) p.push(x); else parts.set(k, [x]) }
+/** Fills in one window function and returns the rows in the order the window sorted them, which is how MySQL hands them back. */
+function windowed(w: WinSpec, envs: Env[], at: number): Env[] {
+  const parts = new Map<string, { e: Env; k: Val[] }[]>(), heads = new Map<string, Val[]>()
+  for (const e of envs) { const pv = w.part.map((f) => f(e)), k = pv.map(keyOf).join('\u0001'); if (!heads.has(k)) heads.set(k, pv); const x = { e, k: w.order.map((o) => o.f(e)) }; const p = parts.get(k); if (p) p.push(x); else parts.set(k, [x]) }
   for (const p of parts.values()) {
     if (w.order.length) p.sort((a, b) => sortBy(a.k, b.k, w.order))
     const n = p.length, same = (a: number, b: number) => !w.order.length || sortBy(p[a]!.k, p[b]!.k, w.order) === 0
@@ -865,6 +866,7 @@ function windowed(w: WinSpec, envs: Env[], at: number) {
       e.win![at] = v
     }
   }
+  return [...parts].sort((a, b) => sortBy(heads.get(a[0])!, heads.get(b[0])!, w.part.map(() => ({ desc: false })))).flatMap(([, p]) => p.map((x) => x.e))
 }
 
 const KEYLEN: Record<string, number> = { INT: 4, BIGINT: 8, SMALLINT: 2, TINYINT: 1, MEDIUMINT: 3, DATE: 3, DATETIME: 5, TIMESTAMP: 4, TIME: 3, YEAR: 1, DOUBLE: 8, FLOAT: 4, ENUM: 1 }

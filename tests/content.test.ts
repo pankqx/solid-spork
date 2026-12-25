@@ -26,7 +26,7 @@ function runBlocks(l: Lesson, blocks: Block[], chain = false) {
       const r = fresh.run(b.code) as any[], last = r.at(-1), right = b.opts.find((o) => o.right)!
       const said = Number(/^\d+/.exec(right.raw)?.[0])
       if (right.verify === 'rows') expect(last.k === 'docs' ? last.docs.length : last.rows?.length, `${b.q}\n${b.code}`).toBe(said)
-      else if (right.verify === 'value') { const v = last.k === 'rows' ? show(last.rows[0][0]) : last.k === 'docs' ? mshow(last.docs[0]) : mshow(last.v); expect(right.raw.replace(/`/g, '')).toBe(v) }
+      else if (right.verify === 'value') { const v = last.k === 'rows' ? show(last.rows[0][0]) ?? 'NULL' : last.k === 'docs' ? mshow(last.docs[0]) : mshow(last.v); expect(right.raw.replace(/`/g, '')).toBe(v) }
       else if (!err(r) && b.opts.every((o) => /^\d+( rows?| documents?)?$/.test(o.raw))) throw new Error(`mark the right choice with *rows or *value: ${b.q}`)
       if (err(r) && !/error|refuse|fail|unknown|no,|not|stop|reject|undo|deadlock|cancel/i.test(right.raw)) throw new Error(`prediction code fails: ${err(r).msg}\n${b.code}`)
     }

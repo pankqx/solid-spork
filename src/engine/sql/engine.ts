@@ -680,6 +680,7 @@ export class Session {
         const zero: Val = c.notNull && !c.def ? (INTS[c.type.name] || ['DECIMAL', 'DOUBLE', 'FLOAT'].includes(c.type.name) ? 0 : c.type.vals ? c.type.vals[0]! : ['DATE', 'DATETIME', 'TIMESTAMP'].includes(c.type.name) ? null : '') : null
         this.rewrite(t, (d, n) => { const x = [...d]; x.splice(at, 0, c.auto ? n : c.def ? coerce(compile(c.def, undefined, cx)(EMPTY), c, n) : zero === null ? null : coerce(zero, c, n)); if (c.gen) x[at] = coerce(compile(c.gen, this.rowScope(t), cx)({ r: [x] }), c, n); return x })
         if (c.auto) t.auto = t.rows.size + 1
+        if (c.gen) touched = t.rows.size
         this.reindex(t)
         this.addDefs(t, [{ k: 'col', col: o.col }])
       } else if (o.k === 'dropCol') {
