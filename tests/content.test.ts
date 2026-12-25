@@ -23,7 +23,7 @@ function runBlocks(l: Lesson, blocks: Block[], chain = false) {
     if (b.k === 'run') { const e = err(s.run(b.code)); if (b.error) expect(e, `should fail: ${b.code}`).toBeTruthy(); else expect(e && `${e.code ?? e.type} ${e.msg}`, b.code).toBeUndefined() }
     if (b.k === 'predict' && b.code) {
       const fresh = mongo ? openMongo(l.world as MongoWorldName, l.setup) : openWorld(l.world as WorldName, l.setup).session()
-      const r = fresh.run(b.code) as any[], last = r.at(-1), right = b.opts.find((o) => o.right)!
+      const r = fresh.run(b.code) as any[], last = r.findLast((x) => ['rows', 'docs', 'value'].includes(x.k)) ?? r.at(-1), right = b.opts.find((o) => o.right)!
       const said = Number(/^\d+/.exec(right.raw)?.[0])
       if (right.verify === 'rows') expect(last.k === 'docs' ? last.docs.length : last.rows?.length, `${b.q}\n${b.code}`).toBe(said)
       else if (right.verify === 'value') { const v = last.k === 'rows' ? show(last.rows[0][0]) ?? 'NULL' : last.k === 'docs' ? mshow(last.docs[0]) : mshow(last.v); expect(right.raw.replace(/`/g, '')).toBe(v) }

@@ -373,7 +373,7 @@ export class Session {
       if (into) {
         if (rows.length > 1) throw new SqlError(1172, '42000', 'Result consisted of more than one row')
         if (rows.length) into.forEach((n, i) => this.assign(n, rows[0]![i]!, frame)); else if (frame) this.notFound(frame)
-        if (!frame) this.ok(raw, rows.length)
+        if (frame) this.rowCount = rows.length; else this.ok(raw, rows.length)
         return
       }
       this.rows(c.cols.map((x) => x.name), rows, raw, cx.stats)

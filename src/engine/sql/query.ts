@@ -551,6 +551,7 @@ function choose(t: Table, i: number, conds: Expr[], info: Map<Expr, { srcs: Set<
   const quietConst = (f: Fn) => { try { return f(EMPTY) } catch { return undefined } }
   let best: Path | undefined
   const possible = new Set<Index>()
+  const covering = (ix: Index) => !!sc.refs && ix !== t.clustered && [...new Set((sc as Scope & { need?: Map<number, Set<number>> }).need?.get(i) ?? [])].every((c) => ix.at.includes(c) || !!t.clustered?.at.includes(c))
   for (const ix of t.indexes) {
     const p: Path = { type: 'ref', index: ix, eq: [], est: total, possible: [], ref: [], used: new Set() }
     let constant = true
@@ -586,13 +587,12 @@ function choose(t: Table, i: number, conds: Expr[], info: Map<Expr, { srcs: Set<
       if (p.points && p.points.length === 1) { p.type = ix.unique && ix.at.length === 1 ? 'const' : 'ref'; p.eq = p.points; p.ref = ['const']; p.points = undefined }
       else if (p.lo || p.hi || p.points) p.type = 'range'
     }
-    const rank = (x: Path) => (x.type === 'const' || x.type === 'eq_ref' ? 0 : x.est + (x.index!.primary ? 0 : 0.5) + (x.type === 'range' ? 0.2 : 0) - x.used.size * 0.05)
+    const rank = (x: Path) => (x.type === 'const' || x.type === 'eq_ref' ? 0 : x.est + (x.index!.primary ? 0 : 0.5) + (x.type === 'range' ? 0.2 : 0) - x.used.size * 0.05 - (covering(x.index!) ? 0.3 : 0))
     if (!best || rank(p) < rank(best)) best = p
   }
-  const covering = (ix: Index) => !!sc.refs && ix !== t.clustered && [...new Set((sc as Scope & { need?: Map<number, Set<number>> }).need?.get(i) ?? [])].every((c) => ix.at.includes(c) || !!t.clustered?.at.includes(c))
   let path = best ?? none
   // Reading most of a table through a secondary index costs more than reading the table itself.
-  if (best && !['const', 'eq_ref'].includes(best.type) && !best.index!.primary && total > 12 && best.est > total * (best.type === 'range' ? 0.3 : 0.6) && !covering(best.index!)) path = none
+  if (best && !['const', 'eq_ref'].includes(best.type) && !best.index!.primary && total > 12 && best.type === 'range' && best.est > total * 0.3 && !covering(best.index!)) path = none
   path = { ...path, possible: [...possible] }
   if (path.type === 'ALL') for (const e of conds) {
     // a = 1 OR b = 2 can use one index per side and merge the answers.
