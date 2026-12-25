@@ -793,6 +793,7 @@ function traceGroups(cx: Ctx, groups: Env[][], names: string[], srcs: Src[]) {
 function typeOf(e: Expr, sc: Scope): Type | undefined {
   if (e.k === 'fn') { if (e.f === 'COUNT') return { name: 'BIGINT' }; if (['MIN', 'MAX', 'COALESCE', 'IFNULL', 'LAG', 'LEAD'].includes(e.f) && e.args[0]?.k === 'col') { const l = locate(e.args[0], sc); return l && sc.srcs[l[0]]!.cols[l[1]]!.type } if (['CONCAT', 'UPPER', 'LOWER', 'GROUP_CONCAT', 'SUBSTRING', 'LEFT', 'DATE_FORMAT', 'MONTHNAME', 'DAYNAME'].includes(e.f)) return { name: 'VARCHAR', a: 255 } }
   if (e.k === 'lit' && typeof e.v === 'string') return { name: 'VARCHAR', a: Math.max(1, e.v.length) }
+  if (e.k === 'bin' || (e.k === 'fn' && ['SUM', 'AVG', 'ROUND'].includes(e.f))) { const b = scaleOf(e, sc); if (b) return { name: 'DECIMAL', a: Math.min(65, b + 26), b } }
   return undefined
 }
 const aliasTarget = (e: Expr & { k: 'col' }, q: Select): Expr => (e.t ? e : q.items.find((i) => i.as?.toLowerCase() === e.c.toLowerCase())?.e ?? e)

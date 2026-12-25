@@ -57,3 +57,7 @@ describe('problems', () => {
 })
 describe('projects', () => { for (const p of readProjects() as { path: string; title: string }[]) test(p.title, () => { const x = read(p.path); runBlocks(x, x.blocks, true); expect(x.blocks.filter((b): b is Task => b.k === 'task').length).toBeGreaterThan(3) }) })
 test('interview deck has unique questions', () => { const d = readDeck() as { q: string }[]; expect(new Set(d.map((x) => x.q)).size).toBe(d.length) })
+test('every phrase in the phrasebook runs in both engines', async () => {
+  const { PHRASES } = await import('@/content/phrasebook')
+  for (const g of PHRASES) for (const [what, sql, js] of g.rows) { expect(err(openWorld('shop').session().run(sql)), what).toBeUndefined(); expect(err(openMongo('bazaar').run(js)), what).toBeUndefined() }
+})

@@ -287,6 +287,8 @@ export class Shell {
     if (n.rest === 'collections' || n.rest === 'tables') return [...this.db.colls.keys()].sort().join('\n')
     throw new MongoError('MongoshInvalidInputError', `'${n.rest}' is not a valid argument for "show".`)
   }
+  /** The statements of a script, one string each. */
+  split(src: string): string[] { return new P(src).program().map((x) => x.src) }
   /** Read one statement as "collection, then these calls". Used to run the same thing on a real server. */
   calls(src: string): { coll: string; steps: { m: string; a: any[] }[] } | null {
     const n = new P(src).program()[0]?.n

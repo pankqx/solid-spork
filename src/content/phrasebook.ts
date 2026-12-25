@@ -1,1 +1,43 @@
-export const PHRASES: { title: string; rows: [string, string, string][] }[] = []
+/** The same thought in SQL and in the MongoDB shell. Tests run every pair against the shop and bazaar data. */
+export const PHRASES: { title: string; rows: [string, string, string][] }[] = [
+  { title: 'Reading', rows: [
+    ['Everything', 'SELECT * FROM products;', 'db.products.find()'],
+    ['Some columns', 'SELECT name, price FROM products;', 'db.products.find({}, { _id: 0, name: 1, price: 1 })'],
+    ['One condition', "SELECT * FROM products WHERE category = 'home';", "db.products.find({ category: 'home' })"],
+    ['And', "SELECT * FROM products WHERE category = 'home' AND price < 500;", "db.products.find({ category: 'home', price: { $lt: 500 } })"],
+    ['Or', "SELECT * FROM products WHERE price < 100 OR stock = 0;", 'db.products.find({ $or: [{ price: { $lt: 100 } }, { stock: 0 }] })'],
+    ['One of a list', "SELECT * FROM products WHERE category IN ('home', 'kitchen');", "db.products.find({ category: { $in: ['home', 'kitchen'] } })"],
+    ['A range', 'SELECT * FROM products WHERE price BETWEEN 100 AND 500;', 'db.products.find({ price: { $gte: 100, $lte: 500 } })'],
+    ['Missing value', 'SELECT * FROM customers WHERE email IS NULL;', 'db.users.find({ email: null })'],
+    ['Starts with', "SELECT * FROM products WHERE name LIKE 'C%';", 'db.products.find({ name: /^C/ })'],
+    ['Sort and take the first', 'SELECT * FROM products ORDER BY price DESC LIMIT 3;', 'db.products.find().sort({ price: -1 }).limit(3)'],
+    ['Different values', 'SELECT DISTINCT category FROM products;', "db.products.distinct('category')"],
+    ['How many', 'SELECT COUNT(*) FROM products WHERE stock > 0;', 'db.products.countDocuments({ stock: { $gt: 0 } })'],
+  ] },
+  { title: 'Grouping and joining', rows: [
+    ['Count per group', 'SELECT category, COUNT(*) AS n FROM products GROUP BY category;', "db.products.aggregate([{ $group: { _id: '$category', n: { $sum: 1 } } }])"],
+    ['Total and average', 'SELECT SUM(stock), AVG(price) FROM products;', "db.products.aggregate([{ $group: { _id: null, stock: { $sum: '$stock' }, price: { $avg: '$price' } } }])"],
+    ['Filter the groups', 'SELECT category, COUNT(*) AS n FROM products\nGROUP BY category HAVING n > 1;', "db.products.aggregate([\n  { $group: { _id: '$category', n: { $sum: 1 } } },\n  { $match: { n: { $gt: 1 } } }\n])"],
+    ['Join', 'SELECT o.id, c.name FROM orders o\nLEFT JOIN customers c ON c.id = o.customer_id;', "db.orders.aggregate([\n  { $lookup: { from: 'users', localField: 'user', foreignField: '_id', as: 'who' } },\n  { $project: { name: { $first: '$who.name' } } }\n])"],
+    ['Has no match', 'SELECT p.name FROM products p\nLEFT JOIN order_items i ON i.product_id = p.id\nWHERE i.order_id IS NULL;', "db.products.aggregate([\n  { $lookup: { from: 'orders', localField: '_id', foreignField: 'items.product', as: 'sold' } },\n  { $match: { sold: { $size: 0 } } },\n  { $project: { name: 1 } }\n])"],
+    ['Rank in a group', 'SELECT name, category,\n  RANK() OVER (PARTITION BY category ORDER BY price DESC) AS place\nFROM products;', "db.products.aggregate([\n  { $setWindowFields: { partitionBy: '$category', sortBy: { price: -1 },\n      output: { place: { $rank: {} } } } },\n  { $project: { name: 1, category: 1, place: 1 } }\n])"],
+    ['If and else', "SELECT name, IF(stock > 0, 'yes', 'no') AS available FROM products;", "db.products.aggregate([{ $project: { name: 1, available: { $cond: [{ $gt: ['$stock', 0] }, 'yes', 'no'] } } }])"],
+  ] },
+  { title: 'Changing', rows: [
+    ['Add one', "INSERT INTO products (name, category, price, stock)\nVALUES ('Brass bell', 'home', 340, 7);", "db.products.insertOne({ name: 'Brass bell', category: 'home', price: 340, stock: 7 })"],
+    ['Change one', 'UPDATE products SET price = 99 WHERE id = 7;', 'db.products.updateOne({ _id: 7 }, { $set: { price: 99 } })'],
+    ['Add to a number', 'UPDATE products SET stock = stock - 1 WHERE id = 1 AND stock > 0;', 'db.products.updateOne({ _id: 1, stock: { $gt: 0 } }, { $inc: { stock: -1 } })'],
+    ['Insert or update', 'INSERT INTO products (id, name, category, price, stock)\nVALUES (7, \'Jaggery\', \'grocery\', 95, 10)\nON DUPLICATE KEY UPDATE stock = 10;', "db.products.updateOne({ _id: 7 }, { $set: { stock: 10 } }, { upsert: true })"],
+    ['Remove', 'DELETE FROM order_items WHERE qty > 4;', "db.orders.deleteMany({ status: 'cancelled' })"],
+    ['All or nothing', 'START TRANSACTION;\nUPDATE products SET stock = 0 WHERE id = 1;\nCOMMIT;', 'const s = db.getMongo().startSession()\ns.startTransaction()\ndb.products.updateOne({ _id: 1 }, { $set: { stock: 0 } })\ns.commitTransaction()'],
+  ] },
+  { title: 'Shape and speed', rows: [
+    ['Create', 'CREATE TABLE notes (id INT PRIMARY KEY AUTO_INCREMENT, body TEXT NOT NULL);', "db.createCollection('notes', { validator: { $jsonSchema: { required: ['body'] } } })"],
+    ['Add a column or field', 'ALTER TABLE products ADD COLUMN colour VARCHAR(20);', "db.products.updateMany({}, { $set: { colour: null } })"],
+    ['Index', 'CREATE INDEX by_cat ON products (category, price);', 'db.products.createIndex({ category: 1, price: 1 })'],
+    ['Unique', 'CREATE UNIQUE INDEX one_name ON products (name);', 'db.products.createIndex({ name: 1 }, { unique: true })'],
+    ['See the plan', "EXPLAIN SELECT * FROM products WHERE category = 'home';", "db.products.find({ category: 'home' }).explain('executionStats')"],
+    ['What is here?', 'SHOW TABLES;', 'show collections'],
+    ['Throw it away', 'DROP TABLE order_items;', 'db.orders.drop()'],
+  ] },
+]

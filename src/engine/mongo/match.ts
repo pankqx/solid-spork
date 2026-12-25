@@ -136,6 +136,8 @@ export function applyUpdate(doc: Doc, upd: Doc, o: UpdateOpts = {}): Doc {
   const ops = Object.keys(upd)
   if (!ops.length) return out
   const touched: string[] = []
+  // The server works through the paths in alphabetical order, which decides where new fields end up.
+  const work: { op: string; path: string; arg: any }[] = []
   const filters = new Map<string, Test>()
   for (const f of o.arrayFilters ?? []) { const id = Object.keys(f)[0]!.replace(/^\$(and|or)$/, '').split('.')[0]!; const name = id || Object.keys(Object.values(f)[0][0])[0]!.split('.')[0]!; filters.set(name, (x) => matcher(f)({ [name]: x })) }
   /** Turn a path with $, $[] or $[name] into real paths. */
@@ -159,9 +161,11 @@ export function applyUpdate(doc: Doc, upd: Doc, o: UpdateOpts = {}): Doc {
       const clash = touched.find((t) => t === path || t.startsWith(path + '.') || path.startsWith(t + '.'))
       if (clash) throw new MongoError('MongoServerError', `Updating the path '${path}' would create a conflict at '${clash.length < path.length ? clash : path}'`, 40)
       touched.push(path)
-      for (const p of expand(path)) one(op, p, arg, path)
+      work.push({ op, path, arg })
     }
   }
+  work.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0))
+  for (const { op, path, arg } of work) for (const p of expand(path)) one(op, p, arg, path)
   if (doc._id !== undefined && !equal(out._id, doc._id)) throw new MongoError('MongoServerError', "Performing an update on the path '_id' would modify the immutable field '_id'", 66)
   return out
   function one(op: string, p: string[], arg: any, name: string) {
