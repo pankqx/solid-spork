@@ -10,10 +10,11 @@ import { keyOf as mKey, show as mShow } from '@/engine/mongo/values'
 export interface Verdict { ok: boolean; why: string }
 type Run = Pick<Task, 'answer' | 'must' | 'ban' | 'also'>
 
+const said = (re: string) => re.replace(/\\[bs][*+]?/g, ' ').replace(/\|/g, ' or ').replace(/\\(.)/g, '$1').replace(/\s+/g, ' ').trim()
 const words = (t: Run, src: string): Verdict | undefined => {
   const plain = src.replace(/--.*$/gm, ' ').replace(/\/\*[\s\S]*?\*\//g, ' ')
-  for (const m of t.must ?? []) if (!new RegExp(m, 'i').test(plain)) return { ok: false, why: `The result may be right, but this task asks you to use ${m.replace(/\\[bs][*+]?/g, ' ').trim()}.` }
-  for (const m of t.ban ?? []) if (new RegExp(m, 'i').test(plain)) return { ok: false, why: `Try it without ${m.replace(/\\[bs][*+]?/g, ' ').trim()}.` }
+  for (const m of t.must ?? []) if (!new RegExp(m, 'i').test(plain)) return { ok: false, why: `The result may be right, but this task asks you to use ${said(m)}.` }
+  for (const m of t.ban ?? []) if (new RegExp(m, 'i').test(plain)) return { ok: false, why: `Try it without ${said(m)}.` }
 }
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`
 

@@ -1,6 +1,6 @@
 // Aggregation expressions: everything that can stand where a value is expected in a pipeline.
 import { dateFormat } from '../sql/funcs'
-import { clone, compare, Decimal, type Doc, equal, getPath, isDoc, isNum, keyOf, MongoError, num, ObjectId, show, typeName } from './values'
+import { clone, compare, Decimal, type Doc, equal, getPath, isDoc, isNum, keyOf, MongoError, num, ObjectId, show, typeName, regExp } from './values'
 
 export type Vars = { [k: string]: any }
 const nil = (v: any) => v === null || v === undefined
@@ -73,7 +73,7 @@ function operate(op: string, arg: any, doc: Doc, vars: Vars): any {
     case '$trim': case '$ltrim': case '$rtrim': { const v = ev(arg.input); if (nil(v)) return null; const c = (arg.chars ?? ' \t\n').replace(/[\]\\^-]/g, '\\$&'); return v.replace(new RegExp(op === '$rtrim' ? `[${c}]+$` : op === '$ltrim' ? `^[${c}]+` : `^[${c}]+|[${c}]+$`, 'g'), '') }
     case '$indexOfCP': { const [s, x] = list(); return nil(s) ? null : s.indexOf(x) }
     case '$replaceAll': case '$replaceOne': { const v = ev(arg.input), f = ev(arg.find), r = ev(arg.replacement); return nil(v) || nil(f) || nil(r) ? null : op === '$replaceAll' ? v.split(f).join(r) : v.replace(f, r) }
-    case '$regexMatch': { const v = ev(arg.input); if (nil(v)) return false; const r = ev(arg.regex); return new RegExp(r instanceof RegExp ? r.source : r, arg.options ?? (r instanceof RegExp ? r.flags : '')).test(v) }
+    case '$regexMatch': { const v = ev(arg.input); if (nil(v)) return false; const r = ev(arg.regex); return regExp(r instanceof RegExp ? r.source : r, arg.options ?? (r instanceof RegExp ? r.flags : '')).test(v) }
     case '$strcasecmp': { const [a, b] = list(); return Math.sign(compare(String(a ?? '').toUpperCase(), String(b ?? '').toUpperCase())) }
     // arrays
     case '$size': { const v = one(); if (!Array.isArray(v)) throw fail(`The argument to $size must be an array, but was of type: ${typeName(v)}`, 17124); return v.length }

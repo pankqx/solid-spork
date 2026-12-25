@@ -1,4 +1,5 @@
 // The built-in functions. `nn` functions return NULL when any argument is NULL, like almost all of MySQL's.
+import { tooSlow } from '../regex'
 import { arith, cmp, Dec, Flt, isExact, Js, type Json, keyOf, parseClock, parseTime, scalarJson, show, SqlError, sortKeys, Tm, toDec, toNum, toTm, type Val } from './values'
 
 export interface FnCtx { now: () => number; insertId: number; db: string; rowCount: number; conn: number }
@@ -151,7 +152,9 @@ const clock: F = (_, c) => new Tm('time', Math.floor((c.now() % DAY) / 1000) * 1
 const len = (s: string) => [...s].length
 const sub = nn((a) => { const s = [...str(a[0]!)], p = toNum(a[1]!), n = a.length > 2 ? toNum(a[2]!) : Infinity; if (p === 0 || n <= 0) return ''; const from = p > 0 ? p - 1 : s.length + p; return from < 0 ? '' : s.slice(from, from + n).join('') })
 const extreme = (sign: number): F => nn((a) => { let best = a[0]!; for (const x of a) if (cmp(x!, best!) * sign > 0) best = x!; const s = Math.max(...a.map((x) => (x instanceof Dec ? x.s : 0))); return s && isExact(best) ? toDec(best).round(s) : best })
-const rx = (p: Val) => { try { return new RegExp(str(p), 'iu') } catch { throw new SqlError(3692, 'HY000', 'Incorrect description of a {min,max} interval, or another mistake in the regular expression.') } }
+/** Like max_allowed_packet: a longer text becomes NULL. */
+const fits = (n: number) => n <= 4_194_304
+const rx = (p: Val) => { if (tooSlow(str(p) ?? '')) throw new SqlError(3699, 'HY000', 'Timeout exceeded in regular expression match.'); try { return new RegExp(str(p), 'iu') } catch { throw new SqlError(3692, 'HY000', 'Incorrect description of a {min,max} interval, or another mistake in the regular expression.') } }
 
 export const FUNCS: Record<string, F> = {
   COALESCE: (a) => a.find((x) => x !== null) ?? null,
@@ -167,8 +170,8 @@ export const FUNCS: Record<string, F> = {
   TRIM: nn((a, _c, u) => { const c = a[1] === undefined ? ' ' : str(a[1]!); let s = str(a[0]!); if (!c) return s; if (u !== 'TRAILING') while (s.startsWith(c)) s = s.slice(c.length); if (u !== 'LEADING') while (s.endsWith(c)) s = s.slice(0, -c.length); return s }),
   LTRIM: nn((a) => str(a[0]!).replace(/^ +/, '')), RTRIM: nn((a) => str(a[0]!).replace(/ +$/, '')),
   REPLACE: nn((a) => (str(a[1]!) === '' ? str(a[0]!) : str(a[0]!).split(str(a[1]!)).join(str(a[2]!)))),
-  REVERSE: nn((a) => [...str(a[0]!)].reverse().join('')), REPEAT: nn((a) => str(a[0]!).repeat(Math.max(0, toNum(a[1]!)))), SPACE: nn((a) => ' '.repeat(Math.max(0, toNum(a[0]!)))),
-  LPAD: nn((a) => { const n = toNum(a[1]!), s = str(a[0]!); return s.length >= n ? s.slice(0, n) : s.padStart(n, str(a[2] ?? ' ')) }), RPAD: nn((a) => { const n = toNum(a[1]!), s = str(a[0]!); return s.length >= n ? s.slice(0, n) : s.padEnd(n, str(a[2] ?? ' ')) }),
+  REVERSE: nn((a) => [...str(a[0]!)].reverse().join('')), REPEAT: nn((a) => { const s = str(a[0]!), n = Math.max(0, toNum(a[1]!)); return fits(s.length * n) ? s.repeat(n) : null }), SPACE: nn((a) => { const n = Math.max(0, toNum(a[0]!)); return fits(n) ? ' '.repeat(n) : null }),
+  LPAD: nn((a) => { const n = toNum(a[1]!), s = str(a[0]!); return n < 0 || !fits(n) ? null : s.length >= n ? s.slice(0, n) : s.padStart(n, str(a[2] ?? ' ')) }), RPAD: nn((a) => { const n = toNum(a[1]!), s = str(a[0]!); return n < 0 || !fits(n) ? null : s.length >= n ? s.slice(0, n) : s.padEnd(n, str(a[2] ?? ' ')) }),
   LOCATE: nn((a) => str(a[1]!).toLowerCase().indexOf(str(a[0]!).toLowerCase(), a[2] === undefined ? 0 : toNum(a[2]!) - 1) + 1), INSTR: nn((a) => str(a[0]!).toLowerCase().indexOf(str(a[1]!).toLowerCase()) + 1),
   SUBSTRING_INDEX: nn((a) => { const p = str(a[0]!).split(str(a[1]!)), n = toNum(a[2]!); return n >= 0 ? p.slice(0, n).join(str(a[1]!)) : p.slice(n).join(str(a[1]!)) }),
   FORMAT: nn((a) => { const d = toNum(a[1]!); return commas(isExact(a[0]!) ? toDec(a[0]!).round(d).toString() : toNum(a[0]!).toFixed(d)) }),

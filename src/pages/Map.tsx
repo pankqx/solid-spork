@@ -12,12 +12,12 @@ export default function CourseMap() {
       <div className="wide"><h1>The well</h1><p className="lede">Thirteen levels, {total} steps. Start at the top, or go straight to what you need.</p>{next && <div className="row"><Link className="btn" to={`/step/${next.k}`}>{done ? 'Carry on: ' : 'Begin: '}{next.s.title}</Link></div>}</div>
       <div className="map">
         {course.map((l) => {
-          const n = l.steps.filter((s) => p.steps[key(l, s)]).length, up = l.n % 2 === 0
+          const n = l.steps.filter((s) => p.steps[key(l, s)]).length, up = l.n % 2 === 0, k = l.steps.length, row = k > 10 ? 4 : k > 5 ? Math.ceil(k / 2) : k
           return (
             <section key={l.slug} id={l.slug} className="level" style={levelStyle(l.n)} aria-labelledby={`h-${l.slug}`}>
               <div className="inner">
                 <div className="what"><div className="no num">Level {l.n}{n ? `, ${n} of ${l.steps.length} done` : ''}</div><h2 id={`h-${l.slug}`}>{l.title}</h2><p>{l.about}</p></div>
-                <ol className={`flight${up ? ' up' : ''}`} style={{ '--k': l.steps.length } as never}>{l.steps.map((s, i) => { const k = key(l, s), d = !!p.steps[k]; return <li key={k}><Link to={`/step/${k}`} className={d ? 'done' : next?.k === k ? 'next' : ''} style={{ '--i': i } as never} lang="en">{s.title}<small>{d ? 'Done' : next?.k === k ? 'You are here' : `${s.minutes} min`}</small></Link></li> })}</ol>
+                <ol className={`flight${up ? ' up' : ''}`} style={{ '--r': row } as never}>{l.steps.map((s, i) => { const at = key(l, s), d = !!p.steps[at]; return <li key={at}><Link to={`/step/${at}`} className={d ? 'done' : next?.k === at ? 'next' : ''} style={{ '--i': i, '--j': i % row } as never} lang="en">{s.title}<small>{d ? 'Done' : next?.k === at ? 'You are here' : `${s.minutes} min`}</small></Link></li> })}</ol>
               </div>
             </section>
           )

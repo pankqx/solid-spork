@@ -36,7 +36,7 @@ function Open({ k, i, l }: { k: string; i: number; l: Lesson }) {
   return (
     <div className={`lesson${panel ? '' : ' solo'}`}>
       <article>
-        <div className="crumb"><Link to={`/map#${level.slug}`}>Level {level.n}: {level.title}</Link><nav className="treads" aria-label="Steps in this level">{level.steps.map((x) => { const kk = key(level, x); return <Link key={kk} to={`/step/${kk}`} title={x.title} aria-label={x.title} aria-current={kk === k ? 'step' : undefined} className={kk === k ? 'now' : p.steps[kk] ? 'done' : ''} style={{ height: 10 + level.steps.indexOf(x) * 2 }} /> })}</nav></div>
+        <div className="crumb"><Link to={`/map#${level.slug}`}>Level {level.n}: {level.title}</Link><nav className="treads" aria-label="Steps in this level">{level.steps.map((x) => { const kk = key(level, x); return <Link key={kk} to={`/step/${kk}`} title={x.title} aria-label={x.title} aria-current={kk === k ? 'step' : undefined} className={kk === k ? 'now' : p.steps[kk] ? 'done' : ''} style={{ '--h': `${8 + level.steps.indexOf(x) * 1.6}px` } as never} /> })}</nav></div>
         <h1>{l.title}</h1>
         {l.blurb && <p className="lede">{l.blurb}</p>}
         <Active.Provider value={mark}><Blocks blocks={l.blocks} lab={live ? lab : null} world={l.world} setup={l.setup} db={l.db} lesson={k} /></Active.Provider>

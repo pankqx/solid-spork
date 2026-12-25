@@ -20,7 +20,7 @@ export function paint(code: string, lang: string): ReactNode[] {
   out.push(code.slice(at))
   return out
 }
-export const Code = memo(({ code, lang }: { code: string; lang: string }) => <pre className="codeblock" tabIndex={0}><code>{paint(code, lang)}</code></pre>)
+export const Code = memo(({ code, lang }: { code: string; lang: string }) => <pre className={lang === 'text' ? 'codeblock text' : 'codeblock'} tabIndex={0}><code>{paint(code, lang)}</code></pre>)
 
 /** A light code editor: a real textarea over coloured text, so phones, screen readers and undo all just work. */
 export function Editor({ value, onChange, onRun, lang, label, min = 2 }: { value: string; onChange: (v: string) => void; onRun?: () => void; lang: 'sql' | 'js'; label: string; min?: number }) {

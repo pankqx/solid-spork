@@ -1,0 +1,12 @@
+name: Check
+
+# Runs on every pull request, so a broken lesson never reaches main.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/tests.yml

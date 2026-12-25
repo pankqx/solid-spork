@@ -17,8 +17,8 @@ export const Icon = ({ name, size = 20 }: { name: string; size?: number }) => <s
 /** Colours of the thirteen levels, from the sunlit rim down to the water. */
 const STOPS: [number, [number, number, number]][] = [[0, [240, 196, 188]], [3, [221, 146, 153]], [6, [167, 76, 115]], [9, [96, 37, 82]], [12, [44, 16, 46]]]
 export function depthColor(n: number): string { let i = 0; while (i < STOPS.length - 2 && n > STOPS[i + 1]![0]) i++; const [a, x] = STOPS[i]!, [b, y] = STOPS[i + 1]!, t = Math.min(1, Math.max(0, (n - a) / (b - a))); return `rgb(${x.map((v, k) => Math.round(v + (y[k]! - v) * t)).join(' ')})` }
-export const depthInk = (n: number) => (n <= 4 ? '#2b0f24' : '#fdeeec')
-export const levelStyle = (n: number) => ({ '--n': n, '--d': depthColor(n - 1), '--on': depthInk(n - 1) }) as CSSProperties
+/** Level 6 is where the shade begins: the colour jumps a little there, so that text is readable on every level. */
+export const levelStyle = (n: number) => ({ '--n': n, '--d': depthColor(n <= 5 ? (n - 1) * 0.95 : 7 + ((n - 6) * 5) / 7), '--on': n <= 5 ? '#2b0f24' : '#fdeeec' }) as CSSProperties
 
 /** The well seen from straight above: rings of paired stairs, darker toward the water. `wet` rings are under water. */
 export function WellPlan({ rings = 9, wet = 1, className }: { rings?: number; wet?: number; className?: string }) {

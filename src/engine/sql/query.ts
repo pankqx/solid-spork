@@ -1,5 +1,6 @@
 // Compiles a query tree into closures and runs it. The order of work is the order this course teaches:
 // FROM and JOIN, WHERE, GROUP BY, HAVING, window functions, SELECT, DISTINCT, ORDER BY, LIMIT.
+import { tooSlow } from '../regex'
 import { addInterval, AGGS, aggregate, castTo, FUNCS, type FnCtx, toJson } from './funcs'
 import type { Expr, From, Order, Query, Select, SetOp, Type, Win } from './parser'
 import { type Index, rowOf, type Row, type Table } from './storage'
@@ -103,13 +104,13 @@ export function compile(e: Expr, sc: Scope | undefined, cx: Ctx, clause = 'field
       case 'between': { const f = c(e.e), lo = c(e.lo), hi = c(e.hi); return (env) => { const v = f(env), l = lo(env), h = hi(env); const a = v === null || l === null ? null : cmp(v, l) >= 0, b = v === null || h === null ? null : cmp(v, h) <= 0; const r = a === false || b === false ? false : a === null || b === null ? null : true; return r === null ? null : bool(r !== e.not) } }
       case 'like': {
         const f = c(e.e), p = c(e.p)
-        let last = '', re: RegExp | null = null
+        let last = '', re: { test: (s: string) => boolean } | undefined
         return (env) => {
           const v = f(env), q = p(env)
           if (v === null || q === null) return null
           const pat = show(q)!
           if (!re || pat !== last) { last = pat; re = e.re ? regex(pat) : likeRe(pat, e.esc) }
-          return bool(re.test(e.re ? show(v)! : fold(show(v)!)) !== e.not)
+          return bool(re!.test(e.re ? show(v)! : fold(show(v)!)) !== e.not)
         }
       }
       case 'in': return inFn(e, sc, cx, clause)
@@ -152,15 +153,21 @@ export function compile(e: Expr, sc: Scope | undefined, cx: Ctx, clause = 'field
   }
 }
 export const compareOp = (op: string) => ({ '=': (c: number) => c === 0, '<>': (c: number) => c !== 0, '<': (c: number) => c < 0, '>': (c: number) => c > 0, '<=': (c: number) => c <= 0, '>=': (c: number) => c >= 0 })[op]!
-function regex(p: string) { try { return new RegExp(p.replace(/\[\[:(\w+):\]\]/g, (_, k: string) => ({ digit: '\\d', alpha: '[a-zA-Z]', alnum: '[a-zA-Z0-9]', space: '\\s' })[k] ?? ''), 'iu') } catch { throw new SqlError(3692, 'HY000', 'The regular expression contains a syntax error.') } }
-export function likeRe(p: string, esc = '\\'): RegExp {
-  let out = ''
-  for (let i = 0; i < p.length; i++) {
-    const ch = p[i]!
-    if (ch === esc && i + 1 < p.length) out += p[++i]!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    else out += ch === '%' ? '[^]*' : ch === '_' ? '[^]' : fold(ch).replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')
-  }
-  return new RegExp('^' + out + '$', 'u')
+function regex(p: string) { if (tooSlow(p)) throw new SqlError(3699, 'HY000', 'Timeout exceeded in regular expression match.'); try { return new RegExp(p.replace(/\[\[:(\w+):\]\]/g, (_, k: string) => ({ digit: '\\d', alpha: '[a-zA-Z]', alnum: '[a-zA-Z0-9]', space: '\\s' })[k] ?? ''), 'iu') } catch { throw new SqlError(3692, 'HY000', 'The regular expression contains a syntax error.') } }
+/** LIKE, matched from left to right in one pass: after a %, only the last one ever needs to be tried again. */
+export function likeRe(p: string, esc = '\\'): { test: (s: string) => boolean } {
+  const parts: (string | 0 | 1)[] = [] // a letter, 0 for %, 1 for _
+  const chars = [...p]
+  for (let i = 0; i < chars.length; i++) { const c = chars[i]!; if (c === esc && i + 1 < chars.length) parts.push(fold(chars[++i]!)); else parts.push(c === '%' ? 0 : c === '_' ? 1 : fold(c)) }
+  return { test: (text) => {
+    const s = [...text]
+    let i = 0, k = 0, star = -1, from = 0
+    while (i < s.length) {
+      if (k < parts.length && (parts[k] === 1 || parts[k] === s[i])) { i++; k++ } else if (k < parts.length && parts[k] === 0) { star = k++; from = i } else if (star >= 0) { k = star + 1; i = ++from } else return false
+    }
+    while (parts[k] === 0) k++
+    return k === parts.length
+  } }
 }
 function binary(e: Expr & { k: 'bin' }, sc: Scope | undefined, cx: Ctx, clause: string): Fn {
   if (e.a.k === 'row' && e.b.k === 'row') {

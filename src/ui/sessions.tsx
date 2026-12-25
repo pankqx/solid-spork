@@ -24,7 +24,7 @@ export function Sessions({ steps, world = 'bank', setup = '', level: first = 'RE
   const locks = [...box.db.rowLocks].map(([row, l]) => ({ t: row.t.name, id: show((row.v.find((v) => v.data)?.data ?? [])[0] ?? null), mode: l.mode, by: [...l.by].map((i) => (box.s.A.trx?.id === i ? 'A' : 'B')).join(' and ') }))
   const pane = (who: Who) => (
     <div style={{ minWidth: 0 }}>
-      <h3 style={{ margin: 0, padding: '8px 14px 6px', background: who === 'A' ? 'var(--rani)' : 'var(--pool-2)', color: who === 'A' ? 'var(--page)' : '#eafaf6' }}>Session {who} <span style={{ fontWeight: 450, fontStretch: '100%', fontSize: '0.9rem' }}>{box.s[who].pending ? 'waiting for a lock' : box.s[who].trx ? 'inside a transaction' : 'idle'}</span></h3>
+      <h2 className="h3" style={{ margin: 0, padding: '8px 14px 6px', background: who === 'A' ? 'var(--rani)' : 'var(--pool-2)', color: who === 'A' ? 'var(--page)' : '#eafaf6' }}>Session {who} <span style={{ fontWeight: 450, fontStretch: '100%', fontSize: '0.9rem' }}>{box.s[who].pending ? 'waiting for a lock' : box.s[who].trx ? 'inside a transaction' : 'idle'}</span></h2>
       <div className="codeblock" style={{ margin: 0, minHeight: 150 }}>{log.filter((l) => l.who === who).map((l, i) => <div key={i} style={{ marginBottom: 8 }}>{l.sql && <div>{paint(l.sql, 'sql')}</div>}<div style={{ paddingLeft: 12, opacity: 0.95 }}>{l.r.map((r, j) => <Brief key={j} r={r} woke={l.woke} />)}</div></div>)}{!log.some((l) => l.who === who) && <span className="t-c">Nothing has run here yet.</span>}</div>
       {free && <><Editor value={own[who]} onChange={(v) => setOwn({ ...own, [who]: v })} onRun={() => run(who, own[who])} lang="sql" label={`Statement for session ${who}`} /><div className="bar"><button className="btn sm" onClick={() => run(who, own[who])}>Run in {who}</button>{box.s[who].pending && <button className="link" onClick={() => setLog((l) => [...l, { who, sql: '', r: box.s[who].giveUp() }])}>Stop waiting</button>}</div></>}
     </div>
@@ -38,7 +38,7 @@ export function Sessions({ steps, world = 'bank', setup = '', level: first = 'RE
       {next && <div className="codeblock" style={{ marginBottom: 8, padding: '10px 14px' }}><span className="t-c">Next, in {next.who}: </span>{paint(next.sql, 'sql')}</div>}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 4 }}>{pane('A')}{pane('B')}</div>
       <div className="res" style={{ borderTop: '2px solid var(--code)', marginTop: 4 }}><div className="say small">{locks.length ? <>Locked now: {locks.slice(0, 8).map((l, i) => <span key={i}>{i ? ', ' : ''}<b>{l.t} {l.id}</b> by {l.by} ({l.mode === 'X' ? 'exclusive' : 'shared'})</span>)}.</> : 'No row is locked right now.'}</div></div>
-      {free && <div style={{ marginTop: 14 }}><h3>What is committed</h3><LiveTables db={box.db} version={log.length + gen * 1000} /></div>}
+      {free && <div style={{ marginTop: 14 }}><h2 className="h3">What is committed</h2><LiveTables db={box.db} version={log.length + gen * 1000} /></div>}
     </div>
   )
 }

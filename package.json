@@ -1,7 +1,7 @@
 {
   "name": "baori",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Baori: learn MySQL, MongoDB and database internals, from the first table to the storage engine, with real engines running in your browser.",
   "scripts": {
@@ -12,12 +12,12 @@
     "test:real": "vitest run --config vitest.real.config.ts",
     "test:e2e": "node e2e/smoke.mjs",
     "build": "tsc --noEmit && vite build && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "preview": "node e2e/server.mjs",
+    "images": "node scripts/images.mjs"
   },
   "dependencies": {
     "@fontsource-variable/anek-latin": "^5.3.1",
     "@fontsource-variable/spline-sans-mono": "^5.3.1",
-    "marked": "^18.4.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8",
@@ -30,6 +30,7 @@
     "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^6.4.0",
     "axe-core": "^4.14.1",
+    "marked": "^18.4.4",
     "mongodb": "^8.0.0",
     "mysql2": "^3.27.0",
     "playwright-core": "^1.66.1",

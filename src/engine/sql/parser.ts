@@ -155,7 +155,9 @@ export function splitScript(src: string): string[] {
   return out
 }
 
-export function parse(src: string): Stmt[] { return new Parser(src).script() }
+export function parse(src: string): Stmt[] {
+  try { return new Parser(src).script() } catch (e) { if (e instanceof RangeError) throw new SqlError(1064, '42000', "memory exhausted near '' at line 1"); throw e }
+}
 export function parseExpr(src: string): Expr { const p = new Parser(src); const e = p.expr(); p.done(); return e }
 
 class Parser {

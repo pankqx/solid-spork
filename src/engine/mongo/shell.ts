@@ -2,7 +2,7 @@
 // Nothing here uses eval, so a lab can never run code outside the lab.
 import { Collection, type FindOpts, MongoDb, type StageTrace } from './engine'
 import { matcher, project } from './match'
-import { clone, compare, Decimal, type Doc, isDoc, keyOf, MongoError, ObjectId, reach, show } from './values'
+import { clone, compare, Decimal, type Doc, isDoc, keyOf, MongoError, ObjectId, reach, show, regExp } from './values'
 
 export type MResult =
   | { k: 'docs'; docs: Doc[]; sql: string; stats?: { keys: number; docs: number }; more?: boolean }
@@ -32,7 +32,7 @@ function lex(s: string): T[] {
     const w = /^[\p{L}_$][\p{L}\p{N}_$]*/u.exec(s.slice(i, i + 200))
     if (w) { i += w[0].length; push('id', w[0], at); continue }
     const prev = out.at(-1)
-    if (c === '/' && (!prev || (prev.t === 'op' && ![')', ']', '}'].includes(prev.v)))) { const m = /^\/((?:\\.|\[(?:\\.|[^\]])*\]|[^/\\\n[])+)\/([a-z]*)/.exec(s.slice(i)); if (!m) throw syntax(s, at, 'Unterminated regular expression.'); i += m[0].length; try { push('re', new RegExp(m[1]!, m[2]), at) } catch { throw syntax(s, at, 'Invalid regular expression') } continue }
+    if (c === '/' && (!prev || (prev.t === 'op' && ![')', ']', '}'].includes(prev.v)))) { const m = /^\/((?:\\.|\[(?:\\.|[^\]])*\]|[^/\\\n[])+)\/([a-z]*)/.exec(s.slice(i)); if (!m) throw syntax(s, at, 'Unterminated regular expression.'); i += m[0].length; try { push('re', regExp(m[1]!, m[2]), at) } catch (e) { if (e instanceof MongoError) throw e; throw syntax(s, at, 'Invalid regular expression') } continue }
     const op = OPS.find((o) => s.startsWith(o, i)) ?? c
     if (!'{}[]().,;:?=+-*/%<>!&|'.includes(op[0]!)) throw syntax(s, at, `Unexpected character '${c}'.`)
     i += op.length; push('op', op, at)
@@ -276,7 +276,7 @@ export class Shell {
   private error(e: unknown, sql: string): MResult {
     if (e instanceof Thrown) return { k: 'err', type: 'Error', msg: isDoc(e.v) ? e.v.message ?? show(e.v) : String(e.v), sql }
     if (e instanceof MongoError) return { k: 'err', type: e.type, msg: e.message, sql, details: (e as MongoError & { details?: string[] }).details }
-    if (e instanceof RangeError) return { k: 'err', type: 'RangeError', msg: 'Maximum call stack size exceeded', sql }
+    if (e instanceof RangeError) return { k: 'err', type: 'RangeError', msg: /call stack/.test(e.message) ? 'Maximum call stack size exceeded' : e.message, sql }
     if (e instanceof TypeError) return { k: 'err', type: 'TypeError', msg: e.message, sql }
     throw e
   }
@@ -324,7 +324,7 @@ export class Shell {
   exec(n: Node, env: Env): any {
     if (++this.steps > 2e6) throw new MongoError('RangeError', 'This script ran for too long and was stopped')
     switch (n.k) {
-      case 'v': return n.v instanceof RegExp ? new RegExp(n.v.source, n.v.flags) : n.v
+      case 'v': return n.v instanceof RegExp ? regExp(n.v.source, n.v.flags) : n.v
       case 'tpl': return n.p.map((x: any, i: number) => (i % 2 ? text(this.exec(x, env)) : x)).join('')
       case 'id': return this.look(n.v, env)
       case 'arr': return this.list(n.a, env)
@@ -421,7 +421,7 @@ function construct(n: string, a: any[]): any {
     case 'NumberInt': case 'NumberLong': case 'Int32': case 'Long': case 'Double': case 'Number': return Number(a[0])
     case 'Set': return [...new Map((a[0] ?? []).map((v: any) => [keyOf(v), v])).values()]
     case 'Error': return { name: 'Error', message: a[0] }
-    case 'RegExp': return new RegExp(a[0], a[1])
+    case 'RegExp': return regExp(a[0], a[1])
     case 'Array': return Array.from({ length: a[0] ?? 0 })
   }
   throw new MongoError('ReferenceError', `${n} is not defined`)

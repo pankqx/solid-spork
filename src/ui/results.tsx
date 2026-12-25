@@ -91,8 +91,8 @@ function OneMongo({ r, trace, explain }: { r: MResult; trace?: (s: string) => St
   const steps = useMemo(() => (tab === 'steps' && trace && r.k === 'docs' ? trace(r.sql) : null), [tab, r, trace])
   const ex = useMemo(() => (tab === 'plan' && explain && r.k === 'docs' ? explain(r.sql) : null), [tab, r, explain])
   if (r.k === 'err') return <div className="res" role="alert"><div className="say err"><b>{r.type}:</b> {r.msg}{r.details?.length ? <ul style={{ margin: '6px 0 0' }}>{r.details.map((d) => <li key={d}>{d}</li>)}</ul> : null}</div></div>
-  if (r.k === 'print') return <div className="res"><div className="docs"><pre>{r.text}</pre></div></div>
-  if (r.k === 'value') return <div className="res">{typeof r.v === 'string' ? <div className="docs"><pre>{r.v}</pre></div> : <div className="docs" tabIndex={0} role="region" aria-label="Result"><DocText v={r.v} /></div>}</div>
+  if (r.k === 'print') return <div className="res"><div className="docs" tabIndex={0} role="region" aria-label="Output"><pre>{r.text}</pre></div></div>
+  if (r.k === 'value') return <div className="res">{typeof r.v === 'string' ? <div className="docs" tabIndex={0} role="region" aria-label="Result"><pre>{r.v}</pre></div> : <div className="docs" tabIndex={0} role="region" aria-label="Result"><DocText v={r.v} /></div>}</div>
   return (
     <div className="res">
       <div className="tabs" role="tablist"><button role="tab" aria-selected={tab === 'docs'} onClick={() => setTab('docs')}>Result</button>{agg && trace && <button role="tab" aria-selected={tab === 'steps'} onClick={() => setTab('steps')}>Stage by stage</button>}{explain && r.stats && <button role="tab" aria-selected={tab === 'plan'} onClick={() => setTab('plan')}>Plan</button>}<span className="meta num">{n(r.docs.length, 'document')}{r.stats ? `, ${r.stats.docs.toLocaleString('en-IN')} read` : ''}</span></div>

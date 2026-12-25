@@ -1,7 +1,7 @@
 // Collections, indexes, the query planner and the aggregation pipeline.
 import { accumulate, dateAdd, evaluate, type Vars } from './expr'
 import { applyUpdate, isOps, matcher, prune, project, schemaErrors, seedFrom, sorter } from './match'
-import { clone, compare, type Doc, equal, getPath, isDoc, isNum, keyOf, MongoError, num, ObjectId, rank, reach, setPath, show } from './values'
+import { clone, compare, type Doc, equal, getPath, isDoc, isNum, keyOf, MongoError, num, ObjectId, rank, reach, regExp, setPath, show } from './values'
 
 const err = (m: string, code = 2) => new MongoError('MongoServerError', m, code)
 interface Entry { k: any[]; d: Doc }
@@ -42,17 +42,21 @@ export class Collection {
   indexes: MIndex[] = [new MIndex('_id_', { _id: 1 }, { unique: true })]
   validator?: Doc
   constructor(public db: MongoDb, public name: string) {}
+  private ids?: { docs: Doc[]; n: number; set: Set<string> }
   dirty() { for (const i of this.indexes) i.entries = null }
   private check(d: Doc, self?: Doc) {
     if (this.validator) { const f = this.validator; if (!matcher(f)(d)) { const e = err('Document failed validation', 121); (e as MongoError & { details?: string[] }).details = f.$jsonSchema ? schemaErrors(f.$jsonSchema, d) : undefined; throw e } }
-    for (const ix of this.indexes) if (ix.o.unique && ix.covers(d)) for (const k of ix.keysOf(d)) { const hit = this.docs.find((x) => x !== self && ix.covers(x) && ix.keysOf(x).some((y) => ix.compare(k, y) === 0)); if (hit) throw err(`E11000 duplicate key error collection: ${this.db.name}.${this.name} index: ${ix.name} dup key: { ${ix.fields.map((f, i) => `${f}: ${dupText(k[i])}`).join(', ')} }`, 11000) }
+    if (!self) { // a quick way for the common case, a new document with a new _id
+      if (this.ids?.docs !== this.docs || this.ids.n !== this.docs.length) this.ids = { docs: this.docs, n: this.docs.length, set: new Set(this.docs.map((x) => keyOf(x._id))) }
+    }
+    for (const ix of this.indexes) if (ix.o.unique && ix.covers(d) && !(!self && ix.name === '_id_' && !this.ids!.set.has(keyOf(d._id)))) for (const k of ix.keysOf(d)) { const hit = this.docs.find((x) => x !== self && ix.covers(x) && ix.keysOf(x).some((y) => ix.compare(k, y) === 0)); if (hit) throw err(`E11000 duplicate key error collection: ${this.db.name}.${this.name} index: ${ix.name} dup key: { ${ix.fields.map((f, i) => `${f}: ${dupText(k[i])}`).join(', ')} }`, 11000) }
   }
   insert(d: Doc): any {
     if (!isDoc(d)) throw new MongoError('MongoInvalidArgumentError', 'Document must be an object')
     if (Array.isArray(d._id)) throw err("The '_id' value cannot be of type array", 53)
     const doc: Doc = '_id' in d ? clone(d) : { _id: new ObjectId(), ...clone(d) }
     this.check(doc)
-    this.docs.push(doc); this.dirty(); this.db.touch(this)
+    this.docs.push(doc); if (this.ids?.docs === this.docs) { this.ids.set.add(keyOf(doc._id)); this.ids.n++ } this.dirty(); this.db.touch(this)
     return doc._id
   }
   replace(old: Doc, next: Doc): boolean { if (show(old) === show(next)) return false; this.check(next, old); this.docs[this.docs.indexOf(old)] = next; this.dirty(); return true }
@@ -74,7 +78,7 @@ export class Collection {
         else if (op === '$lt' || op === '$lte') { b.hi = v; b.hiInc = op === '$lte'; b.type = rank(v) }
         else if (op === '$elemMatch' && isOps(v)) Object.assign(b, this.bounds({ [field]: v }, field))
         else if (op === '$all' && (v as any[]).length) b.pts = [(v as any[])[0]]
-        else if (op === '$regex') Object.assign(b, this.bounds({ [field]: v instanceof RegExp ? v : new RegExp(v as string, (c as Doc).$options ?? '') }, field))
+        else if (op === '$regex') Object.assign(b, this.bounds({ [field]: v instanceof RegExp ? v : regExp(v as string, (c as Doc).$options ?? '') }, field))
         else if (op === '$exists' && v) b.type ??= -1
       }
     }

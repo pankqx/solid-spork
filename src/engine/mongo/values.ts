@@ -1,4 +1,5 @@
 // BSON values. Plain JS covers most of them; the rest have small classes.
+import { tooSlow } from '../regex'
 export class ObjectId {
   static n = 0
   constructor(public hex: string = ObjectId.make()) { if (!/^[0-9a-f]{24}$/i.test(hex)) throw new MongoError('BSONError', 'input must be a 24 character hex string, 12 byte Uint8Array, or an integer') }
@@ -135,4 +136,10 @@ export function unsetPath(o: any, path: string[]): void {
   for (const k of path.slice(0, -1)) { at = at?.[k]; if (at === undefined || at === null || typeof at !== 'object') return }
   const k = path.at(-1)!
   if (Array.isArray(at)) { if (+k < at.length) at[+k] = null } else delete at[k]
+}
+
+/** Every regular expression goes through here, so that one bad pattern cannot freeze the page. */
+export function regExp(src: string, flags = ''): RegExp {
+  if (tooSlow(String(src))) throw new MongoError('MongoServerError', 'Executor error during find command :: caused by :: Regular expression is too complex: it repeats a group that already repeats', 51091)
+  return new RegExp(src, flags)
 }

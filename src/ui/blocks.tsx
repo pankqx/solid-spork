@@ -25,18 +25,18 @@ export function Predict({ b, lang, children }: { b: Block & { k: 'predict' }; la
   const [pick, setPick] = useState<number | null>(null), [sure, setSure] = useState<number | null>(null), [open, setOpen] = useState(false)
   const right = pick !== null && b.opts[pick]!.right
   return (
-    <section className="ask" aria-label="Prediction">
-      <h3>Guess before you run it</h3><div className="prose" dangerouslySetInnerHTML={{ __html: b.q }} />
+    <div className="ask" role="group" aria-label="Prediction">
+      <h2 className="h3">Guess before you run it</h2><div className="prose" dangerouslySetInnerHTML={{ __html: b.q }} />
       {b.code && <Code code={b.code} lang={lang} />}
       <Choice opts={b.opts} pick={pick} onPick={setPick} open={open} />
       {!open && pick !== null && <><p style={{ margin: 0, fontWeight: 620 }}>How sure are you?</p><Sure value={sure} onPick={(p) => { setSure(p); setOpen(true); bet(p, right, 'predict'); touchDay() }} /></>}
       {open && <div className={`verdict ${right ? 'ok' : 'no'}`} role="status"><b>{right ? (sure! < 0.6 ? 'Right, and you doubted yourself.' : 'Right.') : sure! > 0.8 ? 'Not this time, and you were very sure. This is the kind worth remembering.' : 'Not quite.'}</b><Html h={b.why} />{children}</div>}
-    </section>
+    </div>
   )
 }
 function Quiz({ b }: { b: Block & { k: 'quiz' } }) {
   const [pick, setPick] = useState<number | null>(null)
-  return <section className="ask" aria-label="Question"><Html h={b.q} /><Choice opts={b.opts} pick={pick} onPick={(i) => { setPick(i); touchDay() }} open={pick !== null} />{pick !== null && <div className={`verdict ${b.opts[pick]!.right ? 'ok' : 'no'}`} role="status"><Html h={b.why} /></div>}</section>
+  return <div className="ask" role="group" aria-label="Question"><Html h={b.q} /><Choice opts={b.opts} pick={pick} onPick={(i) => { setPick(i); touchDay() }} open={pick !== null} />{pick !== null && <div className={`verdict ${b.opts[pick]!.right ? 'ok' : 'no'}`} role="status"><Html h={b.why} /></div>}</div>
 }
 const drafts = { get: (k: string) => { try { return sessionStorage.getItem('draft:' + k) } catch { return null } }, set: (k: string, v: string) => { try { sessionStorage.setItem('draft:' + k, v) } catch { /* no storage: the draft lives until you leave */ } } }
 
@@ -61,7 +61,7 @@ export function TaskBox({ t, id, world, setup = '', before = '', db, title = 'Yo
   }
   return (
     <section className={`task${saved ? ' done' : ''}`} aria-labelledby={uid}>
-      <div className="goal"><h3 id={uid}>{title}{saved ? <span>Done</span> : null}</h3><Html h={t.goal} /></div>
+      <div className="goal"><h2 className="h3" id={uid}>{title}{saved ? <span>Done</span> : null}</h2><Html h={t.goal} /></div>
       <Editor value={src} onChange={setSrc} onRun={run} lang={kind} label="Your answer" min={4} />
       <div className="bar"><button className="btn sm" onClick={run}>Run and check</button>{hints < t.hints.length && <button className="link" onClick={() => setHints(hints + 1)}>{hints ? 'Another hint' : 'Hint'}</button>}{(hints >= t.hints.length || saved) && <button className="link" onClick={() => setAnswer(!answer)}>{answer ? 'Hide the answer' : 'Show an answer'}</button>}{src !== t.starter && <button className="link" onClick={() => { setSrc(t.starter); setV(null) }}>Clear</button>}<span className="hint">Ctrl + Enter</span></div>
       {t.hints.slice(0, hints).map((h, i) => <div key={i} className="aside" style={{ margin: 0, clipPath: 'none', maxWidth: 'none' }}><Html h={h} /></div>)}

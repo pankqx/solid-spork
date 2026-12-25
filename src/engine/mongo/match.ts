@@ -1,6 +1,6 @@
 // Filters, projections and updates.
 import { evaluate } from './expr'
-import { clone, compare, type Doc, equal, getPath, isDoc, isNum, isType, keyOf, MongoError, num, rank, reach, setPath, show, typeName, unsetPath } from './values'
+import { clone, compare, type Doc, equal, getPath, isDoc, isNum, isType, keyOf, MongoError, num, rank, reach, regExp, setPath, show, typeName, unsetPath } from './values'
 
 const bad = (m: string) => new MongoError('MongoServerError', m, 2)
 type Test = (doc: Doc) => boolean
@@ -33,7 +33,7 @@ type ValTest = (vals: any[]) => boolean
 /** An array field matches when the whole array matches, or any one element does. */
 const some = (f: (v: any) => boolean): ValTest => (vals) => vals.some((v) => f(v) || (Array.isArray(v) && v.some(f)))
 function condition(cond: any): ValTest {
-  if (cond instanceof RegExp) return some((v) => typeof v === 'string' && new RegExp(cond.source, cond.flags.replace('g', '')).test(v))
+  if (cond instanceof RegExp) return some((v) => typeof v === 'string' && regExp(cond.source, cond.flags.replace('g', '')).test(v))
   if (!isOps(cond)) return some((v) => rank(v) === rank(cond) && equal(v, cond))
   const tests = Object.entries(cond).map(([op, arg]) => operator(op, arg, cond))
   return (vals) => tests.every((t) => t(vals))
@@ -52,7 +52,7 @@ function operator(op: string, arg: any, all: Doc): ValTest {
     case '$not': { if (!isOps(arg) && !(arg instanceof RegExp)) throw bad('$not needs a regex or a document'); const t = condition(arg); return (v) => !t(v) }
     case '$exists': return (v) => v.some((x) => x !== undefined) === !!arg
     case '$type': { const ts = Array.isArray(arg) ? arg : [arg]; return some((v) => v !== undefined && ts.some((t) => isType(v, t))) }
-    case '$regex': { const flags = (all.$options ?? (arg instanceof RegExp ? arg.flags : '')).replace(/[^ims]/g, ''); let re: RegExp; try { re = new RegExp(arg instanceof RegExp ? arg.source : arg, flags) } catch { throw bad('Regular expression is invalid') } return some((v) => typeof v === 'string' && re.test(v)) }
+    case '$regex': { const flags = (all.$options ?? (arg instanceof RegExp ? arg.flags : '')).replace(/[^ims]/g, ''); let re: RegExp; try { re = regExp(arg instanceof RegExp ? arg.source : arg, flags) } catch { throw bad('Regular expression is invalid') } return some((v) => typeof v === 'string' && re.test(v)) }
     case '$options': return () => true
     case '$size': return (v) => v.some((x) => Array.isArray(x) && x.length === arg)
     case '$all': { if (!Array.isArray(arg)) throw bad('$all needs an array'); if (!arg.length) return () => false; const t = arg.map((x) => (isDoc(x) && '$elemMatch' in x ? operator('$elemMatch', x.$elemMatch, x) : condition(x))); return (v) => t.every((f) => f(v)) }
@@ -70,7 +70,7 @@ export function schemaErrors(s: Doc, v: any, path = ''): string[] {
   if (types && !types.some((t: string) => isType(v, t))) return [`${at}: must be ${types.join(' or ')}, is ${typeName(v)}`]
   if (s.enum && !s.enum.some((x: any) => equal(x, v))) out.push(`${at}: must be one of ${show(s.enum)}`)
   if (isNum(v)) { if (s.minimum !== undefined && num(v) < s.minimum) out.push(`${at}: must be at least ${s.minimum}`); if (s.maximum !== undefined && num(v) > s.maximum) out.push(`${at}: must be at most ${s.maximum}`) }
-  if (typeof v === 'string') { if (s.minLength !== undefined && v.length < s.minLength) out.push(`${at}: is too short`); if (s.maxLength !== undefined && v.length > s.maxLength) out.push(`${at}: is too long`); if (s.pattern && !new RegExp(s.pattern).test(v)) out.push(`${at}: does not match ${s.pattern}`) }
+  if (typeof v === 'string') { if (s.minLength !== undefined && v.length < s.minLength) out.push(`${at}: is too short`); if (s.maxLength !== undefined && v.length > s.maxLength) out.push(`${at}: is too long`); if (s.pattern && !regExp(s.pattern).test(v)) out.push(`${at}: does not match ${s.pattern}`) }
   if (Array.isArray(v)) { if (s.minItems !== undefined && v.length < s.minItems) out.push(`${at}: needs at least ${s.minItems} items`); if (s.maxItems !== undefined && v.length > s.maxItems) out.push(`${at}: can hold at most ${s.maxItems} items`); if (s.uniqueItems && new Set(v.map(keyOf)).size < v.length) out.push(`${at}: items must be different`); if (s.items) v.forEach((x, i) => out.push(...schemaErrors(s.items, x, `${path ? path + '.' : ''}${i}`))) }
   if (isDoc(v)) {
     for (const r of s.required ?? []) if (!(r in v)) out.push(`${path ? path + '.' : ''}${r}: is missing`)

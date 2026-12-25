@@ -1,1 +1,37 @@
-{ "name": "Baori", "short_name": "Baori", "description": "Learn MySQL and MongoDB, all the way down", "start_url": "./map", "scope": "./", "display": "standalone", "background_color": "#f3d9d4", "theme_color": "#4a1440", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }] }
+{
+  "name": "Baori: MySQL and MongoDB",
+  "short_name": "Baori",
+  "description": "Learn MySQL, MongoDB and how databases work inside",
+  "lang": "en",
+  "categories": [
+    "education"
+  ],
+  "start_url": "./map",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3d9d4",
+  "theme_color": "#4a1440",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
