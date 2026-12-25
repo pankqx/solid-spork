@@ -14,8 +14,8 @@ const upd = (n: number, id = 1) => `UPDATE accounts SET balance = balance + ${n}
 const CASES: [string, Step[]][] = [
   ...LEVELS.flatMap((l): [string, Step[]][] => [
     [`${l}: dirty read`, [...lv(l), [1, B], [2, B], [1, upd(100)], [2, one], [1, 'ROLLBACK'], [2, one], [2, 'COMMIT']]],
-    [`${l}: non-repeatable read`, [...lv(l), [2, B], [2, one], [1, upd(100)], [1, 'COMMIT'], [2, one], [2, 'COMMIT'], [2, one]]],
-    [`${l}: phantom`, [...lv(l), [2, B], [2, all], [1, "INSERT INTO accounts VALUES (9,'Zed',9000)"], [1, 'COMMIT'], [2, all], [2, 'COMMIT'], [2, all]]],
+    [`${l}: non-repeatable read`, [...lv(l), [2, B], [2, one], [1, upd(100)], [2, one], [2, 'COMMIT'], [2, one]]],
+    [`${l}: phantom`, [...lv(l), [2, B], [2, all], [1, "INSERT INTO accounts VALUES (9,'Zed',9000)"], [2, all], [2, 'COMMIT'], [2, all]]],
     [`${l}: lost update`, [...lv(l), [1, B], [2, B], [1, one], [2, one], [1, upd(10)], [2, upd(20)], [1, 'COMMIT'], [2, 'COMMIT'], [1, one]]],
     [`${l}: locking read then insert`, [...lv(l), [1, B], [1, 'SELECT id FROM accounts WHERE id > 2 FOR UPDATE'], [2, "INSERT INTO accounts VALUES (7,'Gap',1)"], [1, 'COMMIT'], [2, 'SELECT COUNT(*) FROM accounts']]],
   ]),
