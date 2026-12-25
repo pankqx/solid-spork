@@ -55,7 +55,7 @@ quarter\s*\(
 --- also
 INSERT INTO orders (customer_id, ordered_on) VALUES (1, '2025-06-30'), (1, '2025-07-01'), (1, '2024-05-05');
 ```
-## The even one out | medium | league
+## Not out, and quick | medium | league
 ```task
 Show **player_id** and **runs** for innings where the player was **not out** and scored **more runs than balls faced**, highest runs first, ties by player_id.
 --- answer

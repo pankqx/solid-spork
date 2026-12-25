@@ -32,7 +32,7 @@ You rarely get all four. `{ customer_id: 1, created_at: 1 }` is a common comprom
 - `UNIQUE` works only if it includes the shard key.
 - Backups, upgrades and schema changes are all harder.
 
-MongoDB has sharding built in: `mongos` routes the queries and config servers remember who has what. MySQL does not. People use **Vitess**, or shard in the app.
+MongoDB has sharding built in: `mongos` routes the queries and config servers remember who has what. Ordinary MySQL does not. People use **Vitess**, or shard in the app. (NDB Cluster is a separate engine that shards by itself.)
 
 ```note
 **Partitioning** in MySQL is different: one server, one table, several files, for example one for each month. Old months can be dropped in an instant. It does not spread the load over machines.

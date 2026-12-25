@@ -95,7 +95,13 @@ const MAKE: Record<Kind, Maker> = {
     const all = ["city = 'c5'", "city LIKE 'c5%'", "city LIKE '%5'", "UPPER(city) = 'C5'", 'age = 30', "city = 'c5' AND age = 30", "age = 30 AND city = 'c5'", 'pay = 40', "city = 'c5' OR pay = 40", 'age = 30 AND pay = 40', "city = 'c5' AND pay = 40", "note = 'n5'", 'age + 1 = 31']
     const res = all.map((w) => ({ w, use: s.explain(`SELECT * FROM users WHERE ${w}`)?.[0]?.key === 'ix' })), yes = shuffle(r, res.filter((x) => x.use)), no = shuffle(r, res.filter((x) => !x.use && x.w !== "city LIKE 'c5%'"))
     const flip = r() < 0.4
-    return { ask: `There is one index, on <code>(${ix.join(', ')})</code>. Which condition ${flip ? 'can <b>not</b> use it' : 'can use it'}?`, opts: texts(r, (flip ? no : yes)[0]!.w, (flip ? yes : no).map((x) => x.w)).map((o) => ({ ...o, text: `<code>WHERE ${o.text}</code>` })), why: `An index is sorted by its first column, then the next. The condition must pin down <code>${ix[0]}</code> itself: not a function of it, not a pattern that starts with %, and not only the later columns. The order you write AND conditions in does not matter.` }
+    const it = (flip ? no : yes)[0]!.w, first = `<code>${ix[0]}</code>`
+    const reason = !flip ? `This one pins down ${first}, the first column of the index, so the search can walk straight down. The order in which you write AND conditions does not matter.`
+      : / OR /.test(it) ? `With OR, rows that match only the other side must be found too, and the index on ${first} says nothing about them.`
+      : /'%/.test(it) ? 'The pattern starts with %. The index is sorted by first letters, and those are exactly what is missing.'
+      : /UPPER|\+/.test(it) ? 'The column is wrapped in a calculation. The index is sorted by the plain column, not by the result.'
+      : `It says nothing about ${first}, and the index is sorted by that first. It would be like looking up a phone book by first name.`
+    return { ask: `There is one index, on <code>(${ix.join(', ')})</code>. Which condition ${flip ? '<b>cannot</b> use it' : 'can use it'}?`, opts: texts(r, it, (flip ? yes : no).map((x) => x.w)).map((o) => ({ ...o, text: `<code>WHERE ${o.text}</code>` })), why: reason }
   },
   window(r, lv) {
     const pay = Array.from({ length: 4 + Math.min(lv, 2) }, () => int(r, 2, 6) * 10), t: TableView = { name: 'staff', cols: ['name', 'pay'], rows: pay.map((p, i) => [NAMES[i]!, String(p)]) }

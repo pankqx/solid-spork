@@ -29,7 +29,7 @@ db.trips.find({ city: 'Pune', fare: { $gt: 700 } }, { city: 1, fare: 1 }).explai
 
 - **`$ne`, `$nin`, `$not`**: "everything except" usually means nearly everything.
 - **A regular expression without `^`**: `/kochi/` must look at every key. `/^Kochi/` can walk down the tree.
-- **`/^kochi/i`**: ignoring case breaks it again. Use a collation index, or store a lower-case copy.
+- **`/^kochi/i`**: ignoring case breaks it again. Store a lower-case copy of the field and search that. (For whole values, an index with a case-insensitive **collation** also works.)
 - **`$where` and most `$expr`**: JavaScript, or calculations on each document.
 - **`skip(100000)`**: it walks past them, as OFFSET does. Page by the last key.
 

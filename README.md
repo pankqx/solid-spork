@@ -11,7 +11,7 @@ A *baori* is a stepwell: you walk down flight after flight of steps until you re
 | | |
 |---|---|
 | **The well** | 13 levels, 109 steps. Every example runs, and every task is checked by running it on data the learner has not seen |
-| **Lab** | MySQL and MongoDB side by side, with six sample databases, a step-by-step view of each query, plans and error messages |
+| **Lab** | MySQL and MongoDB side by side, with eight sample databases, a step-by-step view of each query, plans and error messages |
 | **Daily dip** | Spaced recall, plus 12 kinds of puzzle that make you run queries, trees and schedules in your head |
 | **Practice** | 42 problems with hints, and an interview deck |
 | **Simulators** | B+tree, two sessions, crash and recovery, serializability, normal forms, buffer pool, shard keys, elections |

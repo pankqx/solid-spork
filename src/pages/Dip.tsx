@@ -13,6 +13,7 @@ import { useTitle } from '@/ui/frame'
 type Item = { t: 'card'; id: string } | { t: 'puzzle'; p: Puzzle }
 const kinds = Object.keys(KINDS) as Kind[]
 const seed = () => Math.floor(Math.random() * 2 ** 31)
+const secs = (n: number) => { const s = Math.max(1, Math.round(n)); return s < 90 ? `${s} second${s === 1 ? '' : 's'}` : `${Math.round(s / 60)} minutes` }
 export function plan(now: number): Item[] {
   const s = get(), due = Object.entries(s.cards).filter(([id, m]) => cards[id] && m.due <= now).sort((a, b) => recall(a[1], now) - recall(b[1], now)).slice(0, 8).map(([id]): Item => ({ t: 'card', id }))
   // Weaker kinds of puzzle come up more often.
@@ -61,7 +62,7 @@ export function Solve({ p, next }: { p: Puzzle; next: (ok: boolean) => void }) {
   const open = sure !== null, ok = pick !== null && p.opts[pick]!.right
   return (
     <section className="ask" style={{ marginTop: 12 }}>
-      <p className="soft small">{KINDS[p.kind].title}, difficulty {p.lv}</p><h2 dangerouslySetInnerHTML={{ __html: p.ask }} />
+      <p className="soft small">{KINDS[p.kind].title.replace('?', '')}, difficulty {p.lv}</p><h2 dangerouslySetInnerHTML={{ __html: p.ask }} />
       {p.tables && <div className="row" style={{ alignItems: 'flex-start', gap: 16 }}>{p.tables.map((t) => <div key={t.name}><b>{t.name}</b><Grid cols={t.cols} rows={t.rows} /></div>)}</div>}
       {p.docs && <div className="docs" style={{ padding: 0, margin: '8px 0', maxHeight: 'none' }}>{p.docs.map((d, i) => <pre key={i}>{paintDoc(d)}</pre>)}</div>}
       {p.tree && <MiniTree root={p.tree.root} />}
@@ -69,7 +70,7 @@ export function Solve({ p, next }: { p: Puzzle; next: (ok: boolean) => void }) {
       {p.code && <Code code={p.code} lang={p.lang!} />}
       <Choice opts={p.opts} pick={pick} onPick={setPick} open={open} />
       {!open && pick !== null && <><p style={{ margin: 0, fontWeight: 620 }}>How sure are you?</p><Sure value={sure} onPick={(x) => { setSure(x); score(p.kind, p.opts[pick]!.right, x) }} /></>}
-      {open && <><div className={`verdict ${ok ? 'ok' : 'no'}`} role="status"><b>{ok ? 'Right' : 'Not this time'}, in {Math.max(1, Math.round((Date.now() - t0) / 1000))} seconds.</b><p dangerouslySetInnerHTML={{ __html: p.why }} /></div><button className="btn" style={{ marginTop: 14 }} onClick={() => next(ok)} autoFocus>Next</button></>}
+      {open && <><div className={`verdict ${ok ? 'ok' : 'no'}`} role="status"><b>{ok ? 'Right' : 'Not this time'}, in {secs((Date.now() - t0) / 1000)}.</b><p dangerouslySetInnerHTML={{ __html: p.why }} /></div><button className="btn" style={{ marginTop: 14 }} onClick={() => next(ok)} autoFocus>Next</button></>}
     </section>
   )
 }

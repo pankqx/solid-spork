@@ -24,19 +24,19 @@ export const Code = memo(({ code, lang }: { code: string; lang: string }) => <pr
 
 /** A light code editor: a real textarea over coloured text, so phones, screen readers and undo all just work. */
 export function Editor({ value, onChange, onRun, lang, label, min = 2 }: { value: string; onChange: (v: string) => void; onRun?: () => void; lang: 'sql' | 'js'; label: string; min?: number }) {
-  const box = useRef<HTMLTextAreaElement>(null), help = useId(), out = useRef(false)
+  const box = useRef<HTMLTextAreaElement>(null), help = useId(), out = useRef(true) // Tab moves on until something has been typed, so the keyboard is never trapped
   useEffect(() => { out.current = false }, [value])
   return (
     <div className="ed">
       <pre aria-hidden="true" style={{ minHeight: `${min * 1.6 + 1.9}em` }}>{paint(value, lang)}{'\n'}</pre>
-      <textarea ref={box} value={value} aria-label={label} aria-describedby={help} spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off" onChange={(e) => onChange(e.target.value)}
+      <textarea ref={box} value={value} aria-label={label} aria-describedby={help} spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off" onFocus={() => { out.current = true }} onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => {
           if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); onRun?.() }
           else if (e.key === 'Escape') out.current = true
           else if (e.key === 'Tab' && !e.shiftKey && !out.current) { e.preventDefault(); const t = e.currentTarget, a = t.selectionStart; onChange(value.slice(0, a) + '  ' + value.slice(t.selectionEnd)); requestAnimationFrame(() => { box.current?.setSelectionRange(a + 2, a + 2) }) }
           else if (e.key === 'Enter') { const t = e.currentTarget, a = t.selectionStart, pad = /^[ \t]*/.exec(value.slice(value.lastIndexOf('\n', a - 1) + 1, a))![0]; if (pad) { e.preventDefault(); onChange(value.slice(0, a) + '\n' + pad + value.slice(t.selectionEnd)); requestAnimationFrame(() => box.current?.setSelectionRange(a + 1 + pad.length, a + 1 + pad.length)) } }
         }} />
-      <span id={help} className="sr">Control and Enter runs the code. Press Escape, then Tab, to leave the editor.</span>
+      <span id={help} className="sr">Control and Enter runs the code. While you are typing, Tab adds spaces; press Escape, then Tab, to leave the editor.</span>
     </div>
   )
 }

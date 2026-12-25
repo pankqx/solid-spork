@@ -13,7 +13,7 @@ A page has:
 - a **directory** of small pointers, growing from the back, which lets the engine find a row inside the page quickly
 - free space in between
 
-This shape is called a **slotted page**, and nearly every database uses it. Rows can move inside the page without anyone outside noticing, because others point to the slot.
+This shape is called a **slotted page**, and nearly every database uses it. Rows can move inside the page without anyone outside noticing, because outsiders remember the slot (or, in InnoDB, the primary key) and not the exact place.
 
 ## Inside a row
 
