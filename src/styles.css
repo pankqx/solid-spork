@@ -128,3 +128,12 @@ details.card summary { cursor: pointer; font-weight: 640; padding: 11px 14px; ba
 }
 .phonehead { display: none; justify-content: space-between; align-items: center; margin-bottom: 16px; } .phonehead a { color: var(--ink); text-decoration: none; font-weight: 780; font-stretch: 125%; font-size: 1.3rem; display: flex; gap: 8px; align-items: center; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* landing */
+.wellbox { position: fixed; inset: 0; z-index: 0; background: var(--page); } .wellbox canvas { width: 100%; height: 100%; display: block; } .wellflat { position: absolute; width: max(100vw, 100vh); right: -18vw; top: 50%; transform: translateY(-50%); opacity: 0.9; }
+.land { position: relative; z-index: 1; } .land main > section { min-height: 100dvh; padding: 12vh var(--gut); display: flex; align-items: center; } .land main > section.r { justify-content: flex-end; } .land section > .slab { width: min(100%, 560px); padding: clamp(20px, 3vw, 34px); } .land section > .slab.big { width: min(100%, 640px); }
+.land .top { position: absolute; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center; padding: 20px var(--gut); z-index: 2; } .land .top a.brand { display: flex; gap: 10px; align-items: center; font-weight: 780; font-stretch: 125%; font-size: 1.5rem; color: var(--ink); text-decoration: none; }
+main > .hero.hero { align-items: flex-end; padding-bottom: 9vh; } .hero h1 { font-size: clamp(2.7rem, 7.4vw, 6.1rem); max-width: 9.5ch; margin-bottom: 0.32em; font-weight: 800; letter-spacing: -0.03em; line-height: 0.93; } .hero .words { max-width: 640px; } .hero p { font-size: clamp(1.1rem, 1.7vw, 1.32rem); max-width: 25em; line-height: 1.45; font-weight: 480; }
+.levels { list-style: none; margin: 14px 0 0; padding: 0; } .levels li { display: flex; gap: 14px; padding: 6px 12px 5px; margin-left: calc(var(--n) * 5px - 5px); background: var(--d); color: var(--on); font-weight: 600; font-size: 0.98rem; } .levels li span { width: 1.6em; font-weight: 500; }
+.land footer { position: relative; background: color-mix(in srgb, var(--pool-2) 97%, transparent); color: #eafaf6; padding: 34px var(--gut) 40px; } .land footer a { color: inherit; }
+@media (max-width: 860px) { .land .hero .words { background: color-mix(in srgb, var(--page) 90%, transparent); margin: 0 calc(-1 * var(--gut)); padding: 22px var(--gut) 26px; } main > .hero.hero { padding-bottom: 0; } }

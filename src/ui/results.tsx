@@ -1,4 +1,4 @@
-import { memo, useMemo, useState, type ReactNode } from 'react'
+import { memo, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { PlanRow, Result, TraceStep } from '@/engine/sql/engine'
 import { show, type Val } from '@/engine/sql/values'
 import type { MResult } from '@/engine/mongo/shell'
@@ -67,7 +67,7 @@ export function Xray({ steps, start = 0 }: { steps: TraceStep[]; start?: number 
 }
 function Falling({ gone, cls, children }: { gone: boolean; cls: string; children: ReactNode }) {
   const [now, set] = useState(false)
-  if (gone && !now) requestAnimationFrame(() => setTimeout(() => set(true), 220))
+  useEffect(() => { if (!gone) return; const t = setTimeout(() => set(true), 260); return () => clearTimeout(t) }, [gone])
   return <tr className={`${cls}${gone && now ? ' gone' : ''}`}>{children}{gone && <td className="sr">removed</td>}</tr>
 }
 const WAY: Record<string, string> = { const: 'finds one row by its unique key', eq_ref: 'finds one row per earlier row, by unique key', ref: 'follows an index to the matching rows', range: 'walks part of an index', index: 'reads a whole index', ALL: 'reads the whole table', index_merge: 'uses several indexes and merges them' }

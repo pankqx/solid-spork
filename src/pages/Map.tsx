@@ -1,0 +1,29 @@
+import { Link } from 'react-router-dom'
+import course from 'virtual:course'
+import { useProgress } from '@/store/progress'
+import { levelStyle } from '@/ui/art'
+import { flat, key, nextStep, total, useTitle } from '@/ui/frame'
+
+export default function CourseMap() {
+  useTitle('The well')
+  const p = useProgress(), next = nextStep(p.steps, p.last), done = flat.filter((x) => p.steps[x.k]).length
+  return (
+    <>
+      <div className="wide"><h1>The well</h1><p className="lede">Thirteen levels, {total} steps. Start at the top, or go straight to what you need.</p>{next && <div className="row"><Link className="btn" to={`/step/${next.k}`}>{done ? 'Carry on: ' : 'Begin: '}{next.s.title}</Link></div>}</div>
+      <div className="map">
+        {course.map((l) => {
+          const n = l.steps.filter((s) => p.steps[key(l, s)]).length, up = l.n % 2 === 0
+          return (
+            <section key={l.slug} id={l.slug} className="level" style={levelStyle(l.n)} aria-labelledby={`h-${l.slug}`}>
+              <div className="inner">
+                <div className="what"><div className="no num">Level {l.n}{n ? `, ${n} of ${l.steps.length} done` : ''}</div><h2 id={`h-${l.slug}`}>{l.title}</h2><p>{l.about}</p></div>
+                <ol className={`flight${up ? ' up' : ''}`} style={{ '--k': l.steps.length } as never}>{l.steps.map((s, i) => { const k = key(l, s), d = !!p.steps[k]; return <li key={k}><Link to={`/step/${k}`} className={d ? 'done' : next?.k === k ? 'next' : ''} style={{ '--i': i } as never} lang="en">{s.title}<small>{d ? 'Done' : next?.k === k ? 'You are here' : `${s.minutes} min`}</small></Link></li> })}</ol>
+              </div>
+            </section>
+          )
+        })}
+        <section className="sump"><h2>The water</h2><p style={{ maxWidth: '52ch' }}>What you reach at the bottom you keep by coming back. The daily dip brings each idea up again just before you would forget it.</p><Link className="btn" to="/dip">Go to the daily dip</Link></section>
+      </div>
+    </>
+  )
+}

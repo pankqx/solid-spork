@@ -37,9 +37,9 @@ export function Runner({ lab, code, onRun, label = 'Example query' }: { lab: Lab
 }
 
 /** The tables as they are right now. Cells that just changed soak up water for a moment. */
-export function LiveTables({ db, session, version, rows = 14 }: { db: Database; session?: Session; version: number; rows?: number }) {
+export function LiveTables({ db, session, version, rows = 14, focus = '' }: { db: Database; session?: Session; version: number; rows?: number; focus?: string }) {
   const seen = useRef<{ db: Database; cells: Map<string, string | null> } | null>(null)
-  const now = useMemo(() => { void version; return [...db.tables.values()].map((t) => ({ t, view: db.peek(t.name, session)! })) }, [db, session, version])
+  const now = useMemo(() => { void version; const at = (n: string) => { const i = focus.search(new RegExp(`\\b${n}\\b`, 'i')); return i < 0 ? 1e9 : i }; return [...db.tables.values()].sort((a, b) => at(a.name) - at(b.name)).map((t) => ({ t, view: db.peek(t.name, session)! })) }, [db, session, version, focus])
   const old = seen.current?.db === db ? seen.current.cells : null
   const cells = new Map<string, string | null>()
   const parts = now.map(({ t, view }) => ({ name: t.name, cols: view.cols.map((c) => c.name), total: view.rows.length, rows: view.rows.slice(0, rows).map((r, i) => ({ id: view.ids[i]!, vals: r.map((v, j) => { const k = `${t.name}.${view.ids[i]}.${view.cols[j]!.name}`, s = show(v); cells.set(k, s); return { s, fresh: !!old && old.get(k) !== s } }) })) }))
@@ -53,5 +53,5 @@ export function LiveDocs({ sh, version }: { sh: Shell; version: number }) {
   if (!c.length) return <p className="soft small">No collections yet. Insert a document and one will appear here.</p>
   return <div className="live">{c.map((x, i) => <details key={x.name} open={i === 0}><summary>{x.name} <span className="soft small num" style={{ fontWeight: 450, fontStretch: '100%' }}>{x.docs.length} documents</span></summary><div className="docs">{x.docs.slice(0, 8).map((d, j) => <DocText key={j} v={d} width={46} />)}{x.docs.length > 8 && <span className="soft small">and {x.docs.length - 8} more</span>}</div></details>)}</div>
 }
-export const Live = ({ lab }: { lab: Lab }) => lab.db ? <LiveTables db={lab.db} session={lab.session} version={lab.version} /> : <LiveDocs sh={lab.sh!} version={lab.version} />
+export const Live = ({ lab, focus }: { lab: Lab; focus?: string }) => lab.db ? <LiveTables db={lab.db} session={lab.session} version={lab.version} focus={focus} /> : <LiveDocs sh={lab.sh!} version={lab.version} />
 export { Grid }

@@ -1,0 +1,1 @@
+{ "name": "Baori", "short_name": "Baori", "description": "Learn MySQL and MongoDB, all the way down", "start_url": "./map", "scope": "./", "display": "standalone", "background_color": "#f3d9d4", "theme_color": "#4a1440", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }] }
