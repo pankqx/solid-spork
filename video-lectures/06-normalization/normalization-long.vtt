@@ -1,0 +1,366 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.558
+You rename one course.
+
+2
+00:00:01.938 --> 00:00:05.864
+Now the database believes the same course has two different names.
+
+3
+00:00:06.244 --> 00:00:07.491
+Nothing stopped you.
+
+4
+00:00:07.871 --> 00:00:09.874
+That is not a bug in MySQL.
+
+5
+00:00:10.254 --> 00:00:13.700
+It is a design problem, and normalization is the cure.
+
+6
+00:00:14.850 --> 00:00:18.953
+Welcome to Baori, where you learn MySQL and MongoDB, from
+
+7
+00:00:18.953 --> 00:00:21.976
+your first table to the engine underneath.
+
+8
+00:00:22.355 --> 00:00:24.999
+It is free, and the link is in the description.
+
+9
+00:00:26.249 --> 00:00:29.620
+In Baori, every example runs right in your browser.
+
+10
+00:00:30.000 --> 00:00:34.326
+You can even step through a query, and watch each row stay or fall away.
+
+11
+00:00:35.676 --> 00:00:41.991
+In this video: Normalization: 1NF, 2NF, 3NF.
+
+12
+00:00:42.371 --> 00:00:43.889
+Here is what you will learn.
+
+13
+00:00:44.739 --> 00:00:46.807
+Why repeated facts are dangerous.
+
+14
+00:00:47.187 --> 00:00:50.357
+First normal form: one value in each box.
+
+15
+00:00:50.737 --> 00:00:53.813
+Second normal form: facts about the whole key.
+
+16
+00:00:54.193 --> 00:00:57.035
+And third normal form: nothing but the key.
+
+17
+00:00:58.485 --> 00:01:00.513
+Here is a table of exam results.
+
+18
+00:01:00.893 --> 00:01:04.023
+Each row has a roll number, a course, the student's
+
+19
+00:01:04.023 --> 00:01:06.355
+name, the course title, and the marks.
+
+20
+00:01:07.205 --> 00:01:08.301
+Look at the title.
+
+21
+00:01:08.681 --> 00:01:10.921
+Databases is written three times.
+
+22
+00:01:11.301 --> 00:01:13.434
+The same fact, in three places.
+
+23
+00:01:14.284 --> 00:01:20.336
+Now we rename course one oh one to DBMS, but our update only touches one row.
+
+24
+00:01:20.716 --> 00:01:26.626
+The table now says course one oh one is called DBMS, and also Databases.
+
+25
+00:01:30.476 --> 00:01:32.429
+This is called an update anomaly.
+
+26
+00:01:32.809 --> 00:01:33.823
+There are two more.
+
+27
+00:01:34.203 --> 00:01:37.092
+You cannot add a new course until a student takes it.
+
+28
+00:01:37.472 --> 00:01:41.205
+And if the last student leaves a course, the course disappears with them.
+
+29
+00:01:42.055 --> 00:01:47.303
+Normalization means splitting a table, so that every fact is stored exactly once.
+
+30
+00:01:47.683 --> 00:01:50.133
+There are a few steps, called normal forms.
+
+31
+00:01:53.983 --> 00:01:56.253
+The course name lives in many rows.
+
+32
+00:01:56.633 --> 00:01:58.450
+What could go wrong when it changes?
+
+33
+00:02:04.300 --> 00:02:05.623
+First normal form.
+
+34
+00:02:06.003 --> 00:02:07.669
+One value in each box.
+
+35
+00:02:08.519 --> 00:02:11.009
+Here, Asha's phones column holds a list.
+
+36
+00:02:11.389 --> 00:02:16.146
+You cannot search for one of her numbers, stop a repeat, or delete just one.
+
+37
+00:02:16.526 --> 00:02:19.063
+A list in a box breaks first normal form.
+
+38
+00:02:19.443 --> 00:02:22.937
+And so would columns like phone one, phone two, phone three.
+
+39
+00:02:23.787 --> 00:02:26.059
+The cure: give phones their own table.
+
+40
+00:02:26.439 --> 00:02:27.934
+One row for each phone.
+
+41
+00:02:28.784 --> 00:02:33.307
+Second normal form is about tables whose key has more than one column.
+
+42
+00:02:33.687 --> 00:02:34.917
+Back to our results.
+
+43
+00:02:35.297 --> 00:02:37.206
+The key is roll and course together.
+
+44
+00:02:37.587 --> 00:02:39.346
+One student, in one course.
+
+45
+00:02:40.196 --> 00:02:41.757
+Marks needs the whole key.
+
+46
+00:02:42.137 --> 00:02:45.316
+You need both the student and the course to know a mark.
+
+47
+00:02:46.166 --> 00:02:48.799
+But the student's name depends only on roll.
+
+48
+00:02:49.179 --> 00:02:51.431
+And the title depends only on course.
+
+49
+00:02:51.811 --> 00:02:53.113
+Half the key is enough.
+
+50
+00:02:53.493 --> 00:02:57.732
+These are partial dependencies, and second normal form forbids them.
+
+51
+00:03:01.582 --> 00:03:04.922
+So each partial dependency moves to its own table.
+
+52
+00:03:05.302 --> 00:03:07.109
+Students, with roll and name.
+
+53
+00:03:07.489 --> 00:03:09.410
+Courses, with course and title.
+
+54
+00:03:09.790 --> 00:03:13.194
+And results keeps only what needs the whole key: the marks.
+
+55
+00:03:14.044 --> 00:03:16.065
+Now Databases is written once.
+
+56
+00:03:16.445 --> 00:03:19.243
+Rename it, and there is only one place to change.
+
+57
+00:03:19.623 --> 00:03:21.767
+The anomaly cannot happen any more.
+
+58
+00:03:22.617 --> 00:03:25.967
+Third normal form catches one more kind of mistake.
+
+59
+00:03:26.347 --> 00:03:30.038
+Here is a table of employees, with the name of their department.
+
+60
+00:03:30.888 --> 00:03:33.733
+The key is just id, so there is no half key.
+
+61
+00:03:34.113 --> 00:03:37.689
+But dept name does not really depend on the employee.
+
+62
+00:03:38.069 --> 00:03:39.953
+It depends on dept id.
+
+63
+00:03:40.333 --> 00:03:43.252
+And dept id depends on the employee.
+
+64
+00:03:43.632 --> 00:03:46.793
+A fact about the department is stuck to every employee.
+
+65
+00:03:47.643 --> 00:03:52.038
+This is a transitive dependency, and third normal form removes it.
+
+66
+00:03:52.418 --> 00:03:54.230
+Departments get their own table.
+
+67
+00:03:54.610 --> 00:03:57.137
+Employees keep only the dept id.
+
+68
+00:03:57.987 --> 00:04:00.307
+There is a famous way to remember all three.
+
+69
+00:04:00.687 --> 00:04:05.052
+Every fact must depend on the key, the whole key, and nothing but the key.
+
+70
+00:04:08.902 --> 00:04:14.220
+And BCNF, Boyce Codd normal form, is a slightly stricter version of third.
+
+71
+00:04:14.600 --> 00:04:19.144
+Nearly every table in third normal form is already in BCNF.
+
+72
+00:04:19.994 --> 00:04:21.022
+Let's recap.
+
+73
+00:04:21.872 --> 00:04:23.672
+Repeated facts can disagree.
+
+74
+00:04:24.052 --> 00:04:27.222
+First normal form: one value in each box.
+
+75
+00:04:27.602 --> 00:04:30.314
+Second: no fact about only part of the key.
+
+76
+00:04:30.694 --> 00:04:33.421
+Third: no fact about something other than the key.
+
+77
+00:04:33.801 --> 00:04:37.044
+Split the table, and each fact lives in one place.
+
+78
+00:04:38.894 --> 00:04:39.743
+Quick check.
+
+79
+00:04:40.123 --> 00:04:46.075
+A table order items has the key order id and product id, and also the product name.
+
+80
+00:04:46.455 --> 00:04:48.832
+Which normal form does product name break?
+
+81
+00:04:54.682 --> 00:04:56.110
+Second normal form.
+
+82
+00:04:56.490 --> 00:05:01.115
+Product name depends only on product id, which is just part of the key.
+
+83
+00:05:01.495 --> 00:05:03.131
+Move it to a products table.
+
+84
+00:05:04.981 --> 00:05:06.347
+Now try it yourself.
+
+85
+00:05:06.727 --> 00:05:12.508
+Open the step called First and second normal form, in Baori, and run the examples.
+
+86
+00:05:12.888 --> 00:05:15.006
+Running them yourself is how it sticks.
+
+87
+00:05:16.456 --> 00:05:20.210
+Then test yourself on forty two practice problems, with hints.
+
+88
+00:05:20.590 --> 00:05:22.853
+And a few minutes a day keeps your well full.
+
+89
+00:05:24.203 --> 00:05:25.483
+Thanks for watching!
+
+90
+00:05:25.863 --> 00:05:31.623
+Learn databases, from your first table to the engine underneath, for free, on Baori.
+
+91
+00:05:32.003 --> 00:05:33.790
+The link is in the description.
+

@@ -16,4 +16,6 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 | 03 | INNER JOIN vs LEFT JOIN | [long](03-joins/joins-long.mp4) | [short](03-joins/joins-short.mp4) | [thumbnail](03-joins/joins-thumbnail.jpg) |
 | 04 | GROUP BY and HAVING | [long](04-group-by-having/group-by-having-long.mp4) | [short](04-group-by-having/group-by-having-short.mp4) | [thumbnail](04-group-by-having/group-by-having-thumbnail.jpg) |
 | 05 | Window functions, explained | [long](05-window-functions/window-functions-long.mp4) | [short](05-window-functions/window-functions-short.mp4) | [thumbnail](05-window-functions/window-functions-thumbnail.jpg) |
+| 06 | Normalization: 1NF, 2NF, 3NF | [long](06-normalization/normalization-long.mp4) | [short](06-normalization/normalization-short.mp4) | [thumbnail](06-normalization/normalization-thumbnail.jpg) |
+| 07 | How an index works: the B+tree | [long](07-b-plus-tree/b-plus-tree-long.mp4) | [short](07-b-plus-tree/b-plus-tree-short.mp4) | [thumbnail](07-b-plus-tree/b-plus-tree-thumbnail.jpg) |
 | 14 | 14-null | - | [short](14-null/null-short.mp4) | - |

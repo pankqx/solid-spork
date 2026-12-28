@@ -1,0 +1,374 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.199
+Your table has six million rows.
+
+2
+00:00:02.579 --> 00:00:06.661
+You ask for one of them, and MySQL answers in a millisecond.
+
+3
+00:00:07.041 --> 00:00:10.778
+How can it find one row among millions, without reading them all?
+
+4
+00:00:11.928 --> 00:00:16.030
+Welcome to Baori, where you learn MySQL and MongoDB, from
+
+5
+00:00:16.030 --> 00:00:19.053
+your first table to the engine underneath.
+
+6
+00:00:19.433 --> 00:00:22.077
+It is free, and the link is in the description.
+
+7
+00:00:23.327 --> 00:00:26.697
+In Baori, every example runs right in your browser.
+
+8
+00:00:27.077 --> 00:00:31.404
+You can even step through a query, and watch each row stay or fall away.
+
+9
+00:00:32.754 --> 00:00:35.966
+In this video: How an index works: the B+tree.
+
+10
+00:00:36.346 --> 00:00:37.864
+Here is what you will learn.
+
+11
+00:00:38.714 --> 00:00:40.442
+What it costs to read everything.
+
+12
+00:00:40.822 --> 00:00:42.253
+What an index really is.
+
+13
+00:00:42.633 --> 00:00:45.555
+How a B plus tree finds a key, in a few steps.
+
+14
+00:00:45.935 --> 00:00:48.716
+And why it stays so flat, even when it grows.
+
+15
+00:00:50.166 --> 00:00:52.108
+Here is a table of taxi rides.
+
+16
+00:00:52.488 --> 00:00:54.420
+We want ride number sixty five.
+
+17
+00:00:54.800 --> 00:00:58.704
+With no index, MySQL has only one way to find it.
+
+18
+00:00:59.554 --> 00:01:03.436
+It reads every row, from the first to the last, and checks each one.
+
+19
+00:01:03.816 --> 00:01:05.850
+This is called a full table scan.
+
+20
+00:01:06.700 --> 00:01:08.044
+Ten rows is nothing.
+
+21
+00:01:08.424 --> 00:01:12.829
+But with six million rides, it reads six million rows, to return one.
+
+22
+00:01:13.679 --> 00:01:15.739
+Reading six million rows is slow.
+
+23
+00:01:16.119 --> 00:01:18.044
+What would you build to skip most of them?
+
+24
+00:01:23.894 --> 00:01:25.408
+An index fixes this.
+
+25
+00:01:25.788 --> 00:01:31.258
+An index is a second copy of a column, kept sorted, with a pointer back to each row.
+
+26
+00:01:32.108 --> 00:01:33.199
+Sorted is good.
+
+27
+00:01:33.579 --> 00:01:37.953
+But a sorted list of six million keys is still far too long to read.
+
+28
+00:01:38.333 --> 00:01:40.621
+So the database builds steps down to it.
+
+29
+00:01:41.001 --> 00:01:42.161
+A B plus tree.
+
+30
+00:01:46.011 --> 00:01:47.517
+Every box is a page.
+
+31
+00:01:47.897 --> 00:01:50.035
+The bottom pages are called leaves.
+
+32
+00:01:50.415 --> 00:01:52.204
+They hold all the keys, in order.
+
+33
+00:01:53.054 --> 00:01:56.775
+The leaves are linked to each other, so you can walk sideways through them.
+
+34
+00:01:57.624 --> 00:02:00.697
+Above them are pages that hold only signposts.
+
+35
+00:02:01.076 --> 00:02:03.018
+Smaller than twenty, go left.
+
+36
+00:02:03.398 --> 00:02:04.945
+Twenty or more, go right.
+
+37
+00:02:05.795 --> 00:02:08.338
+And at the very top, one page: the root.
+
+38
+00:02:08.718 --> 00:02:11.841
+Every search starts here, and takes a few steps down.
+
+39
+00:02:12.221 --> 00:02:13.929
+Like walking down a stepwell.
+
+40
+00:02:14.779 --> 00:02:16.343
+Let's find sixty five.
+
+41
+00:02:16.723 --> 00:02:20.069
+At the root: sixty five is forty or more, so go right.
+
+42
+00:02:20.919 --> 00:02:23.008
+Next page: sixty and eighty.
+
+43
+00:02:23.388 --> 00:02:26.514
+Sixty five is between them, so take the middle path.
+
+44
+00:02:27.364 --> 00:02:29.981
+And here is the leaf, with sixty five in it.
+
+45
+00:02:30.361 --> 00:02:31.124
+Found it.
+
+46
+00:02:31.504 --> 00:02:34.020
+From there, a pointer leads straight to the row.
+
+47
+00:02:34.870 --> 00:02:36.198
+Three pages read.
+
+48
+00:02:36.578 --> 00:02:38.149
+Not six million rows.
+
+49
+00:02:41.999 --> 00:02:44.020
+The linked leaves give us something else.
+
+50
+00:02:44.400 --> 00:02:45.259
+Ranges.
+
+51
+00:02:45.639 --> 00:02:48.614
+Say, ids between twenty five and forty five.
+
+52
+00:02:49.464 --> 00:02:51.985
+Go down to twenty five, the usual way.
+
+53
+00:02:52.365 --> 00:02:56.439
+Then simply walk sideways along the leaves, until you pass forty five.
+
+54
+00:02:57.289 --> 00:03:01.001
+This is why databases use trees, and not hash tables.
+
+55
+00:03:01.381 --> 00:03:04.663
+A hash finds one key fast, but it loses the order.
+
+56
+00:03:05.043 --> 00:03:09.715
+So it cannot do between, less than, sorting, or a name that starts with D E.
+
+57
+00:03:13.565 --> 00:03:15.997
+Real pages are much bigger than ours.
+
+58
+00:03:16.377 --> 00:03:19.278
+One page can point to about four hundred others.
+
+59
+00:03:19.658 --> 00:03:21.310
+Watch how fast that grows.
+
+60
+00:03:22.160 --> 00:03:24.528
+One level reaches four hundred rows.
+
+61
+00:03:24.908 --> 00:03:27.622
+Two levels: one hundred and sixty thousand.
+
+62
+00:03:28.002 --> 00:03:30.178
+Three levels: sixty four million.
+
+63
+00:03:30.558 --> 00:03:32.707
+Four levels: twenty five billion.
+
+64
+00:03:34.057 --> 00:03:37.320
+So any row among millions is three or four steps away.
+
+65
+00:03:37.700 --> 00:03:42.645
+And the top pages stay in memory, so often only the last step touches the disk.
+
+66
+00:03:43.495 --> 00:03:45.336
+What happens when a leaf fills up?
+
+67
+00:03:45.716 --> 00:03:47.556
+Our pages hold three keys.
+
+68
+00:03:47.936 --> 00:03:49.555
+Let's insert seventy two.
+
+69
+00:03:50.405 --> 00:03:52.965
+The leaf is too full, so it splits in two.
+
+70
+00:03:53.345 --> 00:03:57.975
+And one key, seventy, moves up into the parent page, as a new signpost.
+
+71
+00:03:58.825 --> 00:04:01.540
+If the parent fills up too, it splits as well.
+
+72
+00:04:01.920 --> 00:04:05.386
+And when the root splits, the tree gets a new level, at the top.
+
+73
+00:04:05.766 --> 00:04:08.902
+So every leaf is always the same number of steps away.
+
+74
+00:04:12.752 --> 00:04:13.780
+Let's recap.
+
+75
+00:04:14.630 --> 00:04:17.821
+Without an index, MySQL reads every row.
+
+76
+00:04:18.201 --> 00:04:22.570
+An index is a sorted copy of a column, built as a B plus tree.
+
+77
+00:04:22.950 --> 00:04:26.387
+Signpost pages lead down to the leaves, which hold
+
+78
+00:04:26.387 --> 00:04:29.137
+every key in order, linked side by side.
+
+79
+00:04:29.517 --> 00:04:33.698
+A few steps reach any row, and ranges are a walk along the leaves.
+
+80
+00:04:35.548 --> 00:04:36.397
+Quick check.
+
+81
+00:04:36.777 --> 00:04:39.646
+A hash index finds one key in a single step.
+
+82
+00:04:40.026 --> 00:04:43.994
+So why can it not answer WHERE id BETWEEN twenty five AND forty five?
+
+83
+00:04:49.844 --> 00:04:53.108
+Because a hash scatters the keys and loses their order.
+
+84
+00:04:53.488 --> 00:04:58.309
+A B plus tree keeps keys sorted, so a range is just a walk along the leaves.
+
+85
+00:05:00.159 --> 00:05:01.525
+Now try it yourself.
+
+86
+00:05:01.905 --> 00:05:05.094
+Open the step called The stepwell inside every
+
+87
+00:05:05.094 --> 00:05:07.729
+index, in Baori, and run the examples.
+
+88
+00:05:08.109 --> 00:05:10.227
+Running them yourself is how it sticks.
+
+89
+00:05:11.677 --> 00:05:15.431
+Then test yourself on forty two practice problems, with hints.
+
+90
+00:05:15.811 --> 00:05:18.073
+And a few minutes a day keeps your well full.
+
+91
+00:05:19.423 --> 00:05:20.704
+Thanks for watching!
+
+92
+00:05:21.084 --> 00:05:26.844
+Learn databases, from your first table to the engine underneath, for free, on Baori.
+
+93
+00:05:27.224 --> 00:05:29.011
+The link is in the description.
+

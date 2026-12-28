@@ -1,0 +1,8 @@
+Normalization: 1NF, 2NF, 3NF #shorts
+
+Why do databases split one table into many? Watch this rename go wrong.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/designing/first-and-second
+
+#sql #database #coding #shorts

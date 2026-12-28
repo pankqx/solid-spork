@@ -1,0 +1,8 @@
+How an index works: the B+tree #shorts
+
+How does a database find one row among millions, in a millisecond?
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/speed/b-plus-tree
+
+#sql #database #coding #shorts

@@ -1,0 +1,20 @@
+How an index works: the B+tree | Databases explained simply
+
+Your table has six million rows. You ask for one of them, and MySQL answers in a millisecond. How can it find one row among millions, without reading them all?
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "The stepwell inside every index": https://pankqx.github.io/solid-spork/step/speed/b-plus-tree
+
+Chapters
+0:00 Intro
+0:50 1 · Reading everything
+1:24 2 · A sorted copy
+1:46 3 · The B+tree
+2:15 4 · Finding 65
+2:42 5 · Ranges
+3:13 6 · Why it is so flat
+3:43 7 · How it grows
+4:13 Recap
+4:35 Quick check
+
+#sql #mysql #database #dbms #learnsql
