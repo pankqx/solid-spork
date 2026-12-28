@@ -1,0 +1,8 @@
+The CAP theorem, simply #shorts
+
+Pick two of three? That is not really what the CAP theorem says.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/water/cap
+
+#sql #database #coding #shorts

@@ -1,0 +1,90 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.369
+Pick two of three?
+
+2
+00:00:01.749 --> 00:00:04.474
+That is not really what the CAP theorem says.
+
+3
+00:00:05.624 --> 00:00:07.027
+This is Baori.
+
+4
+00:00:07.407 --> 00:00:10.086
+Learn databases from your first table to
+
+5
+00:00:10.086 --> 00:00:12.229
+the engine underneath, for free.
+
+6
+00:00:13.279 --> 00:00:15.903
+Two database servers, in two cities.
+
+7
+00:00:16.283 --> 00:00:18.342
+The cable between them is cut.
+
+8
+00:00:18.722 --> 00:00:20.743
+This is a network partition.
+
+9
+00:00:21.593 --> 00:00:23.710
+Now a write arrives in Mumbai,
+
+10
+00:00:23.710 --> 00:00:25.263
+and a read in Chennai.
+
+11
+00:00:25.643 --> 00:00:27.227
+The system must choose.
+
+12
+00:00:28.077 --> 00:00:30.039
+Refuse to answer until the
+
+13
+00:00:30.039 --> 00:00:32.000
+cable is back: consistent.
+
+14
+00:00:32.380 --> 00:00:34.298
+Or answer with what it has,
+
+15
+00:00:34.298 --> 00:00:35.932
+perhaps old: available.
+
+16
+00:00:36.312 --> 00:00:37.352
+Not both.
+
+17
+00:00:38.202 --> 00:00:40.466
+Networks always fail sometimes.
+
+18
+00:00:40.846 --> 00:00:42.837
+So the real choice is C or
+
+19
+00:00:42.837 --> 00:00:44.522
+A, during a partition.
+
+20
+00:00:46.172 --> 00:00:47.506
+Thanks for watching!
+
+21
+00:00:47.886 --> 00:00:50.545
+Learn databases for free on Baori.
+
+22
+00:00:50.925 --> 00:00:52.887
+The link is in the description.
+

@@ -28,3 +28,4 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 | 15 | Read EXPLAIN in 60 seconds | - | [short](15-explain/explain-short.mp4) | - |
 | 16 | Covering indexes | - | [short](16-covering-index/covering-index-short.mp4) | - |
 | 17 | How a database survives a crash | - | [short](17-crash-recovery/crash-recovery-short.mp4) | - |
+| 18 | The CAP theorem, simply | - | [short](18-cap/cap-short.mp4) | - |
