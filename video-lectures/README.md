@@ -18,4 +18,7 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 | 05 | Window functions, explained | [long](05-window-functions/window-functions-long.mp4) | [short](05-window-functions/window-functions-short.mp4) | [thumbnail](05-window-functions/window-functions-thumbnail.jpg) |
 | 06 | Normalization: 1NF, 2NF, 3NF | [long](06-normalization/normalization-long.mp4) | [short](06-normalization/normalization-short.mp4) | [thumbnail](06-normalization/normalization-thumbnail.jpg) |
 | 07 | How an index works: the B+tree | [long](07-b-plus-tree/b-plus-tree-long.mp4) | [short](07-b-plus-tree/b-plus-tree-short.mp4) | [thumbnail](07-b-plus-tree/b-plus-tree-thumbnail.jpg) |
+| 08 | Composite indexes and the leftmost rule | [long](08-composite-index/composite-index-long.mp4) | [short](08-composite-index/composite-index-short.mp4) | [thumbnail](08-composite-index/composite-index-thumbnail.jpg) |
+| 09 | Transactions and ACID | [long](09-acid/acid-long.mp4) | [short](09-acid/acid-short.mp4) | [thumbnail](09-acid/acid-thumbnail.jpg) |
+| 10 | Dirty reads, phantoms and isolation levels | [long](10-isolation-levels/isolation-levels-long.mp4) | [short](10-isolation-levels/isolation-levels-short.mp4) | [thumbnail](10-isolation-levels/isolation-levels-thumbnail.jpg) |
 | 14 | 14-null | - | [short](14-null/null-short.mp4) | - |

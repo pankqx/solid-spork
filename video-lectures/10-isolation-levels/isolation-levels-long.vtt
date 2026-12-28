@@ -1,0 +1,338 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.570
+Two people use the same bank database at the same moment.
+
+2
+00:00:03.950 --> 00:00:06.851
+One of them reads a balance that never existed.
+
+3
+00:00:07.232 --> 00:00:08.882
+How is that even possible?
+
+4
+00:00:10.032 --> 00:00:14.134
+Welcome to Baori, where you learn MySQL and MongoDB, from
+
+5
+00:00:14.134 --> 00:00:17.157
+your first table to the engine underneath.
+
+6
+00:00:17.537 --> 00:00:20.181
+It is free, and the link is in the description.
+
+7
+00:00:21.430 --> 00:00:24.801
+In Baori, every example runs right in your browser.
+
+8
+00:00:25.181 --> 00:00:29.508
+You can even step through a query, and watch each row stay or fall away.
+
+9
+00:00:30.858 --> 00:00:34.826
+In this video: Dirty reads, phantoms and isolation levels.
+
+10
+00:00:35.206 --> 00:00:36.724
+Here is what you will learn.
+
+11
+00:00:37.574 --> 00:00:41.592
+The three read problems: dirty, non repeatable, and phantom.
+
+12
+00:00:41.972 --> 00:00:43.733
+The four isolation levels.
+
+13
+00:00:44.113 --> 00:00:46.246
+What MySQL does by default.
+
+14
+00:00:46.626 --> 00:00:48.137
+And how to pick the right one.
+
+15
+00:00:49.587 --> 00:00:51.454
+Here are two sessions, A and B.
+
+16
+00:00:51.834 --> 00:00:55.311
+Two people, connected to the same bank, at the same time.
+
+17
+00:00:55.691 --> 00:00:57.002
+Watch both sides.
+
+18
+00:00:57.852 --> 00:01:01.471
+A starts a transaction, and sets Asha's balance to ninety
+
+19
+00:01:01.471 --> 00:01:04.265
+nine thousand, nine hundred and ninety nine.
+
+20
+00:01:04.645 --> 00:01:05.933
+A has not committed.
+
+21
+00:01:06.783 --> 00:01:09.889
+Now B reads Asha's balance, and sees ninety nine
+
+22
+00:01:09.889 --> 00:01:12.414
+thousand, nine hundred and ninety nine.
+
+23
+00:01:13.264 --> 00:01:15.856
+Then A changes its mind, and rolls back.
+
+24
+00:01:16.236 --> 00:01:18.424
+The balance goes back to five thousand.
+
+25
+00:01:18.804 --> 00:01:20.995
+B saw a balance that never existed.
+
+26
+00:01:21.375 --> 00:01:24.917
+This is a dirty read: reading work that was never committed.
+
+27
+00:01:28.767 --> 00:01:31.775
+Your friend changed a row, but has not committed yet.
+
+28
+00:01:32.155 --> 00:01:33.561
+Should you be able to see it?
+
+29
+00:01:39.411 --> 00:01:40.655
+The second problem.
+
+30
+00:01:41.035 --> 00:01:43.915
+B starts a report, and reads Asha's balance.
+
+31
+00:01:44.295 --> 00:01:45.394
+Five thousand.
+
+32
+00:01:46.244 --> 00:01:49.370
+Meanwhile, A updates the balance to one, and commits.
+
+33
+00:01:50.220 --> 00:01:52.908
+B reads the same row again, in the same
+
+34
+00:01:52.908 --> 00:01:56.079
+transaction, and gets a different answer: one.
+
+35
+00:01:56.459 --> 00:02:00.555
+Half of B's report used five thousand, and the other half used one.
+
+36
+00:02:00.935 --> 00:02:02.929
+This is a non repeatable read.
+
+37
+00:02:06.779 --> 00:02:08.004
+The third problem.
+
+38
+00:02:08.384 --> 00:02:11.239
+B counts the accounts with more than two thousand.
+
+39
+00:02:11.619 --> 00:02:12.583
+There are three.
+
+40
+00:02:13.433 --> 00:02:17.365
+A opens a new account for Zoya, with eight thousand, and commits.
+
+41
+00:02:18.215 --> 00:02:20.412
+B counts again, and now there are four.
+
+42
+00:02:20.792 --> 00:02:23.308
+A row appeared out of nowhere, like a ghost.
+
+43
+00:02:23.688 --> 00:02:25.557
+That is why it is called a phantom.
+
+44
+00:02:29.407 --> 00:02:33.162
+To guard against these, SQL has four isolation levels.
+
+45
+00:02:33.542 --> 00:02:37.318
+Each one rules out more problems, and costs a little more waiting.
+
+46
+00:02:38.168 --> 00:02:41.665
+READ UNCOMMITTED allows everything, even dirty reads.
+
+47
+00:02:42.045 --> 00:02:44.074
+READ COMMITTED stops dirty reads.
+
+48
+00:02:44.454 --> 00:02:46.445
+You only ever see committed work.
+
+49
+00:02:47.295 --> 00:02:50.815
+REPEATABLE READ also stops non repeatable reads.
+
+50
+00:02:51.195 --> 00:02:53.335
+And SERIALIZABLE stops all three.
+
+51
+00:02:54.185 --> 00:02:58.110
+MySQL uses REPEATABLE READ, unless you change it.
+
+52
+00:02:58.490 --> 00:03:02.565
+PostgreSQL, Oracle and SQL Server use READ COMMITTED.
+
+53
+00:03:02.945 --> 00:03:09.089
+And in MySQL's InnoDB, plain reads at REPEATABLE READ do not see phantoms either.
+
+54
+00:03:09.939 --> 00:03:11.795
+How does REPEATABLE READ do it?
+
+55
+00:03:12.175 --> 00:03:14.936
+Let's replay the second problem, at this level.
+
+56
+00:03:15.786 --> 00:03:17.414
+B reads five thousand.
+
+57
+00:03:17.794 --> 00:03:20.922
+At that first read, B takes a snapshot of the data.
+
+58
+00:03:21.772 --> 00:03:24.035
+A sets the balance to one, and commits.
+
+59
+00:03:24.415 --> 00:03:27.416
+But B reads again, and still sees five thousand.
+
+60
+00:03:27.796 --> 00:03:32.660
+B keeps working with its own snapshot, so its report always agrees with itself.
+
+61
+00:03:33.510 --> 00:03:36.807
+Only after B commits does it see the new world, with one.
+
+62
+00:03:37.657 --> 00:03:40.137
+And SERIALIZABLE goes one step further.
+
+63
+00:03:40.517 --> 00:03:44.425
+A plain SELECT inside a transaction locks what it reads, so
+
+64
+00:03:44.425 --> 00:03:47.472
+a writer has to wait until the reader is done.
+
+65
+00:03:51.322 --> 00:03:52.350
+Let's recap.
+
+66
+00:03:53.200 --> 00:03:55.397
+A dirty read sees uncommitted work.
+
+67
+00:03:55.777 --> 00:03:59.292
+A non repeatable read gets two answers for one row.
+
+68
+00:03:59.672 --> 00:04:01.782
+A phantom is a row that appears.
+
+69
+00:04:02.162 --> 00:04:04.593
+Four levels rule out more and more of them.
+
+70
+00:04:04.973 --> 00:04:09.643
+MySQL's default is REPEATABLE READ, which reads from a snapshot.
+
+71
+00:04:11.493 --> 00:04:12.342
+Quick check.
+
+72
+00:04:12.722 --> 00:04:17.288
+A nightly report runs ten queries, and the totals must agree with each other.
+
+73
+00:04:17.668 --> 00:04:20.357
+What is the lowest isolation level that will do?
+
+74
+00:04:26.207 --> 00:04:27.397
+REPEATABLE READ.
+
+75
+00:04:27.777 --> 00:04:32.577
+Run all ten queries in one transaction, and they all read the same snapshot.
+
+76
+00:04:32.957 --> 00:04:35.351
+Nobody has to wait for the report, either.
+
+77
+00:04:37.201 --> 00:04:38.566
+Now try it yourself.
+
+78
+00:04:38.946 --> 00:04:44.429
+Open the step called Four levels of isolation, in Baori, and run the examples.
+
+79
+00:04:44.809 --> 00:04:46.927
+Running them yourself is how it sticks.
+
+80
+00:04:48.377 --> 00:04:52.131
+Then test yourself on forty two practice problems, with hints.
+
+81
+00:04:52.511 --> 00:04:54.774
+And a few minutes a day keeps your well full.
+
+82
+00:04:56.124 --> 00:04:57.404
+Thanks for watching!
+
+83
+00:04:57.784 --> 00:05:03.544
+Learn databases, from your first table to the engine underneath, for free, on Baori.
+
+84
+00:05:03.924 --> 00:05:05.711
+The link is in the description.
+

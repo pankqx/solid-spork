@@ -1,0 +1,18 @@
+Composite indexes and the leftmost rule | Databases explained simply
+
+You added an index on three columns. Some queries got fast. Others are still slow, and use no index at all. Why does the same index help one query, and ignore another?
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "Indexes on several columns": https://pankqx.github.io/solid-spork/step/speed/composite
+
+Chapters
+0:00 Intro
+0:50 1 · The phone book
+1:19 2 · Sorted by three columns
+1:45 3 · The leftmost prefix
+2:23 4 · Skip the first column
+2:54 5 · Gaps and ranges
+3:42 Recap
+4:05 Quick check
+
+#sql #mysql #database #dbms #learnsql

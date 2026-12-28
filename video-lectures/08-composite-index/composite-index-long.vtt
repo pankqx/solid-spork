@@ -1,0 +1,362 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.381
+You added an index on three columns.
+
+2
+00:00:02.761 --> 00:00:04.314
+Some queries got fast.
+
+3
+00:00:04.694 --> 00:00:07.593
+Others are still slow, and use no index at all.
+
+4
+00:00:07.973 --> 00:00:11.677
+Why does the same index help one query, and ignore another?
+
+5
+00:00:12.827 --> 00:00:16.930
+Welcome to Baori, where you learn MySQL and MongoDB, from
+
+6
+00:00:16.930 --> 00:00:19.953
+your first table to the engine underneath.
+
+7
+00:00:20.333 --> 00:00:22.976
+It is free, and the link is in the description.
+
+8
+00:00:24.226 --> 00:00:27.597
+In Baori, every example runs right in your browser.
+
+9
+00:00:27.977 --> 00:00:32.303
+You can even step through a query, and watch each row stay or fall away.
+
+10
+00:00:33.653 --> 00:00:37.344
+In this video: Composite indexes and the leftmost rule.
+
+11
+00:00:37.724 --> 00:00:39.242
+Here is what you will learn.
+
+12
+00:00:40.092 --> 00:00:42.613
+How an index on several columns is sorted.
+
+13
+00:00:42.993 --> 00:00:44.595
+The leftmost prefix rule.
+
+14
+00:00:44.975 --> 00:00:46.829
+Why a range stops the index.
+
+15
+00:00:47.209 --> 00:00:49.035
+And how to choose the column order.
+
+16
+00:00:50.485 --> 00:00:51.774
+Think of a phone book.
+
+17
+00:00:52.154 --> 00:00:53.675
+It is sorted by surname.
+
+18
+00:00:54.055 --> 00:00:56.457
+And inside each surname, by first name.
+
+19
+00:00:57.307 --> 00:00:59.547
+Finding everyone called Rao is fast.
+
+20
+00:00:59.927 --> 00:01:01.830
+They sit together, in one run.
+
+21
+00:01:02.210 --> 00:01:03.758
+You jump to R, and read.
+
+22
+00:01:04.608 --> 00:01:06.401
+And Rao, Asha is fast too.
+
+23
+00:01:06.781 --> 00:01:08.736
+Jump to the Raos, then to Asha.
+
+24
+00:01:09.586 --> 00:01:11.669
+But everyone whose first name is Asha?
+
+25
+00:01:12.049 --> 00:01:13.796
+They are scattered all over the book.
+
+26
+00:01:14.176 --> 00:01:16.021
+The sorting does not help at all.
+
+27
+00:01:16.401 --> 00:01:18.174
+You have to read every page.
+
+28
+00:01:19.024 --> 00:01:22.502
+An index on several columns works exactly like that.
+
+29
+00:01:22.882 --> 00:01:25.635
+Here is an index on city, status, and fare.
+
+30
+00:01:26.485 --> 00:01:27.905
+It is sorted by city.
+
+31
+00:01:28.285 --> 00:01:30.226
+Inside each city, by status.
+
+32
+00:01:30.606 --> 00:01:32.621
+And inside each status, by fare.
+
+33
+00:01:33.471 --> 00:01:36.671
+The phone book is sorted by last name, then first name.
+
+34
+00:01:37.051 --> 00:01:39.455
+Can it help you find everyone called Ravi?
+
+35
+00:01:45.305 --> 00:01:47.112
+Ask for city equals Kochi.
+
+36
+00:01:47.492 --> 00:01:51.531
+All the Kochi entries sit together, so the index jumps straight to them.
+
+37
+00:01:52.381 --> 00:01:54.000
+Add status equals booked.
+
+38
+00:01:54.380 --> 00:01:57.571
+Inside Kochi, the booked ones also sit together.
+
+39
+00:01:57.951 --> 00:01:59.252
+The run gets shorter.
+
+40
+00:02:00.102 --> 00:02:01.799
+Add fare more than five hundred.
+
+41
+00:02:02.179 --> 00:02:05.303
+Inside Kochi and booked, the fares are sorted, so
+
+42
+00:02:05.303 --> 00:02:07.597
+the index narrows it to two entries.
+
+43
+00:02:07.978 --> 00:02:09.480
+All three columns help.
+
+44
+00:02:10.330 --> 00:02:15.258
+So an index can be used for its first column, its first two, or its first three.
+
+45
+00:02:15.638 --> 00:02:16.975
+Always from the left.
+
+46
+00:02:17.355 --> 00:02:19.494
+This is the leftmost prefix rule.
+
+47
+00:02:23.344 --> 00:02:24.914
+Now skip the first column.
+
+48
+00:02:25.294 --> 00:02:27.471
+Ask only for status equals booked.
+
+49
+00:02:28.321 --> 00:02:31.934
+The booked entries are scattered, one group inside every city.
+
+50
+00:02:32.314 --> 00:02:34.434
+Just like every Asha in the phone book.
+
+51
+00:02:34.814 --> 00:02:39.117
+The index cannot jump to them, so MySQL reads the whole table.
+
+52
+00:02:39.967 --> 00:02:42.859
+And the order you write the conditions does not matter.
+
+53
+00:02:43.239 --> 00:02:47.063
+Status first, or city first, MySQL sorts that out.
+
+54
+00:02:47.443 --> 00:02:49.897
+Only the order inside the index matters.
+
+55
+00:02:53.747 --> 00:02:54.785
+One more trap.
+
+56
+00:02:55.165 --> 00:02:58.444
+City equals Kochi, and fare more than five hundred.
+
+57
+00:02:58.824 --> 00:03:00.538
+We skipped status, in the middle.
+
+58
+00:03:01.388 --> 00:03:03.286
+The index finds Kochi fast.
+
+59
+00:03:03.666 --> 00:03:07.890
+But inside Kochi, fares are sorted per status, not in one line.
+
+60
+00:03:08.270 --> 00:03:10.045
+So only the city part helps.
+
+61
+00:03:10.425 --> 00:03:12.270
+The fares are checked one by one.
+
+62
+00:03:13.120 --> 00:03:15.511
+A range stops the index in the same way.
+
+63
+00:03:15.891 --> 00:03:20.032
+After a range, the next columns are no longer in one sorted run.
+
+64
+00:03:20.412 --> 00:03:23.842
+So the golden rule is: columns compared with equals
+
+65
+00:03:23.842 --> 00:03:26.599
+go first, and the range column goes last.
+
+66
+00:03:30.449 --> 00:03:36.093
+For example, an app that always runs WHERE shop id equals something, AND created
+
+67
+00:03:36.093 --> 00:03:40.326
+at after a date, wants an index on shop id, then created at.
+
+68
+00:03:40.706 --> 00:03:41.647
+In that order.
+
+69
+00:03:42.497 --> 00:03:43.525
+Let's recap.
+
+70
+00:03:44.375 --> 00:03:48.444
+An index on several columns is sorted by the first column, then
+
+71
+00:03:48.444 --> 00:03:51.414
+the second, then the third, like a phone book.
+
+72
+00:03:51.794 --> 00:03:56.167
+It can be used for any prefix from the left, but never by skipping a column.
+
+73
+00:03:56.547 --> 00:03:58.822
+A range ends what the index can do.
+
+74
+00:03:59.202 --> 00:04:02.850
+So put equality columns first, and the range column last.
+
+75
+00:04:04.700 --> 00:04:05.549
+Quick check.
+
+76
+00:04:05.929 --> 00:04:07.910
+You have an index on a, then b.
+
+77
+00:04:08.290 --> 00:04:10.509
+Your query says WHERE b equals five.
+
+78
+00:04:10.889 --> 00:04:14.089
+Can MySQL use the index to find the rows?
+
+79
+00:04:19.939 --> 00:04:20.520
+No.
+
+80
+00:04:20.900 --> 00:04:23.440
+b is the second column, and you skipped a.
+
+81
+00:04:23.820 --> 00:04:28.172
+The b values are scattered inside every a, so MySQL scans.
+
+82
+00:04:28.552 --> 00:04:30.746
+You need an index that starts with b.
+
+83
+00:04:32.596 --> 00:04:33.962
+Now try it yourself.
+
+84
+00:04:34.342 --> 00:04:40.166
+Open the step called Indexes on several columns, in Baori, and run the examples.
+
+85
+00:04:40.546 --> 00:04:42.663
+Running them yourself is how it sticks.
+
+86
+00:04:44.113 --> 00:04:47.868
+Then test yourself on forty two practice problems, with hints.
+
+87
+00:04:48.248 --> 00:04:50.510
+And a few minutes a day keeps your well full.
+
+88
+00:04:51.860 --> 00:04:53.141
+Thanks for watching!
+
+89
+00:04:53.521 --> 00:04:59.281
+Learn databases, from your first table to the engine underneath, for free, on Baori.
+
+90
+00:04:59.661 --> 00:05:01.448
+The link is in the description.
+

@@ -1,0 +1,17 @@
+Transactions and ACID | Databases explained simply
+
+Asha sends Bilal five hundred rupees. Halfway through, the power goes out. The money has left Asha's account, but it never reached Bilal. Where did it go?
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "All or nothing": https://pankqx.github.io/solid-spork/step/many/all-or-nothing
+
+Chapters
+0:00 Intro
+0:49 1 · One transfer, two changes
+1:26 2 · All or nothing
+2:08 3 · ACID
+2:59 4 · The autocommit trap
+3:21 Recap
+3:41 Quick check
+
+#sql #mysql #database #dbms #learnsql

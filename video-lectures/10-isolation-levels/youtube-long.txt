@@ -1,0 +1,18 @@
+Dirty reads, phantoms and isolation levels | Databases explained simply
+
+Two people use the same bank database at the same moment. One of them reads a balance that never existed. How is that even possible?
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "Four levels of isolation": https://pankqx.github.io/solid-spork/step/many/isolation-levels
+
+Chapters
+0:00 Intro
+0:49 1 · Dirty read
+1:39 2 · Non-repeatable read
+2:07 3 · Phantom read
+2:29 4 · Four levels
+3:10 5 · The snapshot
+3:51 Recap
+4:11 Quick check
+
+#sql #mysql #database #dbms #learnsql

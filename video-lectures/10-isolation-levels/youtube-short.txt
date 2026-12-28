@@ -1,0 +1,8 @@
+Dirty reads, phantoms and isolation levels #shorts
+
+Can your query see a balance that never existed? Yes. It is called a dirty read.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/many/isolation-levels
+
+#sql #database #coding #shorts

@@ -1,0 +1,8 @@
+Composite indexes and the leftmost rule #shorts
+
+Your index on two columns is being ignored? It is the phone book rule.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/speed/composite
+
+#sql #database #coding #shorts

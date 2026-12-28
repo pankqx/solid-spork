@@ -1,0 +1,8 @@
+Transactions and ACID #shorts
+
+A bank transfer is two updates. What if the power fails in between?
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/many/all-or-nothing
+
+#sql #database #coding #shorts
