@@ -1,0 +1,16 @@
+GROUP BY and HAVING | Databases explained simply
+
+How many students live in each city? You could count them by hand, one by one. Or you could let the database sort them into piles, and count the piles.
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "Filter the groups": https://pankqx.github.io/solid-spork/step/gathering/having
+
+Chapters
+0:00 Intro
+0:47 1 · Into groups
+1:50 2 · WHERE vs HAVING
+2:45 3 · The column rule
+3:13 Recap
+3:31 Quick check
+
+#sql #mysql #database #dbms #learnsql

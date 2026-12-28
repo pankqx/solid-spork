@@ -1,0 +1,8 @@
+GROUP BY and HAVING #shorts
+
+WHERE or HAVING? Most people guess. Here is the real difference, in one minute.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/gathering/having
+
+#sql #database #coding #shorts

@@ -1,0 +1,74 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.341
+WHERE or HAVING?
+
+2
+00:00:01.721 --> 00:00:03.066
+Most people guess.
+
+3
+00:00:03.446 --> 00:00:05.953
+Here is the real difference, in one minute.
+
+4
+00:00:07.103 --> 00:00:08.505
+This is Baori.
+
+5
+00:00:08.885 --> 00:00:11.564
+Learn databases from your first table to
+
+6
+00:00:11.564 --> 00:00:13.707
+the engine underneath, for free.
+
+7
+00:00:14.757 --> 00:00:17.136
+GROUP BY city puts students from
+
+8
+00:00:17.136 --> 00:00:19.218
+the same city into one pile.
+
+9
+00:00:20.068 --> 00:00:22.424
+WHERE runs first, on single rows.
+
+10
+00:00:22.804 --> 00:00:25.438
+It drops students before the piles are made.
+
+11
+00:00:26.288 --> 00:00:28.218
+HAVING runs after counting.
+
+12
+00:00:28.598 --> 00:00:30.522
+It drops whole piles, like
+
+13
+00:00:30.522 --> 00:00:32.667
+cities with only one student.
+
+14
+00:00:33.517 --> 00:00:34.588
+Rows: WHERE.
+
+15
+00:00:34.968 --> 00:00:36.157
+Groups: HAVING.
+
+16
+00:00:37.807 --> 00:00:39.141
+Thanks for watching!
+
+17
+00:00:39.521 --> 00:00:42.181
+Learn databases for free on Baori.
+
+18
+00:00:42.561 --> 00:00:44.522
+The link is in the description.
+

@@ -1,0 +1,358 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:04.950
+You join students to their departments, and one student disappears from the result.
+
+2
+00:00:05.330 --> 00:00:06.141
+No error.
+
+3
+00:00:06.521 --> 00:00:07.457
+No warning.
+
+4
+00:00:07.837 --> 00:00:08.718
+Just gone.
+
+5
+00:00:09.098 --> 00:00:10.353
+Where did Joel go?
+
+6
+00:00:11.503 --> 00:00:15.605
+Welcome to Baori, where you learn MySQL and MongoDB, from
+
+7
+00:00:15.605 --> 00:00:18.628
+your first table to the engine underneath.
+
+8
+00:00:19.008 --> 00:00:21.652
+It is free, and the link is in the description.
+
+9
+00:00:22.902 --> 00:00:26.272
+In Baori, every example runs right in your browser.
+
+10
+00:00:26.652 --> 00:00:30.979
+You can even step through a query, and watch each row stay or fall away.
+
+11
+00:00:32.329 --> 00:00:35.217
+In this video: INNER JOIN vs LEFT JOIN.
+
+12
+00:00:35.597 --> 00:00:37.115
+Here is what you will learn.
+
+13
+00:00:37.965 --> 00:00:39.415
+What a join really does.
+
+14
+00:00:39.795 --> 00:00:42.439
+The difference between INNER JOIN and LEFT JOIN.
+
+15
+00:00:42.819 --> 00:00:44.899
+How to find rows with no partner.
+
+16
+00:00:45.279 --> 00:00:47.516
+And the trap that catches almost everyone.
+
+17
+00:00:48.966 --> 00:00:51.517
+Here are five students, and four departments.
+
+18
+00:00:51.897 --> 00:00:53.627
+They live in separate tables.
+
+19
+00:00:54.477 --> 00:00:56.719
+Each student has a dept id.
+
+20
+00:00:57.099 --> 00:00:59.388
+It points at the department with that id.
+
+21
+00:01:00.238 --> 00:01:01.280
+But look at Joel.
+
+22
+00:01:01.660 --> 00:01:03.386
+His dept id is NULL.
+
+23
+00:01:03.766 --> 00:01:05.420
+He has no department yet.
+
+24
+00:01:05.800 --> 00:01:08.188
+And Philosophy has no students at all.
+
+25
+00:01:09.038 --> 00:01:10.629
+Joel has no department.
+
+26
+00:01:11.009 --> 00:01:13.912
+When you join the two tables, what should happen to him?
+
+27
+00:01:19.762 --> 00:01:20.948
+Now we join them.
+
+28
+00:01:21.328 --> 00:01:24.440
+A join walks down the students, and for each one,
+
+29
+00:01:24.440 --> 00:01:26.853
+finds the department whose id matches.
+
+30
+00:01:27.703 --> 00:01:29.014
+Asha points at one.
+
+31
+00:01:29.394 --> 00:01:32.970
+That is Computer Science, so one row goes into the result.
+
+32
+00:01:33.350 --> 00:01:34.493
+Ravi, the same.
+
+33
+00:01:34.873 --> 00:01:36.323
+Meera, Mathematics.
+
+34
+00:01:36.703 --> 00:01:37.951
+Karthik, Physics.
+
+35
+00:01:39.401 --> 00:01:40.292
+Then Joel.
+
+36
+00:01:40.672 --> 00:01:44.085
+His dept id is NULL, and NULL matches nothing.
+
+37
+00:01:44.465 --> 00:01:45.854
+Not even another NULL.
+
+38
+00:01:46.234 --> 00:01:47.618
+So Joel is dropped.
+
+39
+00:01:48.468 --> 00:01:51.971
+Philosophy found no student, so it never appears either.
+
+40
+00:01:52.821 --> 00:01:54.143
+That is an INNER JOIN.
+
+41
+00:01:54.523 --> 00:01:57.359
+It keeps only the pairs that match, on both sides.
+
+42
+00:01:57.739 --> 00:01:58.700
+Four rows.
+
+43
+00:02:02.550 --> 00:02:05.174
+But we wanted every student, including Joel.
+
+44
+00:02:05.554 --> 00:02:07.292
+That is what LEFT JOIN is for.
+
+45
+00:02:08.142 --> 00:02:11.403
+LEFT JOIN keeps every row of the left table, the one
+
+46
+00:02:11.403 --> 00:02:14.288
+after FROM, whether or not it finds a partner.
+
+47
+00:02:15.138 --> 00:02:19.030
+Joel has no partner, so the department side is filled with NULL.
+
+48
+00:02:19.410 --> 00:02:20.932
+Now we get five rows.
+
+49
+00:02:21.782 --> 00:02:24.745
+RIGHT JOIN is the same thing, the other way round.
+
+50
+00:02:25.125 --> 00:02:27.863
+Most people always write LEFT, and swap the
+
+51
+00:02:27.863 --> 00:02:30.665
+tables, so the query reads in one direction.
+
+52
+00:02:34.515 --> 00:02:36.077
+Those NULLs are useful.
+
+53
+00:02:36.457 --> 00:02:39.312
+Let's find the departments that have no students at all.
+
+54
+00:02:40.162 --> 00:02:42.104
+Now departments is on the left.
+
+55
+00:02:42.484 --> 00:02:46.132
+Every department stays, and Philosophy gets a NULL student.
+
+56
+00:02:46.982 --> 00:02:51.498
+Then WHERE s dot id IS NULL keeps only the rows that found nobody.
+
+57
+00:02:51.878 --> 00:02:52.838
+Philosophy.
+
+58
+00:02:53.218 --> 00:02:55.037
+This is called an anti join.
+
+59
+00:02:55.887 --> 00:02:56.861
+Now the trap.
+
+60
+00:02:57.241 --> 00:03:00.212
+We want every student, with their department, but
+
+61
+00:03:00.212 --> 00:03:02.577
+only departments in the Ganga building.
+
+62
+00:03:03.427 --> 00:03:04.501
+This looks right.
+
+63
+00:03:04.881 --> 00:03:06.537
+But WHERE runs after the join.
+
+64
+00:03:06.917 --> 00:03:08.813
+For Joel, the building is NULL.
+
+65
+00:03:09.193 --> 00:03:12.775
+NULL is not equal to Ganga, so Joel is dropped again.
+
+66
+00:03:13.155 --> 00:03:15.868
+Your LEFT JOIN quietly became an INNER JOIN.
+
+67
+00:03:19.718 --> 00:03:21.670
+The fix: put the condition in ON.
+
+68
+00:03:22.050 --> 00:03:26.871
+Then it only decides which department matches, and every student still stays.
+
+69
+00:03:27.721 --> 00:03:28.749
+Let's recap.
+
+70
+00:03:29.599 --> 00:03:32.507
+A join matches rows using the ON condition.
+
+71
+00:03:32.887 --> 00:03:34.949
+INNER JOIN keeps only the matches.
+
+72
+00:03:35.329 --> 00:03:39.510
+LEFT JOIN keeps every row on the left, with NULL where nothing matched.
+
+73
+00:03:39.890 --> 00:03:43.542
+LEFT JOIN plus IS NULL finds rows with no partner.
+
+74
+00:03:43.922 --> 00:03:46.778
+And conditions on the right table belong in ON.
+
+75
+00:03:48.628 --> 00:03:49.477
+Quick check.
+
+76
+00:03:49.857 --> 00:03:52.797
+Five students, and one of them has no department.
+
+77
+00:03:53.177 --> 00:03:55.331
+You LEFT JOIN students to departments.
+
+78
+00:03:55.711 --> 00:03:57.131
+How many rows come back?
+
+79
+00:04:02.981 --> 00:04:03.683
+Five.
+
+80
+00:04:04.063 --> 00:04:05.933
+LEFT JOIN keeps every student.
+
+81
+00:04:06.313 --> 00:04:08.607
+Joel just gets NULL for his department.
+
+82
+00:04:10.457 --> 00:04:11.822
+Now try it yourself.
+
+83
+00:04:12.202 --> 00:04:16.388
+Open the step called LEFT JOIN, in Baori, and run the examples.
+
+84
+00:04:16.768 --> 00:04:18.885
+Running them yourself is how it sticks.
+
+85
+00:04:20.335 --> 00:04:24.090
+Then test yourself on forty two practice problems, with hints.
+
+86
+00:04:24.470 --> 00:04:26.732
+And a few minutes a day keeps your well full.
+
+87
+00:04:28.082 --> 00:04:29.363
+Thanks for watching!
+
+88
+00:04:29.743 --> 00:04:35.503
+Learn databases, from your first table to the engine underneath, for free, on Baori.
+
+89
+00:04:35.883 --> 00:04:37.670
+The link is in the description.
+

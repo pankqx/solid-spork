@@ -13,4 +13,7 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 |---|---|---|---|---|
 | 01 | How SQL really runs your query | [long](01-order-of-work/order-of-work-long.mp4) | [short](01-order-of-work/order-of-work-short.mp4) | [thumbnail](01-order-of-work/order-of-work-thumbnail.jpg) |
 | 02 | Primary keys and foreign keys | [long](02-keys/keys-long.mp4) | [short](02-keys/keys-short.mp4) | [thumbnail](02-keys/keys-thumbnail.jpg) |
+| 03 | INNER JOIN vs LEFT JOIN | [long](03-joins/joins-long.mp4) | [short](03-joins/joins-short.mp4) | [thumbnail](03-joins/joins-thumbnail.jpg) |
+| 04 | GROUP BY and HAVING | [long](04-group-by-having/group-by-having-long.mp4) | [short](04-group-by-having/group-by-having-short.mp4) | [thumbnail](04-group-by-having/group-by-having-thumbnail.jpg) |
+| 05 | Window functions, explained | [long](05-window-functions/window-functions-long.mp4) | [short](05-window-functions/window-functions-short.mp4) | [thumbnail](05-window-functions/window-functions-thumbnail.jpg) |
 | 14 | 14-null | - | [short](14-null/null-short.mp4) | - |

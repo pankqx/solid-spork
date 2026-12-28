@@ -1,0 +1,66 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.882
+INNER JOIN or LEFT JOIN?
+
+2
+00:00:02.262 --> 00:00:04.035
+Watch what happens to Joel.
+
+3
+00:00:05.185 --> 00:00:06.587
+This is Baori.
+
+4
+00:00:06.967 --> 00:00:09.646
+Learn databases from your first table to
+
+5
+00:00:09.646 --> 00:00:11.789
+the engine underneath, for free.
+
+6
+00:00:12.839 --> 00:00:14.985
+Each student points at a department.
+
+7
+00:00:15.365 --> 00:00:17.288
+Joel's department is NULL.
+
+8
+00:00:18.138 --> 00:00:20.462
+INNER JOIN keeps only the matches.
+
+9
+00:00:20.842 --> 00:00:23.692
+NULL matches nothing, so Joel is dropped.
+
+10
+00:00:24.542 --> 00:00:26.626
+LEFT JOIN keeps every student,
+
+11
+00:00:26.626 --> 00:00:28.570
+and fills the gap with NULL.
+
+12
+00:00:29.420 --> 00:00:31.171
+Want everyone on the left?
+
+13
+00:00:31.551 --> 00:00:32.854
+Use LEFT JOIN.
+
+14
+00:00:34.504 --> 00:00:35.839
+Thanks for watching!
+
+15
+00:00:36.219 --> 00:00:38.878
+Learn databases for free on Baori.
+
+16
+00:00:39.258 --> 00:00:41.219
+The link is in the description.
+

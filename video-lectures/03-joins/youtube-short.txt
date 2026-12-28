@@ -1,0 +1,8 @@
+INNER JOIN vs LEFT JOIN #shorts
+
+INNER JOIN or LEFT JOIN? Watch what happens to Joel.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/joining/left-join
+
+#sql #database #coding #shorts

@@ -1,0 +1,8 @@
+Window functions, explained #shorts
+
+GROUP BY or a window function? One squashes your rows. The other keeps them.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/nesting/window-functions
+
+#sql #database #coding #shorts

@@ -1,0 +1,17 @@
+Window functions, explained | Databases explained simply
+
+You want every professor, and next to each one, the average salary of their department. But GROUP BY squashes your rows, and the names disappear. So how do you keep them?
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "Window functions": https://pankqx.github.io/solid-spork/step/nesting/window-functions
+
+Chapters
+0:00 Intro
+0:48 1 · The problem
+1:18 2 · OVER keeps the rows
+2:08 3 · Ranking
+2:56 4 · Good to know
+3:07 Recap
+3:26 Quick check
+
+#sql #mysql #database #dbms #learnsql

@@ -1,0 +1,302 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.006
+You want every professor, and next to each one,
+
+2
+00:00:03.006 --> 00:00:05.376
+the average salary of their department.
+
+3
+00:00:05.756 --> 00:00:09.057
+But GROUP BY squashes your rows, and the names disappear.
+
+4
+00:00:09.437 --> 00:00:10.811
+So how do you keep them?
+
+5
+00:00:11.961 --> 00:00:16.064
+Welcome to Baori, where you learn MySQL and MongoDB, from
+
+6
+00:00:16.064 --> 00:00:19.087
+your first table to the engine underneath.
+
+7
+00:00:19.466 --> 00:00:22.110
+It is free, and the link is in the description.
+
+8
+00:00:23.360 --> 00:00:26.731
+In Baori, every example runs right in your browser.
+
+9
+00:00:27.111 --> 00:00:31.437
+You can even step through a query, and watch each row stay or fall away.
+
+10
+00:00:32.787 --> 00:00:35.657
+In this video: Window functions, explained.
+
+11
+00:00:36.037 --> 00:00:37.555
+Here is what you will learn.
+
+12
+00:00:38.405 --> 00:00:40.285
+Why GROUP BY loses your rows.
+
+13
+00:00:40.665 --> 00:00:42.229
+How OVER keeps every row.
+
+14
+00:00:42.609 --> 00:00:44.166
+What PARTITION BY means.
+
+15
+00:00:44.546 --> 00:00:46.465
+And how to rank rows, with ties.
+
+16
+00:00:47.915 --> 00:00:51.281
+Here are six professors, their department, and their salary.
+
+17
+00:00:52.131 --> 00:00:55.928
+With GROUP BY, we can get the average salary of each department.
+
+18
+00:00:56.778 --> 00:00:58.181
+But look at what came out.
+
+19
+00:00:58.561 --> 00:01:01.299
+Six rows went in, and only four came out.
+
+20
+00:01:01.679 --> 00:01:02.975
+One per department.
+
+21
+00:01:03.355 --> 00:01:04.508
+The names are gone.
+
+22
+00:01:04.888 --> 00:01:06.310
+GROUP BY squashed them.
+
+23
+00:01:07.160 --> 00:01:08.760
+GROUP BY squashed the rows.
+
+24
+00:01:09.140 --> 00:01:12.272
+Is there a way to get the average and keep every name?
+
+25
+00:01:18.122 --> 00:01:19.865
+Now add one word: OVER.
+
+26
+00:01:20.245 --> 00:01:23.943
+AVG of salary, OVER, partition by dept id.
+
+27
+00:01:24.793 --> 00:01:28.893
+Each row looks through a window at the other rows in its department,
+
+28
+00:01:28.893 --> 00:01:32.089
+works out the average, and stays exactly where it is.
+
+29
+00:01:33.439 --> 00:01:36.455
+PARTITION BY says which rows each window can see.
+
+30
+00:01:36.835 --> 00:01:39.513
+Here, the rows with the same dept id.
+
+31
+00:01:39.893 --> 00:01:45.034
+Dr. Lakshmi, Dr. Bose and Dr. Anand all see the same three salaries.
+
+32
+00:01:45.884 --> 00:01:48.067
+Six rows in, six rows out.
+
+33
+00:01:48.447 --> 00:01:50.025
+That is the whole difference.
+
+34
+00:01:50.405 --> 00:01:52.048
+GROUP BY squashes rows.
+
+35
+00:01:52.428 --> 00:01:54.084
+A window function keeps them.
+
+36
+00:01:57.934 --> 00:02:02.916
+And with empty brackets, OVER with nothing inside, the window is the whole table.
+
+37
+00:02:03.296 --> 00:02:07.447
+So you can show each salary as a percent of the total, on the same line.
+
+38
+00:02:08.297 --> 00:02:10.466
+Window functions can also rank.
+
+39
+00:02:10.846 --> 00:02:13.537
+RANK, OVER, order by salary descending.
+
+40
+00:02:14.387 --> 00:02:18.888
+The rows line up by salary, highest first, and each one gets its place.
+
+41
+00:02:19.268 --> 00:02:20.333
+One, two, three.
+
+42
+00:02:21.183 --> 00:02:22.076
+Now a tie.
+
+43
+00:02:22.456 --> 00:02:26.359
+Dr. Bose and Dr. Anand both earn ninety eight thousand.
+
+44
+00:02:26.739 --> 00:02:28.674
+RANK gives them both fourth place.
+
+45
+00:02:29.054 --> 00:02:32.425
+And the next one is sixth, because two people took place four.
+
+46
+00:02:33.275 --> 00:02:35.267
+ROW_NUMBER never gives a tie.
+
+47
+00:02:35.647 --> 00:02:37.879
+It just counts: four, five, six.
+
+48
+00:02:38.259 --> 00:02:42.420
+And DENSE_RANK gives a tie, but leaves no gap: four, four, five.
+
+49
+00:02:43.270 --> 00:02:45.464
+Want the top earner in each department?
+
+50
+00:02:45.844 --> 00:02:49.424
+Add PARTITION BY dept id inside the brackets, and
+
+51
+00:02:49.424 --> 00:02:52.201
+every department gets its own ranking.
+
+52
+00:02:56.051 --> 00:02:57.139
+One thing to know.
+
+53
+00:02:57.519 --> 00:03:00.805
+Window functions are worked out after WHERE and HAVING.
+
+54
+00:03:01.185 --> 00:03:03.150
+So you cannot filter on them in WHERE.
+
+55
+00:03:03.530 --> 00:03:06.602
+Wrap the query in a subquery, and filter outside.
+
+56
+00:03:07.452 --> 00:03:08.480
+Let's recap.
+
+57
+00:03:09.330 --> 00:03:13.996
+A window function does a sum, an average or a rank, without squashing rows.
+
+58
+00:03:14.376 --> 00:03:16.133
+OVER makes it a window function.
+
+59
+00:03:16.513 --> 00:03:19.124
+PARTITION BY splits the rows into windows.
+
+60
+00:03:19.504 --> 00:03:24.552
+And ORDER BY inside OVER lets you rank, with RANK, DENSE_RANK or ROW_NUMBER.
+
+61
+00:03:26.402 --> 00:03:27.251
+Quick check.
+
+62
+00:03:27.631 --> 00:03:28.842
+Six professors.
+
+63
+00:03:29.222 --> 00:03:32.379
+SELECT name, SUM of salary OVER, empty brackets.
+
+64
+00:03:32.759 --> 00:03:34.188
+How many rows come out?
+
+65
+00:03:40.038 --> 00:03:40.732
+Six.
+
+66
+00:03:41.112 --> 00:03:44.419
+A window function never changes the number of rows.
+
+67
+00:03:44.799 --> 00:03:49.023
+Every row gets the same total, six hundred and fifty eight thousand.
+
+68
+00:03:50.873 --> 00:03:52.238
+Now try it yourself.
+
+69
+00:03:52.618 --> 00:03:57.183
+Open the step called Window functions, in Baori, and run the examples.
+
+70
+00:03:57.563 --> 00:03:59.681
+Running them yourself is how it sticks.
+
+71
+00:04:01.131 --> 00:04:04.886
+Then test yourself on forty two practice problems, with hints.
+
+72
+00:04:05.266 --> 00:04:07.528
+And a few minutes a day keeps your well full.
+
+73
+00:04:08.878 --> 00:04:10.158
+Thanks for watching!
+
+74
+00:04:10.538 --> 00:04:16.298
+Learn databases, from your first table to the engine underneath, for free, on Baori.
+
+75
+00:04:16.678 --> 00:04:18.466
+The link is in the description.
+

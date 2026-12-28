@@ -1,0 +1,310 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.042
+How many students live in each city?
+
+2
+00:00:02.422 --> 00:00:04.991
+You could count them by hand, one by one.
+
+3
+00:00:05.371 --> 00:00:09.573
+Or you could let the database sort them into piles, and count the piles.
+
+4
+00:00:10.723 --> 00:00:14.826
+Welcome to Baori, where you learn MySQL and MongoDB, from
+
+5
+00:00:14.826 --> 00:00:17.849
+your first table to the engine underneath.
+
+6
+00:00:18.229 --> 00:00:20.872
+It is free, and the link is in the description.
+
+7
+00:00:22.122 --> 00:00:25.493
+In Baori, every example runs right in your browser.
+
+8
+00:00:25.873 --> 00:00:30.199
+You can even step through a query, and watch each row stay or fall away.
+
+9
+00:00:31.549 --> 00:00:33.868
+In this video: GROUP BY and HAVING.
+
+10
+00:00:34.248 --> 00:00:35.766
+Here is what you will learn.
+
+11
+00:00:36.616 --> 00:00:38.184
+How GROUP BY makes groups.
+
+12
+00:00:38.564 --> 00:00:41.127
+How COUNT, SUM and AVG squash each group.
+
+13
+00:00:41.507 --> 00:00:43.774
+The real difference between WHERE and HAVING.
+
+14
+00:00:44.154 --> 00:00:45.942
+And the one rule about columns.
+
+15
+00:00:47.392 --> 00:00:50.975
+Here are twelve students, with their city and their CGPA.
+
+16
+00:00:51.825 --> 00:00:56.003
+We ask: SELECT city, COUNT star, FROM students, GROUP BY city.
+
+17
+00:00:56.853 --> 00:01:00.992
+GROUP BY city puts every row with the same city into one pile.
+
+18
+00:01:01.372 --> 00:01:03.316
+All the Mangaluru students together.
+
+19
+00:01:03.696 --> 00:01:05.498
+All the Kochi students together.
+
+20
+00:01:06.748 --> 00:01:08.676
+Then COUNT star counts each pile.
+
+21
+00:01:09.056 --> 00:01:12.107
+Each pile becomes exactly one row in the result.
+
+22
+00:01:12.957 --> 00:01:14.264
+Twelve rows went in.
+
+23
+00:01:14.644 --> 00:01:16.976
+Seven came out, one for each city.
+
+24
+00:01:17.356 --> 00:01:20.165
+And look at the last one: Vikram has no city.
+
+25
+00:01:20.545 --> 00:01:22.301
+The NULLs get a group of their own.
+
+26
+00:01:23.151 --> 00:01:24.919
+COUNT is not the only one.
+
+27
+00:01:25.299 --> 00:01:30.782
+SUM, AVG, MIN and MAX also squash a whole pile into one value.
+
+28
+00:01:31.162 --> 00:01:35.748
+AVG of cgpa gives the average CGPA of each city.
+
+29
+00:01:39.598 --> 00:01:41.390
+You want only the big cities.
+
+30
+00:01:41.770 --> 00:01:44.288
+Can WHERE filter groups that do not exist yet?
+
+31
+00:01:50.138 --> 00:01:51.515
+Now a harder question.
+
+32
+00:01:51.895 --> 00:01:56.136
+Which cities have more than one student with a CGPA above seven?
+
+33
+00:01:56.986 --> 00:01:57.913
+First, WHERE.
+
+34
+00:01:58.293 --> 00:02:01.109
+It looks at each row, before any groups exist.
+
+35
+00:02:01.489 --> 00:02:05.408
+Four students have seven or less, or no CGPA at all.
+
+36
+00:02:05.788 --> 00:02:06.805
+They are dropped.
+
+37
+00:02:07.655 --> 00:02:10.663
+Then GROUP BY makes piles from the rows that are left.
+
+38
+00:02:11.043 --> 00:02:12.134
+Kochi has two.
+
+39
+00:02:12.514 --> 00:02:13.854
+Mangaluru has four.
+
+40
+00:02:14.234 --> 00:02:16.152
+Mysuru and Pune have one each.
+
+41
+00:02:17.002 --> 00:02:18.045
+Last, HAVING.
+
+42
+00:02:18.425 --> 00:02:20.878
+It looks at whole groups, after they are counted.
+
+43
+00:02:21.258 --> 00:02:24.042
+Keep a group only if its count is more than one.
+
+44
+00:02:24.422 --> 00:02:26.316
+Mysuru and Pune are dropped.
+
+45
+00:02:27.166 --> 00:02:29.001
+So here is the whole difference.
+
+46
+00:02:29.381 --> 00:02:31.521
+WHERE filters rows, before grouping.
+
+47
+00:02:31.901 --> 00:02:34.233
+HAVING filters groups, after counting.
+
+48
+00:02:38.083 --> 00:02:41.318
+That is why WHERE COUNT star greater than one is an error.
+
+49
+00:02:41.698 --> 00:02:44.337
+When WHERE runs, nothing has been counted yet.
+
+50
+00:02:45.187 --> 00:02:46.314
+One last rule.
+
+51
+00:02:46.694 --> 00:02:49.323
+Try to show the name, while grouping by city.
+
+52
+00:02:50.173 --> 00:02:51.887
+MySQL refuses.
+
+53
+00:02:52.267 --> 00:02:55.872
+Mangaluru's pile has four students, so it has four names.
+
+54
+00:02:56.252 --> 00:02:57.533
+Which one should it show?
+
+55
+00:02:57.913 --> 00:02:59.067
+It cannot choose.
+
+56
+00:02:59.917 --> 00:03:05.467
+So every column in SELECT must either be in GROUP BY, or inside a function
+
+57
+00:03:05.467 --> 00:03:09.517
+like COUNT or MAX, that turns the pile into one value.
+
+58
+00:03:13.367 --> 00:03:14.395
+Let's recap.
+
+59
+00:03:15.245 --> 00:03:18.277
+GROUP BY puts rows with the same value into one
+
+60
+00:03:18.277 --> 00:03:20.728
+group, and each group becomes one row.
+
+61
+00:03:21.108 --> 00:03:24.377
+COUNT, SUM and AVG squash a group into one value.
+
+62
+00:03:24.757 --> 00:03:26.642
+WHERE drops rows before grouping.
+
+63
+00:03:27.022 --> 00:03:29.115
+HAVING drops groups after counting.
+
+64
+00:03:30.965 --> 00:03:31.813
+Quick check.
+
+65
+00:03:32.193 --> 00:03:35.841
+You want cities whose average CGPA is above eight.
+
+66
+00:03:36.221 --> 00:03:38.818
+Does the condition go in WHERE or in HAVING?
+
+67
+00:03:44.668 --> 00:03:45.336
+HAVING.
+
+68
+00:03:45.716 --> 00:03:49.527
+The average only exists after the groups are made, so you
+
+69
+00:03:49.527 --> 00:03:52.468
+write HAVING AVG of cgpa greater than eight.
+
+70
+00:03:54.318 --> 00:03:55.684
+Now try it yourself.
+
+71
+00:03:56.064 --> 00:04:00.586
+Open the step called Filter the groups, in Baori, and run the examples.
+
+72
+00:04:00.966 --> 00:04:03.084
+Running them yourself is how it sticks.
+
+73
+00:04:04.534 --> 00:04:08.289
+Then test yourself on forty two practice problems, with hints.
+
+74
+00:04:08.669 --> 00:04:10.931
+And a few minutes a day keeps your well full.
+
+75
+00:04:12.281 --> 00:04:13.561
+Thanks for watching!
+
+76
+00:04:13.941 --> 00:04:19.701
+Learn databases, from your first table to the engine underneath, for free, on Baori.
+
+77
+00:04:20.081 --> 00:04:21.869
+The link is in the description.
+

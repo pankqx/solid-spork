@@ -1,0 +1,18 @@
+INNER JOIN vs LEFT JOIN | Databases explained simply
+
+You join students to their departments, and one student disappears from the result. No error. No warning. Just gone. Where did Joel go?
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "LEFT JOIN": https://pankqx.github.io/solid-spork/step/joining/left-join
+
+Chapters
+0:00 Intro
+0:49 1 · Two tables
+1:20 2 · INNER JOIN
+2:02 3 · LEFT JOIN
+2:34 4 · Who has nothing?
+2:56 5 · The ON or WHERE trap
+3:28 Recap
+3:48 Quick check
+
+#sql #mysql #database #dbms #learnsql
