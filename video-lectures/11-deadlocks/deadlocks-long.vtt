@@ -1,0 +1,326 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.421
+Two transfers run at the same moment.
+
+2
+00:00:02.801 --> 00:00:04.311
+Each one waits for the other.
+
+3
+00:00:04.691 --> 00:00:05.384
+Forever.
+
+4
+00:00:05.764 --> 00:00:08.956
+Until MySQL steps in, and kills one of them.
+
+5
+00:00:09.335 --> 00:00:10.530
+What just happened?
+
+6
+00:00:11.680 --> 00:00:15.782
+Welcome to Baori, where you learn MySQL and MongoDB, from
+
+7
+00:00:15.782 --> 00:00:18.805
+your first table to the engine underneath.
+
+8
+00:00:19.185 --> 00:00:21.829
+It is free, and the link is in the description.
+
+9
+00:00:23.079 --> 00:00:26.449
+In Baori, every example runs right in your browser.
+
+10
+00:00:26.829 --> 00:00:31.156
+You can even step through a query, and watch each row stay or fall away.
+
+11
+00:00:32.506 --> 00:00:34.826
+In this video: Deadlocks, explained.
+
+12
+00:00:35.206 --> 00:00:36.724
+Here is what you will learn.
+
+13
+00:00:37.574 --> 00:00:38.874
+What a row lock is.
+
+14
+00:00:39.254 --> 00:00:40.715
+How a deadlock forms.
+
+15
+00:00:41.095 --> 00:00:42.916
+What MySQL does about it.
+
+16
+00:00:43.296 --> 00:00:44.873
+And how to have fewer of them.
+
+17
+00:00:46.323 --> 00:00:49.536
+When a transaction changes a row, it locks that row.
+
+18
+00:00:49.916 --> 00:00:54.375
+Nobody else can change it, until the transaction commits or rolls back.
+
+19
+00:00:58.225 --> 00:01:00.925
+Each one holds a lock, and waits for the other's.
+
+20
+00:01:01.305 --> 00:01:02.440
+Who moves first?
+
+21
+00:01:08.290 --> 00:01:10.546
+Session A sends ten from Asha to Bilal.
+
+22
+00:01:10.925 --> 00:01:13.400
+Session B sends twenty from Bilal to Asha.
+
+23
+00:01:13.780 --> 00:01:15.341
+Both start a transaction.
+
+24
+00:01:16.191 --> 00:01:17.645
+A takes ten from Asha.
+
+25
+00:01:18.025 --> 00:01:20.016
+Now A holds the lock on row one.
+
+26
+00:01:20.866 --> 00:01:22.438
+B takes twenty from Bilal.
+
+27
+00:01:22.818 --> 00:01:24.728
+B holds the lock on row two.
+
+28
+00:01:25.578 --> 00:01:28.345
+Now A wants to add ten to Bilal, in row two.
+
+29
+00:01:28.725 --> 00:01:30.119
+But B holds row two.
+
+30
+00:01:30.499 --> 00:01:31.431
+So A waits.
+
+31
+00:01:32.281 --> 00:01:35.169
+And B wants to add twenty to Asha, in row one.
+
+32
+00:01:35.549 --> 00:01:36.867
+But A holds row one.
+
+33
+00:01:37.247 --> 00:01:38.488
+So B waits too.
+
+34
+00:01:39.338 --> 00:01:40.473
+A waits for B.
+
+35
+00:01:40.853 --> 00:01:41.896
+B waits for A.
+
+36
+00:01:42.276 --> 00:01:43.726
+Neither can ever move.
+
+37
+00:01:44.106 --> 00:01:45.744
+This circle is a deadlock.
+
+38
+00:01:49.594 --> 00:01:52.624
+InnoDB notices the circle at once.
+
+39
+00:01:53.004 --> 00:01:56.188
+It picks one transaction as the victim, and rolls the
+
+40
+00:01:56.188 --> 00:01:58.892
+whole of it back, with error twelve thirteen.
+
+41
+00:01:59.742 --> 00:02:04.392
+Row two is free again, so A goes on, finishes its transfer, and commits.
+
+42
+00:02:05.242 --> 00:02:09.305
+So a deadlock is not a disaster, and not a bug in MySQL.
+
+43
+00:02:09.685 --> 00:02:11.120
+It is a normal event.
+
+44
+00:02:11.500 --> 00:02:16.214
+Your code should expect error twelve thirteen, and simply retry the transaction.
+
+45
+00:02:20.064 --> 00:02:22.923
+You can have far fewer of them, with four habits.
+
+46
+00:02:23.773 --> 00:02:24.365
+One.
+
+47
+00:02:24.745 --> 00:02:26.959
+Always lock rows in the same order.
+
+48
+00:02:27.339 --> 00:02:32.133
+If every transfer updates the smaller id first, the circle can never form.
+
+49
+00:02:32.983 --> 00:02:33.601
+Two.
+
+50
+00:02:33.981 --> 00:02:35.547
+Keep transactions short.
+
+51
+00:02:35.927 --> 00:02:40.262
+No web requests and no waiting for people, inside a transaction.
+
+52
+00:02:41.112 --> 00:02:41.783
+Three.
+
+53
+00:02:42.163 --> 00:02:46.145
+Use indexes, so that an update locks only the rows it needs.
+
+54
+00:02:46.995 --> 00:02:47.774
+And four.
+
+55
+00:02:48.154 --> 00:02:51.660
+Lock everything you need at the start, with SELECT FOR UPDATE.
+
+56
+00:02:52.910 --> 00:02:56.622
+One more error to know: twelve oh five, lock wait timeout.
+
+57
+00:02:57.002 --> 00:02:58.631
+That one is not a circle.
+
+58
+00:02:59.011 --> 00:03:01.160
+Someone just held a lock for too long.
+
+59
+00:03:01.540 --> 00:03:04.849
+After fifty seconds, MySQL gives up on that one
+
+60
+00:03:04.849 --> 00:03:07.876
+statement, but your transaction stays open.
+
+61
+00:03:09.326 --> 00:03:10.354
+Let's recap.
+
+62
+00:03:11.204 --> 00:03:13.935
+A transaction locks the rows it changes.
+
+63
+00:03:14.315 --> 00:03:17.442
+When two transactions each hold a lock the other
+
+64
+00:03:17.442 --> 00:03:19.918
+wants, they form a circle: a deadlock.
+
+65
+00:03:20.298 --> 00:03:24.619
+InnoDB rolls one back, with error twelve thirteen, and you retry.
+
+66
+00:03:24.999 --> 00:03:28.178
+Lock in the same order, and keep transactions short.
+
+67
+00:03:30.028 --> 00:03:30.877
+Quick check.
+
+68
+00:03:31.257 --> 00:03:34.394
+Transfer one updates account four, then account one.
+
+69
+00:03:34.774 --> 00:03:37.864
+Transfer two updates account one, then account four.
+
+70
+00:03:38.244 --> 00:03:40.352
+How do you make a deadlock impossible?
+
+71
+00:03:46.202 --> 00:03:48.199
+Make both lock in the same order.
+
+72
+00:03:48.579 --> 00:03:53.066
+For example, always update the smaller id first: account one, then
+
+73
+00:03:53.066 --> 00:03:56.669
+account four, even when the money goes the other way.
+
+74
+00:03:58.519 --> 00:03:59.884
+Now try it yourself.
+
+75
+00:04:00.264 --> 00:04:04.323
+Open the step called Deadlocks, in Baori, and run the examples.
+
+76
+00:04:04.703 --> 00:04:06.820
+Running them yourself is how it sticks.
+
+77
+00:04:08.270 --> 00:04:12.025
+Then test yourself on forty two practice problems, with hints.
+
+78
+00:04:12.405 --> 00:04:14.667
+And a few minutes a day keeps your well full.
+
+79
+00:04:16.017 --> 00:04:17.298
+Thanks for watching!
+
+80
+00:04:17.678 --> 00:04:23.438
+Learn databases, from your first table to the engine underneath, for free, on Baori.
+
+81
+00:04:23.818 --> 00:04:25.605
+The link is in the description.
+

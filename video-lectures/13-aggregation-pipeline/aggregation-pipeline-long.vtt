@@ -1,0 +1,306 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:04.630
+In SQL, you write one big query, and the database works out the steps.
+
+2
+00:00:05.010 --> 00:00:10.613
+In MongoDB's aggregation pipeline, you write the steps yourself, one after another.
+
+3
+00:00:10.993 --> 00:00:12.263
+Like a kitchen line.
+
+4
+00:00:13.413 --> 00:00:17.516
+Welcome to Baori, where you learn MySQL and MongoDB, from
+
+5
+00:00:17.516 --> 00:00:20.538
+your first table to the engine underneath.
+
+6
+00:00:20.918 --> 00:00:23.562
+It is free, and the link is in the description.
+
+7
+00:00:24.812 --> 00:00:28.182
+In Baori, every example runs right in your browser.
+
+8
+00:00:28.562 --> 00:00:32.889
+You can even step through a query, and watch each row stay or fall away.
+
+9
+00:00:34.239 --> 00:00:37.971
+In this video: The MongoDB aggregation pipeline.
+
+10
+00:00:38.351 --> 00:00:39.869
+Here is what you will learn.
+
+11
+00:00:40.719 --> 00:00:41.975
+What a pipeline is.
+
+12
+00:00:42.355 --> 00:00:44.998
+The stages match, group, sort and limit.
+
+13
+00:00:45.378 --> 00:00:47.241
+How each stage maps to SQL.
+
+14
+00:00:47.621 --> 00:00:49.745
+And why the order of stages matters.
+
+15
+00:00:51.195 --> 00:00:52.623
+Think of a kitchen line.
+
+16
+00:00:53.003 --> 00:00:55.943
+Each cook does one thing, and passes the plate on.
+
+17
+00:00:56.323 --> 00:00:58.396
+A pipeline is a list of stages.
+
+18
+00:00:58.776 --> 00:01:00.862
+Documents go into the first stage.
+
+19
+00:01:01.242 --> 00:01:03.311
+Whatever comes out goes into the next.
+
+20
+00:01:04.161 --> 00:01:05.419
+Here is the question.
+
+21
+00:01:05.799 --> 00:01:09.565
+Which cities have the most students with a CGPA above seven?
+
+22
+00:01:09.945 --> 00:01:11.127
+Show the top two.
+
+23
+00:01:11.977 --> 00:01:14.537
+Stage one filters, stage two groups.
+
+24
+00:01:14.917 --> 00:01:17.449
+Does the order of stages change the answer?
+
+25
+00:01:23.299 --> 00:01:24.902
+Twelve documents go in.
+
+26
+00:01:25.282 --> 00:01:26.549
+Stage one, match.
+
+27
+00:01:26.929 --> 00:01:32.217
+Like WHERE in SQL, it keeps only the documents with a CGPA above seven.
+
+28
+00:01:32.597 --> 00:01:33.609
+Eight come out.
+
+29
+00:01:34.459 --> 00:01:35.715
+Stage two, group.
+
+30
+00:01:36.095 --> 00:01:39.572
+Like GROUP BY, it makes one new document for each city,
+
+31
+00:01:39.572 --> 00:01:42.102
+and sum one counts the students in each.
+
+32
+00:01:42.952 --> 00:01:44.395
+Notice the dollar sign.
+
+33
+00:01:44.775 --> 00:01:48.460
+In a stage, dollar city means: the value of the city field.
+
+34
+00:01:48.840 --> 00:01:51.087
+That is how group knows what to group by.
+
+35
+00:01:54.937 --> 00:01:57.817
+Stage three, sort, by n, largest first.
+
+36
+00:01:58.197 --> 00:01:59.708
+Stage four, limit two.
+
+37
+00:02:00.088 --> 00:02:02.567
+Mangaluru with four, and Kochi with two.
+
+38
+00:02:03.417 --> 00:02:08.456
+The same answer as the SQL query with WHERE, GROUP BY, ORDER BY and LIMIT.
+
+39
+00:02:08.836 --> 00:02:12.815
+But here, you can see every step, and count what comes out of each one.
+
+40
+00:02:16.665 --> 00:02:19.351
+Here is how the common stages map to SQL.
+
+41
+00:02:20.201 --> 00:02:21.231
+Match is WHERE.
+
+42
+00:02:21.611 --> 00:02:23.902
+Or HAVING, when it comes after a group.
+
+43
+00:02:24.282 --> 00:02:25.603
+Group is GROUP BY.
+
+44
+00:02:25.983 --> 00:02:29.439
+Project picks the fields, like the column list in SELECT.
+
+45
+00:02:29.819 --> 00:02:32.753
+And set adds a computed field, keeping the rest.
+
+46
+00:02:34.003 --> 00:02:35.442
+Two more are worth knowing.
+
+47
+00:02:35.822 --> 00:02:40.643
+Unwind turns one document with a list into one document per item.
+
+48
+00:02:41.023 --> 00:02:44.207
+And lookup joins in documents from another collection.
+
+49
+00:02:45.457 --> 00:02:47.997
+Now, the one rule that surprises people.
+
+50
+00:02:48.377 --> 00:02:51.521
+Unlike a SQL query, a pipeline does exactly what
+
+51
+00:02:51.521 --> 00:02:53.944
+you wrote, in the order you wrote it.
+
+52
+00:02:57.794 --> 00:03:00.019
+Put limit three first, and then match.
+
+53
+00:03:00.399 --> 00:03:05.882
+It takes any three students, and only then looks for a high CGPA among those three.
+
+54
+00:03:06.262 --> 00:03:07.667
+A different, wrong answer.
+
+55
+00:03:08.517 --> 00:03:09.828
+So put match first.
+
+56
+00:03:10.208 --> 00:03:14.341
+It is right more often, it shrinks the data early, and match at the
+
+57
+00:03:14.341 --> 00:03:17.733
+very start is the only place where it can use an index.
+
+58
+00:03:21.583 --> 00:03:22.612
+Let's recap.
+
+59
+00:03:23.462 --> 00:03:26.438
+An aggregation pipeline is a list of stages.
+
+60
+00:03:26.818 --> 00:03:28.858
+Documents flow through them in order.
+
+61
+00:03:29.238 --> 00:03:32.598
+Match filters, group groups, sort sorts, and limit cuts.
+
+62
+00:03:32.978 --> 00:03:35.560
+A dollar sign means the value of a field.
+
+63
+00:03:35.940 --> 00:03:37.320
+And match goes first.
+
+64
+00:03:39.170 --> 00:03:40.019
+Quick check.
+
+65
+00:03:40.399 --> 00:03:43.897
+A pipeline starts with sort, then limit five, then match.
+
+66
+00:03:44.277 --> 00:03:45.473
+What is wrong with it?
+
+67
+00:03:51.323 --> 00:03:55.845
+The match comes last, so it only filters the five documents that are left.
+
+68
+00:03:56.225 --> 00:04:00.407
+Put match first, so that it filters everything, and can use an index.
+
+69
+00:04:02.257 --> 00:04:03.622
+Now try it yourself.
+
+70
+00:04:04.002 --> 00:04:08.759
+Open the step called A line of stages, in Baori, and run the examples.
+
+71
+00:04:09.139 --> 00:04:11.257
+Running them yourself is how it sticks.
+
+72
+00:04:12.707 --> 00:04:16.462
+Then test yourself on forty two practice problems, with hints.
+
+73
+00:04:16.842 --> 00:04:19.104
+And a few minutes a day keeps your well full.
+
+74
+00:04:20.454 --> 00:04:21.734
+Thanks for watching!
+
+75
+00:04:22.114 --> 00:04:27.874
+Learn databases, from your first table to the engine underneath, for free, on Baori.
+
+76
+00:04:28.254 --> 00:04:30.042
+The link is in the description.
+

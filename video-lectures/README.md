@@ -21,4 +21,10 @@ To watch on GitHub: open a video file, then use the download button (or "View ra
 | 08 | Composite indexes and the leftmost rule | [long](08-composite-index/composite-index-long.mp4) | [short](08-composite-index/composite-index-short.mp4) | [thumbnail](08-composite-index/composite-index-thumbnail.jpg) |
 | 09 | Transactions and ACID | [long](09-acid/acid-long.mp4) | [short](09-acid/acid-short.mp4) | [thumbnail](09-acid/acid-thumbnail.jpg) |
 | 10 | Dirty reads, phantoms and isolation levels | [long](10-isolation-levels/isolation-levels-long.mp4) | [short](10-isolation-levels/isolation-levels-short.mp4) | [thumbnail](10-isolation-levels/isolation-levels-thumbnail.jpg) |
-| 14 | 14-null | - | [short](14-null/null-short.mp4) | - |
+| 11 | Deadlocks, explained | [long](11-deadlocks/deadlocks-long.mp4) | [short](11-deadlocks/deadlocks-short.mp4) | [thumbnail](11-deadlocks/deadlocks-thumbnail.jpg) |
+| 12 | MongoDB documents vs SQL tables | [long](12-documents/documents-long.mp4) | [short](12-documents/documents-short.mp4) | [thumbnail](12-documents/documents-thumbnail.jpg) |
+| 13 | The MongoDB aggregation pipeline | [long](13-aggregation-pipeline/aggregation-pipeline-long.mp4) | [short](13-aggregation-pipeline/aggregation-pipeline-short.mp4) | [thumbnail](13-aggregation-pipeline/aggregation-pipeline-thumbnail.jpg) |
+| 14 | Why = NULL finds nothing | - | [short](14-null/null-short.mp4) | - |
+| 15 | Read EXPLAIN in 60 seconds | - | [short](15-explain/explain-short.mp4) | - |
+| 16 | Covering indexes | - | [short](16-covering-index/covering-index-short.mp4) | - |
+| 17 | How a database survives a crash | - | [short](17-crash-recovery/crash-recovery-short.mp4) | - |

@@ -1,0 +1,8 @@
+Read EXPLAIN in 60 seconds #shorts
+
+Your query is slow. Stop guessing. Put one word in front of it.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/speed/explain
+
+#sql #database #coding #shorts

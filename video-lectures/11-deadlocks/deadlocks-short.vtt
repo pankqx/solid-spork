@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.122
+Two transactions, each waiting
+
+2
+00:00:02.122 --> 00:00:03.634
+for the other, forever.
+
+3
+00:00:04.014 --> 00:00:05.437
+This is a deadlock.
+
+4
+00:00:06.587 --> 00:00:07.990
+This is Baori.
+
+5
+00:00:08.370 --> 00:00:11.049
+Learn databases from your first table to
+
+6
+00:00:11.049 --> 00:00:13.192
+the engine underneath, for free.
+
+7
+00:00:14.242 --> 00:00:15.579
+A locks row one.
+
+8
+00:00:15.959 --> 00:00:17.460
+B locks row two.
+
+9
+00:00:18.310 --> 00:00:21.390
+Now A wants row two, and B wants row one.
+
+10
+00:00:21.770 --> 00:00:23.218
+Each waits for the other.
+
+11
+00:00:23.598 --> 00:00:25.006
+Nobody can move.
+
+12
+00:00:25.856 --> 00:00:28.494
+MySQL spots the circle, rolls one
+
+13
+00:00:28.494 --> 00:00:30.731
+back, and the other goes on.
+
+14
+00:00:31.111 --> 00:00:33.971
+Retry, and always lock in the same order.
+
+15
+00:00:35.421 --> 00:00:36.755
+Thanks for watching!
+
+16
+00:00:37.135 --> 00:00:39.794
+Learn databases for free on Baori.
+
+17
+00:00:40.175 --> 00:00:42.136
+The link is in the description.
+

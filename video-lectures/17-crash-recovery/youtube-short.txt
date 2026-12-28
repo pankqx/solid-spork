@@ -1,0 +1,8 @@
+How a database survives a crash #shorts
+
+You commit. The power goes out a millisecond later. Is your data safe?
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/water/surviving-a-crash
+
+#sql #database #coding #shorts

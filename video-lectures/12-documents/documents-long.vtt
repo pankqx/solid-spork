@@ -1,0 +1,326 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.841
+In MySQL, one student is spread across three tables.
+
+2
+00:00:04.221 --> 00:00:08.317
+In MongoDB, the same student can be one single document.
+
+3
+00:00:08.697 --> 00:00:09.910
+Which way is better?
+
+4
+00:00:10.290 --> 00:00:12.072
+It comes down to one question.
+
+5
+00:00:13.222 --> 00:00:17.324
+Welcome to Baori, where you learn MySQL and MongoDB, from
+
+6
+00:00:17.324 --> 00:00:20.347
+your first table to the engine underneath.
+
+7
+00:00:20.727 --> 00:00:23.371
+It is free, and the link is in the description.
+
+8
+00:00:24.621 --> 00:00:27.991
+In Baori, every example runs right in your browser.
+
+9
+00:00:28.371 --> 00:00:32.698
+You can even step through a query, and watch each row stay or fall away.
+
+10
+00:00:34.048 --> 00:00:38.187
+In this video: MongoDB documents vs SQL tables.
+
+11
+00:00:38.567 --> 00:00:40.085
+Here is what you will learn.
+
+12
+00:00:40.935 --> 00:00:42.957
+What a MongoDB document is.
+
+13
+00:00:43.337 --> 00:00:45.534
+How it compares to tables and joins.
+
+14
+00:00:45.914 --> 00:00:47.410
+How to query inside it.
+
+15
+00:00:47.790 --> 00:00:50.959
+And the big question: when to embed, and when to link.
+
+16
+00:00:52.409 --> 00:00:55.438
+In MySQL, Asha lives in three tables.
+
+17
+00:00:55.818 --> 00:00:57.189
+Her row in students.
+
+18
+00:00:57.569 --> 00:00:59.289
+Her phones in a phones table.
+
+19
+00:00:59.669 --> 00:01:01.149
+Her marks in enrollments.
+
+20
+00:01:01.529 --> 00:01:03.391
+To see all of her, you join them.
+
+21
+00:01:04.241 --> 00:01:06.621
+Three tables just to show one student.
+
+22
+00:01:07.001 --> 00:01:08.807
+Could one record hold all of it?
+
+23
+00:01:14.657 --> 00:01:17.568
+In MongoDB, she can be one document.
+
+24
+00:01:17.948 --> 00:01:19.992
+Everything about her, in one place.
+
+25
+00:01:20.372 --> 00:01:23.124
+One read brings it all back, with no joins.
+
+26
+00:01:23.974 --> 00:01:25.716
+A document looks like JSON.
+
+27
+00:01:26.096 --> 00:01:27.428
+Fields and values.
+
+28
+00:01:27.808 --> 00:01:30.057
+A value can be a list, like her phones.
+
+29
+00:01:30.437 --> 00:01:33.501
+Or a list of smaller documents, like her courses.
+
+30
+00:01:34.351 --> 00:01:38.418
+Every document has an underscore id, unique in its collection.
+
+31
+00:01:38.798 --> 00:01:43.366
+And inside, MongoDB stores it as BSON, a binary form with
+
+32
+00:01:43.366 --> 00:01:47.293
+real types: dates, whole numbers, exact decimals.
+
+33
+00:01:51.143 --> 00:01:54.552
+Documents in one collection do not need the same shape.
+
+34
+00:01:54.933 --> 00:01:59.498
+Joel has no phones at all, so his document simply has no phones field.
+
+35
+00:02:00.348 --> 00:02:02.370
+Finding documents looks like this.
+
+36
+00:02:02.750 --> 00:02:05.390
+Find the students whose city is Mangaluru.
+
+37
+00:02:06.240 --> 00:02:08.838
+And you can reach inside the list, with a dot.
+
+38
+00:02:09.218 --> 00:02:14.402
+Courses dot title equals Databases finds every student who took that course.
+
+39
+00:02:14.782 --> 00:02:16.025
+No join needed.
+
+40
+00:02:16.875 --> 00:02:20.352
+Now the big question in every MongoDB design.
+
+41
+00:02:20.732 --> 00:02:23.933
+Should related data go inside the document, embedded?
+
+42
+00:02:24.313 --> 00:02:26.995
+Or in its own collection, linked by an id?
+
+43
+00:02:27.845 --> 00:02:31.066
+In SQL, you design from the data, and join later.
+
+44
+00:02:31.446 --> 00:02:34.433
+In MongoDB, you design from the questions.
+
+45
+00:02:34.813 --> 00:02:36.342
+What does your app load together?
+
+46
+00:02:36.722 --> 00:02:37.891
+Store that together.
+
+47
+00:02:41.741 --> 00:02:44.886
+Embed when the data is always read with its parent,
+
+48
+00:02:44.886 --> 00:02:47.414
+belongs to nothing else, and stays small.
+
+49
+00:02:47.794 --> 00:02:50.611
+The items of an order are the classic example.
+
+50
+00:02:51.460 --> 00:02:54.615
+Link when it is shared by many parents, changes
+
+51
+00:02:54.615 --> 00:02:57.366
+often by itself, or can grow without end.
+
+52
+00:02:57.746 --> 00:03:00.989
+A popular blog post can get fifty thousand comments.
+
+53
+00:03:01.369 --> 00:03:05.052
+Inside the post, that array would never stop growing, and
+
+54
+00:03:05.052 --> 00:03:08.153
+one document can hold at most sixteen megabytes.
+
+55
+00:03:09.003 --> 00:03:13.248
+So each comment becomes its own document, pointing back to its post.
+
+56
+00:03:13.628 --> 00:03:18.812
+And many apps copy the newest ten comments into the post too, for a fast first page.
+
+57
+00:03:19.662 --> 00:03:21.632
+There is one more reason to embed.
+
+58
+00:03:22.012 --> 00:03:24.949
+One document is always changed all or nothing.
+
+59
+00:03:25.329 --> 00:03:28.237
+If the data that must change together lives in one
+
+60
+00:03:28.237 --> 00:03:30.854
+document, you do not even need a transaction.
+
+61
+00:03:34.704 --> 00:03:35.732
+Let's recap.
+
+62
+00:03:36.582 --> 00:03:42.149
+A document holds a whole thing in one place, with lists and nested documents inside.
+
+63
+00:03:42.529 --> 00:03:44.559
+You can query inside it with dots.
+
+64
+00:03:44.939 --> 00:03:48.261
+Embed what you always read together, and what stays small.
+
+65
+00:03:48.641 --> 00:03:52.535
+Link what is shared, changes on its own, or grows without end.
+
+66
+00:03:54.385 --> 00:03:55.234
+Quick check.
+
+67
+00:03:55.614 --> 00:03:58.999
+A person has at most three emergency contacts, and they
+
+68
+00:03:58.999 --> 00:04:01.523
+are always shown on the person's profile.
+
+69
+00:04:01.903 --> 00:04:03.479
+Embed them, or link them?
+
+70
+00:04:09.329 --> 00:04:10.215
+Embed them.
+
+71
+00:04:10.595 --> 00:04:13.569
+There are only a few, they are always read with the
+
+72
+00:04:13.569 --> 00:04:16.134
+profile, and they belong to just one person.
+
+73
+00:04:16.514 --> 00:04:18.599
+That is the perfect case for embedding.
+
+74
+00:04:20.449 --> 00:04:21.814
+Now try it yourself.
+
+75
+00:04:22.194 --> 00:04:26.871
+Open the step called Embed or link?, in Baori, and run the examples.
+
+76
+00:04:27.252 --> 00:04:29.369
+Running them yourself is how it sticks.
+
+77
+00:04:30.819 --> 00:04:34.574
+Then test yourself on forty two practice problems, with hints.
+
+78
+00:04:34.954 --> 00:04:37.216
+And a few minutes a day keeps your well full.
+
+79
+00:04:38.566 --> 00:04:39.846
+Thanks for watching!
+
+80
+00:04:40.226 --> 00:04:45.986
+Learn databases, from your first table to the engine underneath, for free, on Baori.
+
+81
+00:04:46.366 --> 00:04:48.154
+The link is in the description.
+

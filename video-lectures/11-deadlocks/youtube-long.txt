@@ -1,0 +1,17 @@
+Deadlocks, explained | Databases explained simply
+
+Two transfers run at the same moment. Each one waits for the other. Forever. Until MySQL steps in, and kills one of them. What just happened?
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "Deadlocks": https://pankqx.github.io/solid-spork/step/many/deadlocks
+
+Chapters
+0:00 Intro
+0:46 1 · Row locks
+1:08 2 · The circle
+1:49 3 · A victim
+2:20 4 · Fewer deadlocks
+3:09 Recap
+3:30 Quick check
+
+#sql #mysql #database #dbms #learnsql

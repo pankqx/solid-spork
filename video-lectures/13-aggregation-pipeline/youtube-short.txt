@@ -1,0 +1,8 @@
+The MongoDB aggregation pipeline #shorts
+
+MongoDB's aggregation pipeline, in one minute.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/pipelines/first-pipeline
+
+#mongodb #database #coding #shorts

@@ -1,0 +1,86 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.636
+Your query is slow.
+
+2
+00:00:02.016 --> 00:00:03.167
+Stop guessing.
+
+3
+00:00:03.547 --> 00:00:05.320
+Put one word in front of it.
+
+4
+00:00:06.470 --> 00:00:07.872
+This is Baori.
+
+5
+00:00:08.252 --> 00:00:10.931
+Learn databases from your first table to
+
+6
+00:00:10.931 --> 00:00:13.074
+the engine underneath, for free.
+
+7
+00:00:14.124 --> 00:00:15.111
+EXPLAIN.
+
+8
+00:00:15.491 --> 00:00:17.146
+The query does not run.
+
+9
+00:00:17.526 --> 00:00:20.066
+MySQL shows you its plan instead.
+
+10
+00:00:20.916 --> 00:00:22.017
+Look at type.
+
+11
+00:00:22.397 --> 00:00:24.647
+ALL means the whole table is read.
+
+12
+00:00:25.027 --> 00:00:26.908
+Key is NULL: no index.
+
+13
+00:00:27.288 --> 00:00:30.181
+And rows says six thousand rows will be read.
+
+14
+00:00:31.031 --> 00:00:32.499
+Now with an index.
+
+15
+00:00:32.879 --> 00:00:35.309
+Type is ref, the key is named, and
+
+16
+00:00:35.309 --> 00:00:37.096
+only a few rows are read.
+
+17
+00:00:37.476 --> 00:00:39.268
+That is what fast looks like.
+
+18
+00:00:40.118 --> 00:00:42.551
+Watch type, key, rows, and Extra.
+
+19
+00:00:44.201 --> 00:00:45.536
+Thanks for watching!
+
+20
+00:00:45.916 --> 00:00:48.575
+Learn databases for free on Baori.
+
+21
+00:00:48.955 --> 00:00:50.916
+The link is in the description.
+

@@ -1,0 +1,17 @@
+MongoDB documents vs SQL tables | Databases explained simply
+
+In MySQL, one student is spread across three tables. In MongoDB, the same student can be one single document. Which way is better? It comes down to one question.
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "Embed or link?": https://pankqx.github.io/solid-spork/step/documents/embed-or-link
+
+Chapters
+0:00 Intro
+0:52 1 · Three tables
+1:14 2 · One document
+2:00 3 · Asking questions
+2:17 4 · Embed or link?
+3:35 Recap
+3:54 Quick check
+
+#mongodb #nosql #database #dbms #learnmongodb

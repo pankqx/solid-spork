@@ -1,0 +1,8 @@
+Covering indexes #shorts
+
+The fastest query never touches the table at all. Here is how.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/speed/covering
+
+#sql #database #coding #shorts

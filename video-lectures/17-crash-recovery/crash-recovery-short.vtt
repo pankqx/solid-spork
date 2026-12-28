@@ -1,0 +1,86 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.101
+You commit.
+
+2
+00:00:01.481 --> 00:00:04.102
+The power goes out a millisecond later.
+
+3
+00:00:04.482 --> 00:00:05.894
+Is your data safe?
+
+4
+00:00:07.044 --> 00:00:08.446
+This is Baori.
+
+5
+00:00:08.826 --> 00:00:11.505
+Learn databases from your first table to
+
+6
+00:00:11.505 --> 00:00:13.648
+the engine underneath, for free.
+
+7
+00:00:14.698 --> 00:00:16.533
+Writing whole pages to disk
+
+8
+00:00:16.533 --> 00:00:18.164
+at every commit is slow.
+
+9
+00:00:18.544 --> 00:00:21.351
+So the database first writes a small note,
+
+10
+00:00:21.351 --> 00:00:23.489
+at the end of one file: the log.
+
+11
+00:00:24.339 --> 00:00:26.465
+The rule: the note reaches the
+
+12
+00:00:26.465 --> 00:00:28.307
+disk before the page does.
+
+13
+00:00:28.687 --> 00:00:31.212
+A transaction is committed the moment
+
+14
+00:00:31.212 --> 00:00:33.259
+its commit note is in the log.
+
+15
+00:00:34.109 --> 00:00:37.073
+After a crash, MySQL reads the log.
+
+16
+00:00:37.453 --> 00:00:39.534
+It repeats the committed work, and
+
+17
+00:00:39.534 --> 00:00:41.494
+takes back what never committed.
+
+18
+00:00:42.344 --> 00:00:43.743
+Committed means safe.
+
+19
+00:00:45.393 --> 00:00:46.727
+Thanks for watching!
+
+20
+00:00:47.107 --> 00:00:49.766
+Learn databases for free on Baori.
+
+21
+00:00:50.146 --> 00:00:52.108
+The link is in the description.
+

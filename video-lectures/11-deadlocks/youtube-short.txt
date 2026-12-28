@@ -1,0 +1,8 @@
+Deadlocks, explained #shorts
+
+Two transactions, each waiting for the other, forever. This is a deadlock.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/many/deadlocks
+
+#sql #database #coding #shorts

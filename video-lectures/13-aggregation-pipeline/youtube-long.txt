@@ -1,0 +1,17 @@
+The MongoDB aggregation pipeline | Databases explained simply
+
+In SQL, you write one big query, and the database works out the steps. In MongoDB's aggregation pipeline, you write the steps yourself, one after another. Like a kitchen line.
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "A line of stages": https://pankqx.github.io/solid-spork/step/pipelines/first-pipeline
+
+Chapters
+0:00 Intro
+0:51 1 · A line of stages
+1:23 2 · Stage by stage
+2:16 3 · Stages and SQL
+2:45 4 · Order matters
+3:21 Recap
+3:39 Quick check
+
+#mongodb #nosql #database #dbms #learnmongodb

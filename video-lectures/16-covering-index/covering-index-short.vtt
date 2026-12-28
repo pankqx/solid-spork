@@ -1,0 +1,78 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.863
+The fastest query never
+
+2
+00:00:01.863 --> 00:00:03.725
+touches the table at all.
+
+3
+00:00:04.105 --> 00:00:05.146
+Here is how.
+
+4
+00:00:06.295 --> 00:00:07.698
+This is Baori.
+
+5
+00:00:08.078 --> 00:00:10.757
+Learn databases from your first table to
+
+6
+00:00:10.757 --> 00:00:12.900
+the engine underneath, for free.
+
+7
+00:00:13.950 --> 00:00:16.450
+A normal index search makes two trips.
+
+8
+00:00:16.830 --> 00:00:19.097
+First the index, to find the row.
+
+9
+00:00:19.477 --> 00:00:22.359
+Then the table, to fetch the other columns.
+
+10
+00:00:23.209 --> 00:00:26.164
+But if every column you ask for is already in
+
+11
+00:00:26.164 --> 00:00:28.659
+the index, the second trip is skipped.
+
+12
+00:00:29.039 --> 00:00:31.483
+EXPLAIN says: Using index.
+
+13
+00:00:31.863 --> 00:00:33.766
+The index covers the query.
+
+14
+00:00:34.616 --> 00:00:36.897
+SELECT star needs every column,
+
+15
+00:00:36.897 --> 00:00:38.738
+so no index can cover it.
+
+16
+00:00:39.118 --> 00:00:40.505
+Name your columns.
+
+17
+00:00:41.955 --> 00:00:43.289
+Thanks for watching!
+
+18
+00:00:43.669 --> 00:00:46.328
+Learn databases for free on Baori.
+
+19
+00:00:46.708 --> 00:00:48.670
+The link is in the description.
+

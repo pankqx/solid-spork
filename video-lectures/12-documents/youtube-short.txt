@@ -1,0 +1,8 @@
+MongoDB documents vs SQL tables #shorts
+
+MongoDB: should related data go inside the document, or in its own collection?
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/documents/embed-or-link
+
+#mongodb #database #coding #shorts
