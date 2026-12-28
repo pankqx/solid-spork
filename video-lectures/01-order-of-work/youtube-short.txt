@@ -1,0 +1,8 @@
+How SQL really runs your query #shorts
+
+Your alias works in ORDER BY, but not in WHERE? Here is the reason.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/asking/order-of-work
+
+#sql #database #coding #shorts

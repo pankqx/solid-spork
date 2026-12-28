@@ -1,0 +1,8 @@
+Why = NULL finds nothing #shorts
+
+You ask for students whose city is not Mangaluru. And one student disappears. Here is why.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/asking/null
+
+#sql #database #coding #shorts

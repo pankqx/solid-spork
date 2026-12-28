@@ -1,0 +1,330 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.889
+Two students called Asha Rao.
+
+2
+00:00:02.269 --> 00:00:03.709
+Same name, same city.
+
+3
+00:00:04.089 --> 00:00:06.250
+You update one of them, and both change.
+
+4
+00:00:06.630 --> 00:00:09.041
+How does a database tell two rows apart?
+
+5
+00:00:10.191 --> 00:00:14.294
+Welcome to Baori, where you learn MySQL and MongoDB, from
+
+6
+00:00:14.294 --> 00:00:17.316
+your first table to the engine underneath.
+
+7
+00:00:17.696 --> 00:00:20.340
+It is free, and the link is in the description.
+
+8
+00:00:21.590 --> 00:00:24.961
+In Baori, every example runs right in your browser.
+
+9
+00:00:25.341 --> 00:00:29.667
+You can even step through a query, and watch each row stay or fall away.
+
+10
+00:00:31.017 --> 00:00:33.961
+In this video: Primary keys and foreign keys.
+
+11
+00:00:34.341 --> 00:00:35.859
+Here is what you will learn.
+
+12
+00:00:36.709 --> 00:00:38.142
+What a primary key is.
+
+13
+00:00:38.522 --> 00:00:40.761
+Natural keys, and surrogate keys.
+
+14
+00:00:41.141 --> 00:00:43.160
+How a foreign key links two tables.
+
+15
+00:00:43.540 --> 00:00:45.289
+And what happens when you delete.
+
+16
+00:00:46.739 --> 00:00:48.443
+Here is a table of members.
+
+17
+00:00:48.823 --> 00:00:52.546
+Two of them are called Asha Rao, and both live in Mangaluru.
+
+18
+00:00:53.396 --> 00:00:55.174
+One Asha changes her city.
+
+19
+00:00:55.554 --> 00:00:57.445
+We update where name is Asha Rao.
+
+20
+00:00:57.825 --> 00:00:59.247
+And both rows change.
+
+21
+00:00:59.627 --> 00:01:02.363
+The database had no way to tell them apart.
+
+22
+00:01:03.213 --> 00:01:05.475
+So every table needs a primary key.
+
+23
+00:01:05.855 --> 00:01:08.940
+One column whose value is different in every row.
+
+24
+00:01:09.320 --> 00:01:12.024
+It is never empty, and it never changes.
+
+25
+00:01:12.404 --> 00:01:13.958
+It is the row's own name.
+
+26
+00:01:14.809 --> 00:01:16.969
+Now we can say exactly which Asha.
+
+27
+00:01:17.349 --> 00:01:18.793
+Where id equals three.
+
+28
+00:01:19.173 --> 00:01:21.380
+One row changes, and only one.
+
+29
+00:01:22.230 --> 00:01:24.119
+And the database guards the key.
+
+30
+00:01:24.499 --> 00:01:28.787
+Try to add another row with id one, and MySQL refuses.
+
+31
+00:01:29.637 --> 00:01:31.441
+A student's email is unique.
+
+32
+00:01:31.821 --> 00:01:33.880
+So should the email be the primary key?
+
+33
+00:01:39.730 --> 00:01:41.383
+Which column should be the key?
+
+34
+00:01:41.763 --> 00:01:44.729
+You could use something real, like an email address.
+
+35
+00:01:45.109 --> 00:01:46.792
+That is called a natural key.
+
+36
+00:01:47.642 --> 00:01:49.358
+But people change their email.
+
+37
+00:01:49.738 --> 00:01:52.882
+And every table that points to it would have to change too.
+
+38
+00:01:53.732 --> 00:01:58.445
+So most tables use a surrogate key: a plain number, with no meaning at all.
+
+39
+00:01:58.825 --> 00:02:01.610
+AUTO_INCREMENT hands out the next one for you.
+
+40
+00:02:01.990 --> 00:02:05.318
+It is only there to be a name, so it never needs to change.
+
+41
+00:02:06.168 --> 00:02:07.883
+Keep email UNIQUE as well.
+
+42
+00:02:08.263 --> 00:02:12.530
+Otherwise the same person could sign up twice, with two different ids.
+
+43
+00:02:16.380 --> 00:02:18.182
+Now, links between tables.
+
+44
+00:02:18.562 --> 00:02:20.027
+Authors write posts.
+
+45
+00:02:20.407 --> 00:02:22.785
+Each post stores the id of its author.
+
+46
+00:02:23.635 --> 00:02:25.576
+author id is a foreign key.
+
+47
+00:02:25.956 --> 00:02:28.373
+It points at the primary key of another table.
+
+48
+00:02:28.753 --> 00:02:32.166
+And it makes a promise: the author you point to really exists.
+
+49
+00:02:33.016 --> 00:02:36.323
+Try to add a post by author nine, who does not exist.
+
+50
+00:02:36.703 --> 00:02:38.416
+MySQL refuses.
+
+51
+00:02:38.796 --> 00:02:41.208
+A post by nobody can never sneak in.
+
+52
+00:02:42.058 --> 00:02:43.368
+Now the big question.
+
+53
+00:02:43.748 --> 00:02:46.345
+What if we delete Asha, who wrote two posts?
+
+54
+00:02:47.195 --> 00:02:49.662
+By default, MySQL refuses.
+
+55
+00:02:50.042 --> 00:02:53.349
+You cannot delete a parent while children still point at it.
+
+56
+00:02:53.729 --> 00:02:55.223
+This is called RESTRICT.
+
+57
+00:02:55.603 --> 00:02:58.304
+It is right for customers who still have orders.
+
+58
+00:02:59.154 --> 00:03:01.954
+With ON DELETE CASCADE, her posts go with her.
+
+59
+00:03:02.334 --> 00:03:04.225
+Right for an order and its lines.
+
+60
+00:03:05.075 --> 00:03:09.500
+And with ON DELETE SET NULL, the posts stay, but forget their author.
+
+61
+00:03:09.880 --> 00:03:11.268
+Think before you choose.
+
+62
+00:03:11.648 --> 00:03:14.171
+CASCADE can delete far more than you expect.
+
+63
+00:03:18.021 --> 00:03:19.049
+Let's recap.
+
+64
+00:03:19.899 --> 00:03:25.445
+A primary key gives every row its own name: unique, never empty, never changing.
+
+65
+00:03:25.825 --> 00:03:28.897
+A surrogate id is usually the safest choice.
+
+66
+00:03:29.277 --> 00:03:34.482
+A foreign key points at another table's primary key, and promises the row exists.
+
+67
+00:03:34.862 --> 00:03:38.979
+And you decide what a delete does: refuse, cascade, or set null.
+
+68
+00:03:40.829 --> 00:03:41.678
+Quick check.
+
+69
+00:03:42.058 --> 00:03:43.829
+A customer still has orders.
+
+70
+00:03:44.209 --> 00:03:49.297
+The orders table has a plain foreign key to customers, with no ON DELETE rule.
+
+71
+00:03:49.677 --> 00:03:51.029
+You delete the customer.
+
+72
+00:03:51.409 --> 00:03:52.364
+What happens?
+
+73
+00:03:58.214 --> 00:04:03.588
+MySQL refuses the delete, with error 1451.
+
+74
+00:04:03.968 --> 00:04:08.322
+The default rule is RESTRICT, so no order is left pointing at nobody.
+
+75
+00:04:10.172 --> 00:04:11.538
+Now try it yourself.
+
+76
+00:04:11.918 --> 00:04:17.059
+Open the step called Links that cannot break, in Baori, and run the examples.
+
+77
+00:04:17.439 --> 00:04:19.557
+Running them yourself is how it sticks.
+
+78
+00:04:21.007 --> 00:04:24.762
+Then test yourself on forty two practice problems, with hints.
+
+79
+00:04:25.142 --> 00:04:27.404
+And a few minutes a day keeps your well full.
+
+80
+00:04:28.754 --> 00:04:30.034
+Thanks for watching!
+
+81
+00:04:30.414 --> 00:04:36.174
+Learn databases, from your first table to the engine underneath, for free, on Baori.
+
+82
+00:04:36.554 --> 00:04:38.341
+The link is in the description.
+

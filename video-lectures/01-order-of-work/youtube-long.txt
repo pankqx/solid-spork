@@ -1,0 +1,17 @@
+How SQL really runs your query | Databases explained simply
+
+You write a query, and MySQL says: unknown column. But the column is right there, in your SELECT! So why can't WHERE see it?
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "The order a query really runs in": https://pankqx.github.io/solid-spork/step/asking/order-of-work
+
+Chapters
+0:00 Intro
+0:47 1 · Two orders
+1:46 2 · Watch it run
+2:30 3 · The famous error
+3:03 4 · Good to know
+3:25 Recap
+3:39 Quick check
+
+#sql #mysql #database #dbms #learnsql

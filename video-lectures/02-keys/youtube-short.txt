@@ -1,0 +1,8 @@
+Primary keys and foreign keys #shorts
+
+Primary key, foreign key. What is the difference? One minute.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/building/foreign-keys
+
+#sql #database #coding #shorts

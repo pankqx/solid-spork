@@ -1,0 +1,78 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.953
+Primary key, foreign key.
+
+2
+00:00:02.333 --> 00:00:03.797
+What is the difference?
+
+3
+00:00:04.177 --> 00:00:05.150
+One minute.
+
+4
+00:00:06.300 --> 00:00:07.702
+This is Baori.
+
+5
+00:00:08.082 --> 00:00:10.761
+Learn databases from your first table to
+
+6
+00:00:10.761 --> 00:00:12.904
+the engine underneath, for free.
+
+7
+00:00:13.954 --> 00:00:16.449
+A primary key is each row's own name.
+
+8
+00:00:16.829 --> 00:00:19.432
+Unique, never empty, never changing.
+
+9
+00:00:20.282 --> 00:00:21.764
+A foreign key points at
+
+10
+00:00:21.764 --> 00:00:23.570
+another table's primary key.
+
+11
+00:00:23.950 --> 00:00:26.356
+Each post stores its author's id.
+
+12
+00:00:27.206 --> 00:00:28.701
+And it keeps a promise.
+
+13
+00:00:29.081 --> 00:00:31.497
+A post by author nine, who does
+
+14
+00:00:31.497 --> 00:00:33.211
+not exist, is refused.
+
+15
+00:00:34.061 --> 00:00:35.963
+Primary key: who I am.
+
+16
+00:00:36.343 --> 00:00:38.484
+Foreign key: who I point to.
+
+17
+00:00:40.134 --> 00:00:41.469
+Thanks for watching!
+
+18
+00:00:41.849 --> 00:00:44.508
+Learn databases for free on Baori.
+
+19
+00:00:44.888 --> 00:00:46.849
+The link is in the description.
+

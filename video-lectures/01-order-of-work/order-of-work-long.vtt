@@ -1,0 +1,326 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.754
+You write a query, and MySQL says: unknown column.
+
+2
+00:00:04.134 --> 00:00:06.566
+But the column is right there, in your SELECT!
+
+3
+00:00:06.946 --> 00:00:08.343
+So why can't WHERE see it?
+
+4
+00:00:09.493 --> 00:00:13.595
+Welcome to Baori, where you learn MySQL and MongoDB, from
+
+5
+00:00:13.595 --> 00:00:16.618
+your first table to the engine underneath.
+
+6
+00:00:16.998 --> 00:00:19.642
+It is free, and the link is in the description.
+
+7
+00:00:20.892 --> 00:00:24.262
+In Baori, every example runs right in your browser.
+
+8
+00:00:24.642 --> 00:00:28.969
+You can even step through a query, and watch each row stay or fall away.
+
+9
+00:00:30.319 --> 00:00:33.315
+In this video: How SQL really runs your query.
+
+10
+00:00:33.695 --> 00:00:35.213
+Here is what you will learn.
+
+11
+00:00:36.063 --> 00:00:37.629
+The order you write a query.
+
+12
+00:00:38.009 --> 00:00:40.319
+The order MySQL really runs it.
+
+13
+00:00:40.699 --> 00:00:42.415
+Why an alias breaks in WHERE.
+
+14
+00:00:42.795 --> 00:00:45.472
+And how this one idea explains many errors.
+
+15
+00:00:46.922 --> 00:00:49.346
+Here is a query, in the order we write it.
+
+16
+00:00:49.726 --> 00:00:50.800
+SELECT first.
+
+17
+00:00:51.180 --> 00:00:54.562
+Then FROM, WHERE, GROUP BY, HAVING, ORDER BY, and LIMIT.
+
+18
+00:00:55.412 --> 00:00:58.303
+But MySQL does not work it out from the top.
+
+19
+00:00:58.683 --> 00:01:00.004
+It starts somewhere else.
+
+20
+00:01:03.854 --> 00:01:04.982
+Step one is FROM.
+
+21
+00:01:05.362 --> 00:01:07.081
+Gather the rows from the table.
+
+22
+00:01:07.461 --> 00:01:08.652
+Step two is WHERE.
+
+23
+00:01:09.032 --> 00:01:10.698
+Drop the rows you don't want.
+
+24
+00:01:11.548 --> 00:01:13.701
+Step three, GROUP BY, makes groups.
+
+25
+00:01:14.081 --> 00:01:16.424
+Step four, HAVING, drops whole groups.
+
+26
+00:01:17.274 --> 00:01:21.810
+Only now, at step five, does SELECT work out the columns you asked for.
+
+27
+00:01:22.660 --> 00:01:24.593
+Then ORDER BY sorts the result.
+
+28
+00:01:24.973 --> 00:01:26.170
+And LIMIT cuts it.
+
+29
+00:01:27.020 --> 00:01:29.642
+So SELECT is written first, but it runs fifth.
+
+30
+00:01:30.022 --> 00:01:31.592
+Keep that picture in your head.
+
+31
+00:01:35.442 --> 00:01:36.943
+You wrote SELECT first.
+
+32
+00:01:37.323 --> 00:01:39.851
+So does MySQL run SELECT first too?
+
+33
+00:01:45.701 --> 00:01:48.011
+Let's watch it run, on a real table.
+
+34
+00:01:48.391 --> 00:01:51.357
+Here are the professors, and their monthly salaries.
+
+35
+00:01:52.207 --> 00:01:55.598
+We want everyone who earns more than thirteen lakh a year.
+
+36
+00:01:55.978 --> 00:01:57.432
+Salary times twelve.
+
+37
+00:01:57.812 --> 00:01:59.909
+We call it yearly, and sort by it.
+
+38
+00:02:00.759 --> 00:02:01.853
+Step one, FROM.
+
+39
+00:02:02.233 --> 00:02:06.222
+MySQL gathers all six rows of the professors table.
+
+40
+00:02:07.072 --> 00:02:08.163
+Step two, WHERE.
+
+41
+00:02:08.543 --> 00:02:12.895
+Each row is tested: is salary times twelve more than thirteen lakh?
+
+42
+00:02:13.275 --> 00:02:15.300
+Three rows fail, and drop away.
+
+43
+00:02:16.150 --> 00:02:17.513
+Step five, SELECT.
+
+44
+00:02:17.893 --> 00:02:22.843
+Now, and only now, the yearly column is worked out, for the rows that are left.
+
+45
+00:02:23.693 --> 00:02:25.543
+Step six, ORDER BY yearly.
+
+46
+00:02:25.923 --> 00:02:29.251
+Sorting can use the new column, because it already exists.
+
+47
+00:02:30.101 --> 00:02:32.081
+Now the mistake everybody makes.
+
+48
+00:02:32.461 --> 00:02:34.617
+In WHERE, we use the short name, yearly.
+
+49
+00:02:35.467 --> 00:02:39.645
+And MySQL says: unknown column yearly, in the where clause.
+
+50
+00:02:40.495 --> 00:02:41.634
+Now you know why.
+
+51
+00:02:42.014 --> 00:02:43.478
+WHERE runs at step two.
+
+52
+00:02:43.858 --> 00:02:46.716
+The yearly column is only born at step five.
+
+53
+00:02:47.096 --> 00:02:49.584
+When WHERE looks for it, it does not exist yet.
+
+54
+00:02:50.434 --> 00:02:51.672
+The fix is simple.
+
+55
+00:02:52.052 --> 00:02:55.935
+In WHERE, repeat the expression itself: salary times twelve.
+
+56
+00:02:56.785 --> 00:03:02.092
+And ORDER BY yearly works fine, because ORDER BY runs at step six, after SELECT.
+
+57
+00:03:02.942 --> 00:03:04.513
+Two more things are good to know.
+
+58
+00:03:05.363 --> 00:03:08.264
+First, the same rule explains GROUP BY errors.
+
+59
+00:03:08.644 --> 00:03:12.411
+A column that is not grouped, and not inside a function like
+
+60
+00:03:12.411 --> 00:03:15.172
+COUNT, has no single value after step three.
+
+61
+00:03:16.022 --> 00:03:18.207
+Second, this is the order of meaning.
+
+62
+00:03:18.587 --> 00:03:21.422
+The server can take shortcuts, like using an
+
+63
+00:03:21.422 --> 00:03:24.063
+index, as long as the answer is the same.
+
+64
+00:03:24.913 --> 00:03:25.941
+Let's recap.
+
+65
+00:03:26.791 --> 00:03:31.680
+MySQL runs FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, and LIMIT.
+
+66
+00:03:32.060 --> 00:03:34.407
+SELECT is written first, but runs fifth.
+
+67
+00:03:34.787 --> 00:03:37.594
+So WHERE cannot see an alias, and ORDER BY can.
+
+68
+00:03:39.444 --> 00:03:40.293
+Quick check.
+
+69
+00:03:40.673 --> 00:03:42.906
+WHERE and GROUP BY are both in your query.
+
+70
+00:03:43.286 --> 00:03:44.738
+Which one happens first?
+
+71
+00:03:50.588 --> 00:03:51.892
+WHERE, at step two.
+
+72
+00:03:52.272 --> 00:03:57.136
+Rows are dropped first, and only the rows that are left get grouped, at step three.
+
+73
+00:03:58.986 --> 00:04:00.352
+Now try it yourself.
+
+74
+00:04:00.732 --> 00:04:03.849
+Open the step called The order a query really
+
+75
+00:04:03.849 --> 00:04:06.620
+runs in, in Baori, and run the examples.
+
+76
+00:04:07.000 --> 00:04:09.117
+Running them yourself is how it sticks.
+
+77
+00:04:10.567 --> 00:04:14.322
+Then test yourself on forty two practice problems, with hints.
+
+78
+00:04:14.702 --> 00:04:16.964
+And a few minutes a day keeps your well full.
+
+79
+00:04:18.314 --> 00:04:19.595
+Thanks for watching!
+
+80
+00:04:19.975 --> 00:04:25.735
+Learn databases, from your first table to the engine underneath, for free, on Baori.
+
+81
+00:04:26.115 --> 00:04:27.902
+The link is in the description.
+

@@ -1,0 +1,17 @@
+Primary keys and foreign keys | Databases explained simply
+
+Two students called Asha Rao. Same name, same city. You update one of them, and both change. How does a database tell two rows apart?
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "Links that cannot break": https://pankqx.github.io/solid-spork/step/building/foreign-keys
+
+Chapters
+0:00 Intro
+0:47 1 · A name for every row
+1:40 2 · Natural or surrogate?
+2:16 3 · Foreign keys
+2:42 4 · When the parent goes
+3:18 Recap
+3:41 Quick check
+
+#sql #mysql #database #dbms #learnsql
