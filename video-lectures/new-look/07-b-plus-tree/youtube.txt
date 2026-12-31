@@ -1,0 +1,41 @@
+LONG VIDEO
+Title: How a Database Index Works: the B+ Tree | MySQL explained simply
+
+Description:
+Your table has 60 lakh rows, and MySQL finds one in a millisecond. How? Walk down a stepwell where every stone slab is a page of the index. We run it on a real MariaDB server with 60 lakh taxi rides: a full scan reads 6,000,001 rows, the index reads one key in 0.11 ms. Then we split a leaf in Python, and solve two interview questions: why random UUID keys slow down inserts, and why an index is ignored when you do math on the column.
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "The stepwell inside every index": https://pankqx.github.io/solid-spork/step/speed/b-plus-tree
+
+Chapters
+0:00 Intro
+0:33 A full table scan
+1:07 What an index is
+1:24 Pages, leaves and signposts
+1:58 Finding 65
+2:25 The SQL, on 60 lakh rows
+3:41 Ranges, and why not a hash
+4:12 Why the tree stays flat
+4:42 When a leaf splits
+5:11 Deeper: the split in code
+5:52 Interview questions
+7:27 Recap
+7:50 Quick check
+
+Voice made with AI.
+
+Tags: b+ tree, database index, mysql index, how indexes work, explain, innodb, dbms, sql performance, learn sql, baori
+
+
+SHORT
+Title: How an index finds one row in millions #shorts
+
+Description:
+How does a database find one row among millions, in a millisecond?
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/speed/b-plus-tree
+
+Voice made with AI.
+
+#shorts #sql #database #coding

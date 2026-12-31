@@ -1,0 +1,550 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.889
+Two students called Asha Rao.
+
+2
+00:00:02.269 --> 00:00:03.709
+Same name, same city.
+
+3
+00:00:04.089 --> 00:00:06.250
+You update one of them, and both change.
+
+4
+00:00:06.630 --> 00:00:09.041
+How does a database tell two rows apart?
+
+5
+00:00:14.017 --> 00:00:16.961
+In this video: Primary keys and foreign keys.
+
+6
+00:00:17.341 --> 00:00:18.859
+Here is what you will learn.
+
+7
+00:00:19.709 --> 00:00:21.142
+What a primary key is.
+
+8
+00:00:21.522 --> 00:00:23.761
+Natural keys, and surrogate keys.
+
+9
+00:00:24.141 --> 00:00:26.160
+How a foreign key links two tables.
+
+10
+00:00:26.540 --> 00:00:28.289
+And what happens when you delete.
+
+11
+00:00:29.739 --> 00:00:31.443
+Here is a table of members.
+
+12
+00:00:31.823 --> 00:00:35.546
+Two of them are called Asha Rao, and both live in Mangaluru.
+
+13
+00:00:36.396 --> 00:00:38.174
+One Asha changes her city.
+
+14
+00:00:38.554 --> 00:00:40.445
+We update where name is Asha Rao.
+
+15
+00:00:40.825 --> 00:00:42.247
+And both rows change.
+
+16
+00:00:42.627 --> 00:00:45.363
+The database had no way to tell them apart.
+
+17
+00:00:46.213 --> 00:00:48.475
+So every table needs a primary key.
+
+18
+00:00:48.855 --> 00:00:51.940
+One column whose value is different in every row.
+
+19
+00:00:52.320 --> 00:00:55.024
+It is never empty, and it never changes.
+
+20
+00:00:55.404 --> 00:00:56.958
+It is the row's own name.
+
+21
+00:00:57.809 --> 00:00:59.969
+Now we can say exactly which Asha.
+
+22
+00:01:00.349 --> 00:01:01.793
+Where id equals three.
+
+23
+00:01:02.173 --> 00:01:04.380
+One row changes, and only one.
+
+24
+00:01:05.230 --> 00:01:07.119
+And the database guards the key.
+
+25
+00:01:07.499 --> 00:01:11.787
+Try to add another row with id one, and MySQL refuses.
+
+26
+00:01:12.637 --> 00:01:14.441
+A student's email is unique.
+
+27
+00:01:14.821 --> 00:01:16.880
+So should the email be the primary key?
+
+28
+00:01:22.730 --> 00:01:24.383
+Which column should be the key?
+
+29
+00:01:24.763 --> 00:01:27.729
+You could use something real, like an email address.
+
+30
+00:01:28.109 --> 00:01:29.792
+That is called a natural key.
+
+31
+00:01:30.642 --> 00:01:32.358
+But people change their email.
+
+32
+00:01:32.738 --> 00:01:35.882
+And every table that points to it would have to change too.
+
+33
+00:01:36.732 --> 00:01:41.445
+So most tables use a surrogate key: a plain number, with no meaning at all.
+
+34
+00:01:41.825 --> 00:01:44.610
+AUTO_INCREMENT hands out the next one for you.
+
+35
+00:01:44.990 --> 00:01:48.318
+It is only there to be a name, so it never needs to change.
+
+36
+00:01:49.168 --> 00:01:50.883
+Keep email UNIQUE as well.
+
+37
+00:01:51.263 --> 00:01:55.530
+Otherwise the same person could sign up twice, with two different ids.
+
+38
+00:01:59.380 --> 00:02:01.182
+Now, links between tables.
+
+39
+00:02:01.562 --> 00:02:03.027
+Authors write posts.
+
+40
+00:02:03.407 --> 00:02:05.785
+Each post stores the id of its author.
+
+41
+00:02:06.635 --> 00:02:08.576
+author id is a foreign key.
+
+42
+00:02:08.956 --> 00:02:11.373
+It points at the primary key of another table.
+
+43
+00:02:11.753 --> 00:02:15.166
+And it makes a promise: the author you point to really exists.
+
+44
+00:02:16.016 --> 00:02:19.323
+Try to add a post by author nine, who does not exist.
+
+45
+00:02:19.703 --> 00:02:21.416
+MySQL refuses.
+
+46
+00:02:21.796 --> 00:02:24.208
+A post by nobody can never sneak in.
+
+47
+00:02:25.058 --> 00:02:26.368
+Now the big question.
+
+48
+00:02:26.748 --> 00:02:29.345
+What if we delete Asha, who wrote two posts?
+
+49
+00:02:30.195 --> 00:02:32.662
+By default, MySQL refuses.
+
+50
+00:02:33.042 --> 00:02:36.349
+You cannot delete a parent while children still point at it.
+
+51
+00:02:36.729 --> 00:02:38.223
+This is called RESTRICT.
+
+52
+00:02:38.603 --> 00:02:41.304
+It is right for customers who still have orders.
+
+53
+00:02:42.154 --> 00:02:44.954
+With ON DELETE CASCADE, her posts go with her.
+
+54
+00:02:45.334 --> 00:02:47.225
+Right for an order and its lines.
+
+55
+00:02:48.075 --> 00:02:52.500
+And with ON DELETE SET NULL, the posts stay, but forget their author.
+
+56
+00:02:52.880 --> 00:02:54.268
+Think before you choose.
+
+57
+00:02:54.648 --> 00:02:57.171
+CASCADE can delete far more than you expect.
+
+58
+00:02:57.650 --> 00:03:00.127
+Let's run it on a real MariaDB server,
+
+59
+00:03:00.127 --> 00:03:02.286
+and follow the code line by line.
+
+60
+00:03:03.186 --> 00:03:05.935
+Lines one to five make the posts table.
+
+61
+00:03:05.935 --> 00:03:09.235
+id is a surrogate key. Auto increment hands out
+
+62
+00:03:09.235 --> 00:03:10.403
+one, two, three.
+
+63
+00:03:11.303 --> 00:03:13.631
+Line four is the foreign key.
+
+64
+00:03:13.631 --> 00:03:16.656
+author id must match an id in authors.
+
+65
+00:03:16.656 --> 00:03:19.993
+MariaDB also builds an index on author id,
+
+66
+00:03:19.993 --> 00:03:21.699
+so the check is fast.
+
+67
+00:03:22.599 --> 00:03:24.602
+Line five is the delete rule:
+
+68
+00:03:24.602 --> 00:03:25.870
+ON DELETE CASCADE.
+
+69
+00:03:26.770 --> 00:03:29.229
+Asha is author one, with two posts.
+
+70
+00:03:29.229 --> 00:03:31.619
+Ravi is author two, with one post.
+
+71
+00:03:32.519 --> 00:03:34.949
+Line six adds a post by author nine.
+
+72
+00:03:34.949 --> 00:03:36.985
+Pause and think. What happens?
+
+73
+00:03:41.585 --> 00:03:45.089
+Error fourteen fifty two. A foreign key constraint
+
+74
+00:03:45.089 --> 00:03:47.494
+fails. Author nine does not exist,
+
+75
+00:03:47.494 --> 00:03:49.143
+so the post is refused.
+
+76
+00:03:50.243 --> 00:03:53.411
+Line seven deletes Asha. Her two posts go with
+
+77
+00:03:53.411 --> 00:03:55.029
+her. Ravi's post stays.
+
+78
+00:03:56.329 --> 00:03:58.405
+Now, let's go one level deeper.
+
+79
+00:03:59.305 --> 00:04:02.830
+Ids can have gaps. An insert that failed on a
+
+80
+00:04:02.830 --> 00:04:05.896
+duplicate email still used up id three.
+
+81
+00:04:05.896 --> 00:04:09.038
+An insert we rolled back used up id six.
+
+82
+00:04:09.038 --> 00:04:11.414
+So the ids are one, two, four,
+
+83
+00:04:11.414 --> 00:04:12.410
+five, seven.
+
+84
+00:04:13.510 --> 00:04:16.693
+That is normal. Never use the id to count rows,
+
+85
+00:04:16.693 --> 00:04:19.213
+and never expect it to have no holes.
+
+86
+00:04:20.313 --> 00:04:23.200
+CASCADE can reach further than one table.
+
+87
+00:04:23.200 --> 00:04:26.843
+Asha had two posts, and her posts had five comments.
+
+88
+00:04:26.843 --> 00:04:29.249
+The delete said: one row affected.
+
+89
+00:04:29.249 --> 00:04:32.479
+But two posts and five comments were gone too.
+
+90
+00:04:33.779 --> 00:04:36.126
+A key can also be two columns.
+
+91
+00:04:36.126 --> 00:04:39.758
+The enrolments table uses student id and course
+
+92
+00:04:39.758 --> 00:04:43.391
+id together. Enrol student one in course one oh
+
+93
+00:04:43.391 --> 00:04:45.813
+one twice, and MariaDB refuses,
+
+94
+00:04:45.813 --> 00:04:47.781
+with error ten sixty two.
+
+95
+00:04:48.881 --> 00:04:51.725
+Now, two questions that interviewers love to ask.
+
+96
+00:04:52.625 --> 00:04:55.430
+First. What is the difference between a primary
+
+97
+00:04:55.430 --> 00:04:57.709
+key and a unique key? Pause and think.
+
+98
+00:05:02.309 --> 00:05:04.089
+A table has one primary key,
+
+99
+00:05:04.089 --> 00:05:06.177
+but it can have many unique keys.
+
+100
+00:05:07.077 --> 00:05:10.033
+And NULL. A primary key can never be NULL.
+
+101
+00:05:10.033 --> 00:05:12.853
+We tried, and got error ten forty eight.
+
+102
+00:05:12.853 --> 00:05:15.741
+But a unique column took two NULL emails,
+
+103
+00:05:15.741 --> 00:05:18.904
+with no complaint. NULL is not equal to NULL,
+
+104
+00:05:18.904 --> 00:05:20.417
+so they do not clash.
+
+105
+00:05:21.717 --> 00:05:24.854
+Second. Someone switched off foreign key checks
+
+106
+00:05:24.854 --> 00:05:28.187
+to load data fast, and an order for customer seven
+
+107
+00:05:28.187 --> 00:05:30.998
+sneaked in. Customer seven does not exist.
+
+108
+00:05:30.998 --> 00:05:33.220
+How do you find orders like this?
+
+109
+00:05:33.220 --> 00:05:34.331
+Pause and think.
+
+110
+00:05:38.931 --> 00:05:42.229
+Turning the checks back on does not test old rows.
+
+111
+00:05:42.229 --> 00:05:45.656
+So you search. A LEFT JOIN from orders to customers,
+
+112
+00:05:45.656 --> 00:05:47.983
+where the customer comes back NULL.
+
+113
+00:05:48.883 --> 00:05:51.652
+It found order twelve, for customer seven.
+
+114
+00:05:51.652 --> 00:05:53.647
+An orphan, pointing at nobody.
+
+115
+00:05:55.218 --> 00:05:56.246
+Let's recap.
+
+116
+00:05:57.096 --> 00:06:02.642
+A primary key gives every row its own name: unique, never empty, never changing.
+
+117
+00:06:03.022 --> 00:06:06.094
+A surrogate id is usually the safest choice.
+
+118
+00:06:06.474 --> 00:06:11.679
+A foreign key points at another table's primary key, and promises the row exists.
+
+119
+00:06:12.059 --> 00:06:16.176
+And you decide what a delete does: refuse, cascade, or set null.
+
+120
+00:06:18.026 --> 00:06:18.875
+Quick check.
+
+121
+00:06:19.255 --> 00:06:21.026
+A customer still has orders.
+
+122
+00:06:21.406 --> 00:06:26.494
+The orders table has a plain foreign key to customers, with no ON DELETE rule.
+
+123
+00:06:26.874 --> 00:06:28.226
+You delete the customer.
+
+124
+00:06:28.606 --> 00:06:29.561
+What happens?
+
+125
+00:06:35.411 --> 00:06:40.785
+MySQL refuses the delete, with error 1451.
+
+126
+00:06:41.165 --> 00:06:45.519
+The default rule is RESTRICT, so no order is left pointing at nobody.
+
+127
+00:06:46.447 --> 00:06:47.947
+Remember just one thing.
+
+128
+00:06:48.647 --> 00:06:50.371
+A primary key says who I am.
+
+129
+00:06:50.371 --> 00:06:52.451
+A foreign key says who I point to.
+
+130
+00:06:54.873 --> 00:06:56.239
+Now try it yourself.
+
+131
+00:06:56.619 --> 00:07:01.760
+Open the step called Links that cannot break, in Baori, and run the examples.
+
+132
+00:07:02.140 --> 00:07:04.258
+Running them yourself is how it sticks.
+
+133
+00:07:05.708 --> 00:07:09.463
+Then test yourself on forty two practice problems, with hints.
+
+134
+00:07:09.843 --> 00:07:12.105
+And a few minutes a day keeps your well full.
+
+135
+00:07:13.455 --> 00:07:14.735
+Thanks for watching!
+
+136
+00:07:15.115 --> 00:07:20.875
+Learn databases, from your first table to the engine underneath, for free, on Baori.
+
+137
+00:07:21.255 --> 00:07:23.042
+The link is in the description.
+

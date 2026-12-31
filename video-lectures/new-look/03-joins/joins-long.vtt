@@ -1,0 +1,686 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:04.950
+You join students to their departments, and one student disappears from the result.
+
+2
+00:00:05.330 --> 00:00:06.141
+No error.
+
+3
+00:00:06.521 --> 00:00:07.457
+No warning.
+
+4
+00:00:07.837 --> 00:00:08.718
+Just gone.
+
+5
+00:00:09.098 --> 00:00:10.353
+Where did Joel go?
+
+6
+00:00:15.729 --> 00:00:18.617
+In this video: INNER JOIN vs LEFT JOIN.
+
+7
+00:00:18.997 --> 00:00:20.515
+Here is what you will learn.
+
+8
+00:00:21.365 --> 00:00:22.815
+What a join really does.
+
+9
+00:00:23.195 --> 00:00:25.839
+The difference between INNER JOIN and LEFT JOIN.
+
+10
+00:00:26.219 --> 00:00:28.299
+How to find rows with no partner.
+
+11
+00:00:28.679 --> 00:00:30.916
+And the trap that catches almost everyone.
+
+12
+00:00:32.366 --> 00:00:34.917
+Here are five students, and four departments.
+
+13
+00:00:35.297 --> 00:00:37.027
+They live in separate tables.
+
+14
+00:00:37.877 --> 00:00:40.119
+Each student has a dept id.
+
+15
+00:00:40.499 --> 00:00:42.788
+It points at the department with that id.
+
+16
+00:00:44.838 --> 00:00:45.880
+But look at Joel.
+
+17
+00:00:46.260 --> 00:00:47.986
+His dept id is NULL.
+
+18
+00:00:48.366 --> 00:00:50.020
+He has no department yet.
+
+19
+00:00:50.400 --> 00:00:52.788
+And Philosophy has no students at all.
+
+20
+00:00:53.638 --> 00:00:55.229
+Joel has no department.
+
+21
+00:00:55.609 --> 00:00:58.512
+When you join the two tables, what should happen to him?
+
+22
+00:01:04.362 --> 00:01:05.548
+Now we join them.
+
+23
+00:01:05.928 --> 00:01:09.040
+A join walks down the students, and for each one,
+
+24
+00:01:09.040 --> 00:01:11.453
+finds the department whose id matches.
+
+25
+00:01:13.503 --> 00:01:14.814
+Asha points at one.
+
+26
+00:01:15.194 --> 00:01:18.770
+That is Computer Science, so one row goes into the result.
+
+27
+00:01:19.150 --> 00:01:20.293
+Ravi, the same.
+
+28
+00:01:20.673 --> 00:01:22.123
+Meera, Mathematics.
+
+29
+00:01:22.503 --> 00:01:23.751
+Karthik, Physics.
+
+30
+00:01:25.201 --> 00:01:26.092
+Then Joel.
+
+31
+00:01:26.472 --> 00:01:29.885
+His dept id is NULL, and NULL matches nothing.
+
+32
+00:01:30.265 --> 00:01:31.654
+Not even another NULL.
+
+33
+00:01:32.034 --> 00:01:33.418
+So Joel is dropped.
+
+34
+00:01:34.268 --> 00:01:37.771
+Philosophy found no student, so it never appears either.
+
+35
+00:01:39.821 --> 00:01:41.143
+That is an INNER JOIN.
+
+36
+00:01:41.523 --> 00:01:44.359
+It keeps only the pairs that match, on both sides.
+
+37
+00:01:44.739 --> 00:01:45.700
+Four rows.
+
+38
+00:01:49.550 --> 00:01:52.174
+But we wanted every student, including Joel.
+
+39
+00:01:52.554 --> 00:01:54.292
+That is what LEFT JOIN is for.
+
+40
+00:01:55.142 --> 00:01:58.403
+LEFT JOIN keeps every row of the left table, the one
+
+41
+00:01:58.403 --> 00:02:01.288
+after FROM, whether or not it finds a partner.
+
+42
+00:02:02.138 --> 00:02:06.030
+Joel has no partner, so the department side is filled with NULL.
+
+43
+00:02:06.410 --> 00:02:07.932
+Now we get five rows.
+
+44
+00:02:09.982 --> 00:02:12.945
+RIGHT JOIN is the same thing, the other way round.
+
+45
+00:02:13.325 --> 00:02:16.063
+Most people always write LEFT, and swap the
+
+46
+00:02:16.063 --> 00:02:18.865
+tables, so the query reads in one direction.
+
+47
+00:02:22.715 --> 00:02:24.277
+Those NULLs are useful.
+
+48
+00:02:24.657 --> 00:02:27.512
+Let's find the departments that have no students at all.
+
+49
+00:02:28.362 --> 00:02:30.304
+Now departments is on the left.
+
+50
+00:02:30.684 --> 00:02:34.332
+Every department stays, and Philosophy gets a NULL student.
+
+51
+00:02:35.182 --> 00:02:39.698
+Then WHERE s dot id IS NULL keeps only the rows that found nobody.
+
+52
+00:02:40.078 --> 00:02:41.038
+Philosophy.
+
+53
+00:02:41.418 --> 00:02:43.237
+This is called an anti join.
+
+54
+00:02:45.287 --> 00:02:46.261
+Now the trap.
+
+55
+00:02:46.641 --> 00:02:49.612
+We want every student, with their department, but
+
+56
+00:02:49.612 --> 00:02:51.977
+only departments in the Ganga building.
+
+57
+00:02:52.827 --> 00:02:53.901
+This looks right.
+
+58
+00:02:54.281 --> 00:02:55.937
+But WHERE runs after the join.
+
+59
+00:02:56.317 --> 00:02:58.213
+For Joel, the building is NULL.
+
+60
+00:02:58.593 --> 00:03:02.175
+NULL is not equal to Ganga, so Joel is dropped again.
+
+61
+00:03:02.555 --> 00:03:05.268
+Your LEFT JOIN quietly became an INNER JOIN.
+
+62
+00:03:09.118 --> 00:03:11.070
+The fix: put the condition in ON.
+
+63
+00:03:11.450 --> 00:03:16.271
+Then it only decides which department matches, and every student still stays.
+
+64
+00:03:16.750 --> 00:03:19.660
+Now let's run the fixed query the way the database
+
+65
+00:03:19.660 --> 00:03:21.258
+does, one clause at a time.
+
+66
+00:03:22.158 --> 00:03:23.944
+It does not start at SELECT.
+
+67
+00:03:23.944 --> 00:03:26.901
+It starts at FROM, and takes all five students.
+
+68
+00:03:27.801 --> 00:03:29.674
+Next comes LEFT JOIN, with ON.
+
+69
+00:03:29.674 --> 00:03:32.696
+For each student, it looks for a department where
+
+70
+00:03:32.696 --> 00:03:35.295
+the id matches, and the building is Ganga.
+
+71
+00:03:36.195 --> 00:03:38.920
+Asha and Ravi point at Computer Science,
+
+72
+00:03:38.920 --> 00:03:40.981
+which is in Ganga. Both match.
+
+73
+00:03:41.531 --> 00:03:43.538
+Meera points at Mathematics.
+
+74
+00:03:43.538 --> 00:03:45.615
+But Mathematics is in Kaveri,
+
+75
+00:03:45.615 --> 00:03:47.899
+so ON is false. Meera gets NULL,
+
+76
+00:03:47.899 --> 00:03:50.945
+and she stays, because this is a LEFT JOIN.
+
+77
+00:03:51.845 --> 00:03:54.184
+Karthik's Physics is in Kaveri too,
+
+78
+00:03:54.184 --> 00:03:57.043
+so NULL. And Joel has no department at all,
+
+79
+00:03:57.043 --> 00:03:58.017
+so NULL again.
+
+80
+00:03:58.567 --> 00:04:00.436
+There is no WHERE in this query,
+
+81
+00:04:00.436 --> 00:04:01.795
+so all five rows go on.
+
+82
+00:04:02.345 --> 00:04:04.424
+Then SELECT picks the two names,
+
+83
+00:04:04.424 --> 00:04:07.259
+and ORDER BY sorts them. Five rows come out.
+
+84
+00:04:08.559 --> 00:04:10.962
+So the real order is FROM, then ON,
+
+85
+00:04:10.962 --> 00:04:13.632
+then WHERE, then SELECT, then ORDER BY.
+
+86
+00:04:13.632 --> 00:04:16.903
+A check in WHERE runs after the join has already
+
+87
+00:04:16.903 --> 00:04:18.037
+added the NULLs.
+
+88
+00:04:19.537 --> 00:04:22.245
+Pause and think. If you move the building check
+
+89
+00:04:22.245 --> 00:04:24.557
+back into WHERE, how many rows come out?
+
+90
+00:04:28.657 --> 00:04:31.759
+Two. Only Asha and Ravi. WHERE throws away every
+
+91
+00:04:31.759 --> 00:04:33.784
+row where the building is NULL.
+
+92
+00:04:35.284 --> 00:04:37.360
+Now, let's go one level deeper.
+
+93
+00:04:38.260 --> 00:04:40.969
+How does the database actually run a join?
+
+94
+00:04:40.969 --> 00:04:43.173
+The simplest way is a nested loop.
+
+95
+00:04:43.723 --> 00:04:46.589
+For each student, it looks for the matching department.
+
+96
+00:04:47.139 --> 00:04:49.989
+Without an index, it reads every department,
+
+97
+00:04:49.989 --> 00:04:53.536
+for every student. Five students times four departments
+
+98
+00:04:53.536 --> 00:04:54.676
+is twenty checks.
+
+99
+00:04:55.776 --> 00:04:58.433
+But departments.id is the primary key,
+
+100
+00:04:58.433 --> 00:05:02.111
+so it has an index. Each student finds its department
+
+101
+00:05:02.111 --> 00:05:05.245
+in one quick lookup, like jumping straight to
+
+102
+00:05:05.245 --> 00:05:06.471
+a page in a book.
+
+103
+00:05:07.021 --> 00:05:09.967
+With ten lakh students and a thousand departments,
+
+104
+00:05:09.967 --> 00:05:12.856
+that is a hundred crore checks without the index,
+
+105
+00:05:12.856 --> 00:05:14.878
+and only ten lakh lookups with it.
+
+106
+00:05:16.378 --> 00:05:18.494
+Now, why did NULL match nothing?
+
+107
+00:05:18.494 --> 00:05:20.289
+In SQL, NULL means unknown.
+
+108
+00:05:20.839 --> 00:05:22.823
+So NULL = NULL is not true.
+
+109
+00:05:22.823 --> 00:05:24.877
+The answer is NULL, unknown,
+
+110
+00:05:24.877 --> 00:05:28.208
+and a join only keeps rows where the condition
+
+111
+00:05:28.208 --> 00:05:28.845
+is true.
+
+112
+00:05:29.945 --> 00:05:31.883
+That is why we write IS NULL,
+
+113
+00:05:31.883 --> 00:05:33.045
+and never = NULL.
+
+114
+00:05:34.345 --> 00:05:37.238
+One last trap. Let's count the students in each
+
+115
+00:05:37.238 --> 00:05:39.045
+department, with a LEFT JOIN.
+
+116
+00:05:39.595 --> 00:05:42.577
+COUNT(*) counts rows. Philosophy has one row,
+
+117
+00:05:42.577 --> 00:05:45.819
+the one filled with NULL, so it says one student.
+
+118
+00:05:45.819 --> 00:05:46.791
+That is wrong.
+
+119
+00:05:47.891 --> 00:05:51.608
+COUNT(s.id) skips NULLs, so Philosophy correctly
+
+120
+00:05:51.608 --> 00:05:52.442
+gets zero.
+
+121
+00:05:53.942 --> 00:05:56.679
+Now, two questions that interviewers really ask.
+
+122
+00:05:57.579 --> 00:06:00.810
+Question one: Customers Who Never Order.
+
+123
+00:06:00.810 --> 00:06:02.386
+It is LeetCode 183.
+
+124
+00:06:02.936 --> 00:06:04.617
+You have a customers table,
+
+125
+00:06:04.617 --> 00:06:07.618
+and an orders table. Find the customers who never
+
+126
+00:06:07.618 --> 00:06:08.639
+placed an order.
+
+127
+00:06:11.239 --> 00:06:15.178
+This is our anti join. LEFT JOIN orders onto customers,
+
+128
+00:06:15.178 --> 00:06:18.413
+and keep the rows where the order id IS NULL.
+
+129
+00:06:18.963 --> 00:06:20.854
+Meera and Asha placed orders.
+
+130
+00:06:20.854 --> 00:06:24.005
+Ravi and Karthik did not, so they are the answer.
+
+131
+00:06:25.505 --> 00:06:28.823
+Question two: Employees Earning More Than Their
+
+132
+00:06:28.823 --> 00:06:30.482
+Managers. LeetCode 181.
+
+133
+00:06:31.032 --> 00:06:33.405
+This time there is only one table.
+
+134
+00:06:33.405 --> 00:06:35.575
+Each employee has a manager id,
+
+135
+00:06:35.575 --> 00:06:38.761
+which points at another row of the same table.
+
+136
+00:06:39.661 --> 00:06:41.747
+So we join the table to itself.
+
+137
+00:06:41.747 --> 00:06:44.484
+We give it two names, e for the employee,
+
+138
+00:06:44.484 --> 00:06:45.983
+and m for the manager.
+
+139
+00:06:46.533 --> 00:06:49.653
+JOIN ON e.manager_id = m.id.
+
+140
+00:06:49.653 --> 00:06:54.603
+Then keep the rows WHERE e.salary > m.salary.
+
+141
+00:06:55.703 --> 00:06:57.439
+This is called a self join.
+
+142
+00:06:57.439 --> 00:06:59.485
+And an inner join is right here,
+
+143
+00:06:59.485 --> 00:07:01.283
+because Priya, the top boss,
+
+144
+00:07:01.283 --> 00:07:02.771
+has no manager to beat.
+
+145
+00:07:04.071 --> 00:07:07.065
+Pause and try it. Who earns more than their manager?
+
+146
+00:07:11.165 --> 00:07:13.314
+Arjun, who earns more than Priya.
+
+147
+00:07:13.314 --> 00:07:15.715
+And Vikram, who earns more than Neha.
+
+148
+00:07:17.586 --> 00:07:18.614
+Let's recap.
+
+149
+00:07:19.464 --> 00:07:22.372
+A join matches rows using the ON condition.
+
+150
+00:07:22.752 --> 00:07:24.814
+INNER JOIN keeps only the matches.
+
+151
+00:07:25.194 --> 00:07:29.375
+LEFT JOIN keeps every row on the left, with NULL where nothing matched.
+
+152
+00:07:29.755 --> 00:07:33.407
+LEFT JOIN plus IS NULL finds rows with no partner.
+
+153
+00:07:33.787 --> 00:07:36.643
+And conditions on the right table belong in ON.
+
+154
+00:07:38.493 --> 00:07:39.342
+Quick check.
+
+155
+00:07:39.722 --> 00:07:42.662
+Five students, and one of them has no department.
+
+156
+00:07:43.042 --> 00:07:45.196
+You LEFT JOIN students to departments.
+
+157
+00:07:45.576 --> 00:07:46.996
+How many rows come back?
+
+158
+00:07:52.846 --> 00:07:53.548
+Five.
+
+159
+00:07:53.928 --> 00:07:55.798
+LEFT JOIN keeps every student.
+
+160
+00:07:56.178 --> 00:07:58.472
+Joel just gets NULL for his department.
+
+161
+00:07:59.415 --> 00:08:00.915
+Remember just one thing.
+
+162
+00:08:01.615 --> 00:08:03.787
+LEFT JOIN keeps everyone on the left.
+
+163
+00:08:03.787 --> 00:08:06.017
+Where there is no match, you get NULL.
+
+164
+00:08:08.424 --> 00:08:09.789
+Now try it yourself.
+
+165
+00:08:10.169 --> 00:08:14.355
+Open the step called LEFT JOIN, in Baori, and run the examples.
+
+166
+00:08:14.735 --> 00:08:16.852
+Running them yourself is how it sticks.
+
+167
+00:08:18.302 --> 00:08:22.057
+Then test yourself on forty two practice problems, with hints.
+
+168
+00:08:22.437 --> 00:08:24.699
+And a few minutes a day keeps your well full.
+
+169
+00:08:26.049 --> 00:08:27.330
+Thanks for watching!
+
+170
+00:08:27.710 --> 00:08:33.470
+Learn databases, from your first table to the engine underneath, for free, on Baori.
+
+171
+00:08:33.850 --> 00:08:35.637
+The link is in the description.
+

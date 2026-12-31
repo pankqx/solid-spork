@@ -1,0 +1,14 @@
+SHORT
+Title: CAP theorem is not pick two of three #shorts
+
+Description:
+Two database servers in two cities, and the cable between them is cut. During a network partition, the real choice is consistent or available.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/water/cap
+
+Voice made with AI.
+
+Tags: cap theorem, distributed systems, network partition, consistency, availability, distributed database, system design, system design interview, database basics, baori
+
+#shorts #systemdesign #database #coding

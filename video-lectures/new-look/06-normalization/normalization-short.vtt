@@ -1,0 +1,54 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.478
+Why do databases split one table into many?
+
+2
+00:00:03.858 --> 00:00:05.617
+Watch this rename go wrong.
+
+3
+00:00:06.722 --> 00:00:09.218
+Databases is written three times.
+
+4
+00:00:09.598 --> 00:00:11.661
+Rename it in one row, and now
+
+5
+00:00:11.661 --> 00:00:13.440
+the course has two names.
+
+6
+00:00:14.290 --> 00:00:16.396
+The cure is normalization.
+
+7
+00:00:16.776 --> 00:00:18.648
+The title moves to its own
+
+8
+00:00:18.648 --> 00:00:20.519
+table, and is stored once.
+
+9
+00:00:21.369 --> 00:00:23.879
+Every fact depends on the key, the whole
+
+10
+00:00:23.879 --> 00:00:25.699
+key, and nothing but the key.
+
+11
+00:00:27.349 --> 00:00:28.683
+Thanks for watching!
+
+12
+00:00:29.063 --> 00:00:31.722
+Learn databases for free on Baori.
+
+13
+00:00:32.102 --> 00:00:34.064
+The link is in the description.
+

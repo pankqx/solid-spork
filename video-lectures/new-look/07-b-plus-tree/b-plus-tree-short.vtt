@@ -1,0 +1,54 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.459
+How does a database find one row
+
+2
+00:00:02.459 --> 00:00:04.840
+among millions, in a millisecond?
+
+3
+00:00:06.044 --> 00:00:08.348
+An index is a tree of pages.
+
+4
+00:00:08.728 --> 00:00:10.835
+Leaves hold every key, in order.
+
+5
+00:00:11.215 --> 00:00:13.315
+Pages above hold signposts.
+
+6
+00:00:14.165 --> 00:00:16.690
+To find sixty five, start at the root.
+
+7
+00:00:17.070 --> 00:00:18.878
+Forty or more: go right.
+
+8
+00:00:19.258 --> 00:00:21.913
+Between sixty and eighty: take the middle.
+
+9
+00:00:22.293 --> 00:00:23.161
+Found it.
+
+10
+00:00:24.011 --> 00:00:26.833
+Three steps, instead of reading every row.
+
+11
+00:00:28.483 --> 00:00:29.817
+Thanks for watching!
+
+12
+00:00:30.197 --> 00:00:32.856
+Learn databases for free on Baori.
+
+13
+00:00:33.236 --> 00:00:35.198
+The link is in the description.
+

@@ -1,0 +1,602 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.381
+You added an index on three columns.
+
+2
+00:00:02.761 --> 00:00:04.314
+Some queries got fast.
+
+3
+00:00:04.694 --> 00:00:07.593
+Others are still slow, and use no index at all.
+
+4
+00:00:07.973 --> 00:00:11.677
+Why does the same index help one query, and ignore another?
+
+5
+00:00:16.853 --> 00:00:20.544
+In this video: Composite indexes and the leftmost rule.
+
+6
+00:00:20.924 --> 00:00:22.442
+Here is what you will learn.
+
+7
+00:00:23.292 --> 00:00:25.813
+How an index on several columns is sorted.
+
+8
+00:00:26.193 --> 00:00:27.795
+The leftmost prefix rule.
+
+9
+00:00:28.175 --> 00:00:30.029
+Why a range stops the index.
+
+10
+00:00:30.409 --> 00:00:32.235
+And how to choose the column order.
+
+11
+00:00:33.685 --> 00:00:34.974
+Think of a phone book.
+
+12
+00:00:35.354 --> 00:00:36.875
+It is sorted by surname.
+
+13
+00:00:37.255 --> 00:00:39.657
+And inside each surname, by first name.
+
+14
+00:00:40.507 --> 00:00:42.747
+Finding everyone called Rao is fast.
+
+15
+00:00:43.127 --> 00:00:45.030
+They sit together, in one run.
+
+16
+00:00:45.410 --> 00:00:46.958
+You jump to R, and read.
+
+17
+00:00:47.808 --> 00:00:49.601
+And Rao, Asha is fast too.
+
+18
+00:00:49.981 --> 00:00:51.936
+Jump to the Raos, then to Asha.
+
+19
+00:00:52.786 --> 00:00:54.869
+But everyone whose first name is Asha?
+
+20
+00:00:55.249 --> 00:00:56.996
+They are scattered all over the book.
+
+21
+00:00:57.376 --> 00:00:59.221
+The sorting does not help at all.
+
+22
+00:00:59.601 --> 00:01:01.374
+You have to read every page.
+
+23
+00:01:02.224 --> 00:01:05.702
+An index on several columns works exactly like that.
+
+24
+00:01:06.082 --> 00:01:08.835
+Here is an index on city, status, and fare.
+
+25
+00:01:09.685 --> 00:01:11.105
+It is sorted by city.
+
+26
+00:01:11.485 --> 00:01:13.426
+Inside each city, by status.
+
+27
+00:01:13.806 --> 00:01:15.821
+And inside each status, by fare.
+
+28
+00:01:16.671 --> 00:01:19.871
+The phone book is sorted by last name, then first name.
+
+29
+00:01:20.251 --> 00:01:22.655
+Can it help you find everyone called Ravi?
+
+30
+00:01:28.505 --> 00:01:30.312
+Ask for city equals Kochi.
+
+31
+00:01:30.692 --> 00:01:34.731
+All the Kochi entries sit together, so the index jumps straight to them.
+
+32
+00:01:35.581 --> 00:01:37.200
+Add status equals booked.
+
+33
+00:01:37.580 --> 00:01:40.771
+Inside Kochi, the booked ones also sit together.
+
+34
+00:01:41.151 --> 00:01:42.452
+The run gets shorter.
+
+35
+00:01:43.302 --> 00:01:44.999
+Add fare more than five hundred.
+
+36
+00:01:45.379 --> 00:01:48.503
+Inside Kochi and booked, the fares are sorted, so
+
+37
+00:01:48.503 --> 00:01:50.797
+the index narrows it to two entries.
+
+38
+00:01:51.178 --> 00:01:52.680
+All three columns help.
+
+39
+00:01:53.530 --> 00:01:58.458
+So an index can be used for its first column, its first two, or its first three.
+
+40
+00:01:58.838 --> 00:02:00.175
+Always from the left.
+
+41
+00:02:00.555 --> 00:02:02.694
+This is the leftmost prefix rule.
+
+42
+00:02:06.544 --> 00:02:08.114
+Now skip the first column.
+
+43
+00:02:08.494 --> 00:02:10.671
+Ask only for status equals booked.
+
+44
+00:02:11.521 --> 00:02:15.134
+The booked entries are scattered, one group inside every city.
+
+45
+00:02:15.514 --> 00:02:17.634
+Just like every Asha in the phone book.
+
+46
+00:02:18.014 --> 00:02:22.317
+The index cannot jump to them, so MySQL reads the whole table.
+
+47
+00:02:23.167 --> 00:02:26.059
+And the order you write the conditions does not matter.
+
+48
+00:02:26.439 --> 00:02:30.263
+Status first, or city first, MySQL sorts that out.
+
+49
+00:02:30.643 --> 00:02:33.097
+Only the order inside the index matters.
+
+50
+00:02:36.947 --> 00:02:37.985
+One more trap.
+
+51
+00:02:38.365 --> 00:02:41.644
+City equals Kochi, and fare more than five hundred.
+
+52
+00:02:42.024 --> 00:02:43.738
+We skipped status, in the middle.
+
+53
+00:02:44.588 --> 00:02:46.486
+The index finds Kochi fast.
+
+54
+00:02:46.866 --> 00:02:51.090
+But inside Kochi, fares are sorted per status, not in one line.
+
+55
+00:02:51.470 --> 00:02:53.245
+So only the city part helps.
+
+56
+00:02:53.625 --> 00:02:55.470
+The fares are checked one by one.
+
+57
+00:02:56.320 --> 00:02:58.711
+A range stops the index in the same way.
+
+58
+00:02:59.091 --> 00:03:03.232
+After a range, the next columns are no longer in one sorted run.
+
+59
+00:03:03.612 --> 00:03:07.042
+So the golden rule is: columns compared with equals
+
+60
+00:03:07.042 --> 00:03:09.799
+go first, and the range column goes last.
+
+61
+00:03:13.649 --> 00:03:19.293
+For example, an app that always runs WHERE shop id equals something, AND created
+
+62
+00:03:19.293 --> 00:03:23.526
+at after a date, wants an index on shop id, then created at.
+
+63
+00:03:23.906 --> 00:03:24.847
+In that order.
+
+64
+00:03:25.150 --> 00:03:27.869
+Let's test this on a real MariaDB server,
+
+65
+00:03:27.869 --> 00:03:30.846
+with two lakh trips, and follow the code line
+
+66
+00:03:30.846 --> 00:03:31.429
+by line.
+
+67
+00:03:32.329 --> 00:03:35.670
+Line one builds the index. Every trip is sorted
+
+68
+00:03:35.670 --> 00:03:37.967
+by city, then status, then fare.
+
+69
+00:03:38.867 --> 00:03:41.413
+Line three alone, city equals Kochi.
+
+70
+00:03:41.413 --> 00:03:44.716
+EXPLAIN shows a key length of twenty two bytes:
+
+71
+00:03:44.716 --> 00:03:46.643
+only the city part is used.
+
+72
+00:03:46.643 --> 00:03:48.569
+Twenty five thousand trips,
+
+73
+00:03:48.569 --> 00:03:50.565
+in about three milliseconds.
+
+74
+00:03:51.465 --> 00:03:54.008
+Add line four, status equals booked.
+
+75
+00:03:54.008 --> 00:03:56.551
+The key length grows to thirty four:
+
+76
+00:03:56.551 --> 00:03:59.713
+city and status. Six thousand two hundred and
+
+77
+00:03:59.713 --> 00:04:02.394
+fifty trips, in about one millisecond.
+
+78
+00:04:03.294 --> 00:04:06.071
+Add line five, fare more than five hundred.
+
+79
+00:04:06.071 --> 00:04:08.849
+Key length thirty eight: all three columns.
+
+80
+00:04:08.849 --> 00:04:12.004
+Three thousand four hundred and forty five trips,
+
+81
+00:04:12.004 --> 00:04:13.519
+in under a millisecond.
+
+82
+00:04:14.619 --> 00:04:17.620
+Line six asks only for status equals booked.
+
+83
+00:04:17.620 --> 00:04:20.087
+Pause and think. Can the index help?
+
+84
+00:04:24.687 --> 00:04:27.947
+No. EXPLAIN says type ALL: a full table scan of
+
+85
+00:04:27.947 --> 00:04:31.138
+two lakh rows, in about two hundred and thirty
+
+86
+00:04:31.138 --> 00:04:34.262
+seven milliseconds. Hundreds of times slower,
+
+87
+00:04:34.262 --> 00:04:37.046
+with the same index sitting right there.
+
+88
+00:04:38.346 --> 00:04:40.422
+Now, let's go one level deeper.
+
+89
+00:04:41.322 --> 00:04:44.265
+Skip the middle column. City equals Kochi,
+
+90
+00:04:44.265 --> 00:04:46.523
+and fare more than five hundred.
+
+91
+00:04:46.523 --> 00:04:48.986
+The key length stays at twenty two.
+
+92
+00:04:48.986 --> 00:04:52.340
+Only city is used, and the fares are checked one
+
+93
+00:04:52.340 --> 00:04:54.598
+by one, inside every Kochi trip.
+
+94
+00:04:55.698 --> 00:04:58.226
+A range in the middle does the same.
+
+95
+00:04:58.226 --> 00:05:01.779
+Status greater than b, and fare equals six hundred.
+
+96
+00:05:01.779 --> 00:05:03.897
+The key length is thirty four.
+
+97
+00:05:03.897 --> 00:05:06.698
+Fare is not used, because after a range,
+
+98
+00:05:06.698 --> 00:05:09.294
+the fares are not in one sorted line.
+
+99
+00:05:10.394 --> 00:05:12.518
+And the golden rule, measured.
+
+100
+00:05:12.518 --> 00:05:14.574
+For shop id equals forty two,
+
+101
+00:05:14.574 --> 00:05:17.109
+and created at after June the first,
+
+102
+00:05:17.109 --> 00:05:19.713
+an index on created at, then shop id,
+
+103
+00:05:19.713 --> 00:05:21.700
+read about one lakh entries,
+
+104
+00:05:21.700 --> 00:05:24.167
+in ten milliseconds. Shop id first,
+
+105
+00:05:24.167 --> 00:05:27.524
+then created at, read two hundred and thirty six
+
+106
+00:05:27.524 --> 00:05:30.539
+entries, in under a tenth of a millisecond.
+
+107
+00:05:31.839 --> 00:05:34.683
+Now, two questions that interviewers love to ask.
+
+108
+00:05:35.583 --> 00:05:37.691
+First. The index is on city,
+
+109
+00:05:37.691 --> 00:05:41.106
+status and fare. The query filters city equals
+
+110
+00:05:41.106 --> 00:05:44.521
+Kochi, and sorts by fare. Does MariaDB need to
+
+111
+00:05:44.521 --> 00:05:46.193
+sort? Pause and think.
+
+112
+00:05:50.793 --> 00:05:53.299
+Yes. EXPLAIN says using filesort.
+
+113
+00:05:53.299 --> 00:05:56.763
+Inside Kochi, the fares are sorted only within
+
+114
+00:05:56.763 --> 00:05:59.638
+each status. Add status equals booked,
+
+115
+00:05:59.638 --> 00:06:01.776
+and the filesort disappears,
+
+116
+00:06:01.776 --> 00:06:05.093
+because now the fares are in one sorted run.
+
+117
+00:06:06.393 --> 00:06:09.155
+Second. Is it better to have two indexes,
+
+118
+00:06:09.155 --> 00:06:11.194
+one on city and one on status,
+
+119
+00:06:11.194 --> 00:06:13.759
+or one index on both? Pause and think.
+
+120
+00:06:18.359 --> 00:06:21.951
+With two indexes, MariaDB reads both and intersects
+
+121
+00:06:21.951 --> 00:06:24.507
+them, in about fifteen milliseconds.
+
+122
+00:06:24.507 --> 00:06:27.062
+With one index on city, then status,
+
+123
+00:06:27.062 --> 00:06:29.135
+it jumps straight to the run,
+
+124
+00:06:29.135 --> 00:06:31.759
+in about one and a half milliseconds.
+
+125
+00:06:31.759 --> 00:06:33.555
+That is ten times faster.
+
+126
+00:06:35.402 --> 00:06:36.430
+Let's recap.
+
+127
+00:06:37.280 --> 00:06:41.349
+An index on several columns is sorted by the first column, then
+
+128
+00:06:41.349 --> 00:06:44.319
+the second, then the third, like a phone book.
+
+129
+00:06:44.699 --> 00:06:49.072
+It can be used for any prefix from the left, but never by skipping a column.
+
+130
+00:06:49.452 --> 00:06:51.727
+A range ends what the index can do.
+
+131
+00:06:52.107 --> 00:06:55.755
+So put equality columns first, and the range column last.
+
+132
+00:06:57.605 --> 00:06:58.454
+Quick check.
+
+133
+00:06:58.834 --> 00:07:00.815
+You have an index on a, then b.
+
+134
+00:07:01.195 --> 00:07:03.414
+Your query says WHERE b equals five.
+
+135
+00:07:03.794 --> 00:07:06.994
+Can MySQL use the index to find the rows?
+
+136
+00:07:12.844 --> 00:07:13.425
+No.
+
+137
+00:07:13.805 --> 00:07:16.345
+b is the second column, and you skipped a.
+
+138
+00:07:16.725 --> 00:07:21.077
+The b values are scattered inside every a, so MySQL scans.
+
+139
+00:07:21.457 --> 00:07:23.651
+You need an index that starts with b.
+
+140
+00:07:24.455 --> 00:07:25.955
+Remember just one thing.
+
+141
+00:07:26.655 --> 00:07:29.335
+Equals columns first, the range column last,
+
+142
+00:07:29.335 --> 00:07:31.121
+and never skip from the left.
+
+143
+00:07:33.667 --> 00:07:35.033
+Now try it yourself.
+
+144
+00:07:35.413 --> 00:07:41.237
+Open the step called Indexes on several columns, in Baori, and run the examples.
+
+145
+00:07:41.617 --> 00:07:43.734
+Running them yourself is how it sticks.
+
+146
+00:07:45.184 --> 00:07:48.939
+Then test yourself on forty two practice problems, with hints.
+
+147
+00:07:49.319 --> 00:07:51.581
+And a few minutes a day keeps your well full.
+
+148
+00:07:52.931 --> 00:07:54.212
+Thanks for watching!
+
+149
+00:07:54.592 --> 00:08:00.352
+Learn databases, from your first table to the engine underneath, for free, on Baori.
+
+150
+00:08:00.732 --> 00:08:02.519
+The link is in the description.
+

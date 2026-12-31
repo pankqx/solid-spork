@@ -1,0 +1,54 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.277
+A bank transfer is two updates.
+
+2
+00:00:02.657 --> 00:00:04.894
+What if the power fails in between?
+
+3
+00:00:05.998 --> 00:00:07.957
+Take five hundred from Asha.
+
+4
+00:00:08.337 --> 00:00:11.176
+Then the power fails, before Bilal gets it.
+
+5
+00:00:11.556 --> 00:00:12.916
+The money is gone.
+
+6
+00:00:13.766 --> 00:00:15.598
+Wrap both in a transaction.
+
+7
+00:00:15.978 --> 00:00:18.440
+Until COMMIT, nothing is permanent.
+
+8
+00:00:18.820 --> 00:00:21.056
+After a crash, MySQL undoes
+
+9
+00:00:21.056 --> 00:00:22.630
+the half-done work.
+
+10
+00:00:23.480 --> 00:00:25.303
+Both changes, or neither.
+
+11
+00:00:26.953 --> 00:00:28.288
+Thanks for watching!
+
+12
+00:00:28.668 --> 00:00:31.327
+Learn databases for free on Baori.
+
+13
+00:00:31.707 --> 00:00:33.668
+The link is in the description.
+

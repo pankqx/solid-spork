@@ -1,0 +1,54 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.532
+MongoDB: should related data go inside the
+
+2
+00:00:03.532 --> 00:00:06.351
+document, or in its own collection?
+
+3
+00:00:07.356 --> 00:00:09.606
+Embed it when you always read it with
+
+4
+00:00:09.606 --> 00:00:11.492
+the parent, and it stays small.
+
+5
+00:00:11.872 --> 00:00:13.677
+Like the items of an order.
+
+6
+00:00:14.527 --> 00:00:16.362
+Link it when it is shared,
+
+7
+00:00:16.362 --> 00:00:17.844
+or grows without end.
+
+8
+00:00:18.224 --> 00:00:20.950
+Like fifty thousand comments on a post.
+
+9
+00:00:21.330 --> 00:00:23.673
+Each comment points back to its post.
+
+10
+00:00:24.523 --> 00:00:26.921
+Store together what you read together.
+
+11
+00:00:28.571 --> 00:00:29.906
+Thanks for watching!
+
+12
+00:00:30.286 --> 00:00:32.945
+Learn databases for free on Baori.
+
+13
+00:00:33.325 --> 00:00:35.286
+The link is in the description.
+

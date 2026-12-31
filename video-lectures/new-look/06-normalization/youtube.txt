@@ -1,0 +1,39 @@
+LONG VIDEO
+Title: Database Normalization: 1NF, 2NF, 3NF | SQL explained simply
+
+Description:
+You rename one course, and the database now believes it has two names. Nothing stopped you. On a sign painter's street, where every table is a painted board, see the update, insert and delete anomalies, and how 1NF, 2NF and 3NF cure them. We run every step on a real MariaDB server, and solve two interview questions: when to denormalize a student count, and why order_items keeps its own price.
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "First and second normal form": https://pankqx.github.io/solid-spork/step/designing/first-and-second
+
+Chapters
+0:00 Intro
+0:41 Repeated facts, and anomalies
+1:47 First normal form
+2:12 Second normal form
+3:05 The SQL, line by line
+4:22 Third normal form
+4:57 The key, the whole key, BCNF
+5:19 Deeper: the anomalies, measured
+6:11 Interview questions
+7:47 Recap
+8:06 Quick check
+
+Voice made with AI.
+
+Tags: normalization, 1nf 2nf 3nf, database design, mysql, dbms, functional dependency, bcnf, update anomaly, learn sql, baori
+
+
+SHORT
+Title: Why one rename breaks your table #shorts
+
+Description:
+Why do databases split one table into many? Watch this rename go wrong.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/designing/first-and-second
+
+Voice made with AI.
+
+#shorts #sql #database #coding

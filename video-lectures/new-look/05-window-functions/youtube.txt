@@ -1,0 +1,39 @@
+LONG VIDEO
+Title: SQL Window Functions explained: OVER, PARTITION BY, RANK
+
+Description:
+You want every professor, and next to each one, the average salary of their department. GROUP BY squashes the rows and the names disappear. On a night train where each coach is a department and every lit seat keeps its passenger, see how OVER and PARTITION BY keep every row, and how RANK, DENSE_RANK and ROW_NUMBER handle ties. We run it all on a real MariaDB server: running totals, LAG, error 4015, then two interview questions: the top two salaries per department, and deleting duplicate rows.
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "Window functions": https://pankqx.github.io/solid-spork/step/nesting/window-functions
+
+Chapters
+0:00 Intro
+0:31 GROUP BY loses rows
+1:01 OVER and PARTITION BY
+1:41 OVER (), the whole table
+1:51 RANK, ROW_NUMBER, DENSE_RANK
+2:39 Filtering on a window
+2:50 The SQL, in the order it runs
+3:47 Deeper: running totals, LAG, error 4015
+4:48 Interview questions
+5:54 Recap
+6:13 Quick check
+
+Voice made with AI.
+
+Tags: window functions, sql window functions, over partition by, rank vs dense_rank, row_number, mysql, running total sql, delete duplicate rows sql, sql interview questions, baori
+
+
+SHORT
+Title: GROUP BY vs window function #shorts
+
+Description:
+GROUP BY or a window function? One squashes your rows. The other keeps them.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/nesting/window-functions
+
+Voice made with AI.
+
+#shorts #sql #database #coding

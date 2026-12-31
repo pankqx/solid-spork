@@ -1,0 +1,39 @@
+LONG VIDEO
+Title: Database Deadlocks explained: two trucks, one-lane road
+
+Description:
+Two transfers run at the same moment, and each waits for the other, forever. On a one-lane hill road with two narrow bridges, see what a row lock is, how the deadlock circle forms, and how InnoDB breaks it with error 1213. We run it for real with two sessions on MariaDB, measure who becomes the victim, why error 1205 can leave half a transfer behind, and how an index stops an update from locking every row. Then two interview questions.
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "Deadlocks": https://pankqx.github.io/solid-spork/step/many/deadlocks
+
+Chapters
+0:00 Intro
+0:29 What a row lock is
+0:51 How a deadlock forms
+1:32 What InnoDB does
+1:59 Two sessions, line by line
+2:58 Four habits
+3:31 Lock wait timeout, 1205
+3:47 Deeper: the victim, 1205 and indexes
+4:48 Interview questions
+6:00 Recap
+6:21 Quick check
+
+Voice made with AI.
+
+Tags: deadlock, database deadlock, mysql deadlock, innodb, error 1213, lock wait timeout, row locks, transactions, sql interview questions, baori
+
+
+SHORT
+Title: What is a database deadlock? #shorts
+
+Description:
+Two transactions, each waiting for the other, forever. This is a deadlock.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/many/deadlocks
+
+Voice made with AI.
+
+#shorts #sql #database #coding

@@ -1,0 +1,14 @@
+SHORT
+Title: You commit, the power goes out. Is your data safe? #shorts
+
+Description:
+The database writes a small note to its log before it writes the data pages. After a crash it reads the log, redoes what committed and undoes the rest.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/water/surviving-a-crash
+
+Voice made with AI.
+
+Tags: crash recovery, redo log, write ahead logging, innodb, durability, acid, mysql, database internals, database basics, baori
+
+#shorts #database #mysql #coding

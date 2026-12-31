@@ -1,0 +1,50 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.317
+GROUP BY or a window function?
+
+2
+00:00:02.697 --> 00:00:04.447
+One squashes your rows.
+
+3
+00:00:04.827 --> 00:00:06.185
+The other keeps them.
+
+4
+00:00:07.089 --> 00:00:09.886
+GROUP BY dept: six professors become
+
+5
+00:00:09.886 --> 00:00:12.528
+four rows, and the names are gone.
+
+6
+00:00:13.378 --> 00:00:15.821
+Add OVER, partition by dept.
+
+7
+00:00:16.201 --> 00:00:17.846
+Each row looks at its own
+
+8
+00:00:17.846 --> 00:00:19.294
+department, and stays.
+
+9
+00:00:20.144 --> 00:00:22.498
+Six rows in, six rows out.
+
+10
+00:00:24.148 --> 00:00:25.483
+Thanks for watching!
+
+11
+00:00:25.863 --> 00:00:28.522
+Learn databases for free on Baori.
+
+12
+00:00:28.902 --> 00:00:30.863
+The link is in the description.
+

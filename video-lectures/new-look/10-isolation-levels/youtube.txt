@@ -1,0 +1,39 @@
+LONG VIDEO
+Title: Isolation Levels explained: dirty reads, phantoms, snapshots
+
+Description:
+Two people use the same bank database at the same moment, and one of them reads a balance that never existed. On a classroom blackboard, see the three read problems, dirty, non repeatable and phantom, the four isolation levels, and how MySQL's REPEATABLE READ answers from a snapshot. We run every case with two real sessions on MariaDB: when the snapshot is taken, why SELECT FOR UPDATE sees the phantom, how SERIALIZABLE makes a writer wait, and two interview questions.
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "Four levels of isolation": https://pankqx.github.io/solid-spork/step/many/isolation-levels
+
+Chapters
+0:00 Intro
+0:32 A dirty read
+1:22 A non repeatable read
+1:50 A phantom
+2:12 The four isolation levels
+2:53 How the snapshot works
+3:31 Two sessions, line by line
+4:24 Deeper: snapshot timing, locking reads
+5:14 Interview questions
+6:21 Recap
+6:42 Quick check
+
+Voice made with AI.
+
+Tags: isolation levels, transaction isolation, dirty read, phantom read, repeatable read, read committed, mvcc, mysql, sql interview questions, baori
+
+
+SHORT
+Title: Can your query read money that never existed? #shorts
+
+Description:
+Can your query see a balance that never existed? Yes. It is called a dirty read.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/many/isolation-levels
+
+Voice made with AI.
+
+#shorts #sql #database #coding

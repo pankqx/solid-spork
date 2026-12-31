@@ -1,0 +1,38 @@
+LONG VIDEO
+Title: SQL Order of Execution: why WHERE can't see your alias
+
+Description:
+You wrote SELECT first, so surely MySQL runs it first? It doesn't. On a mango packing line with seven stations, see the order a query really runs in: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT. That one picture explains error 1054, error 1055 and error 1111. We run every query on a real MariaDB server, then solve three interview questions: the second highest salary, WHERE versus HAVING, and whether LIMIT makes a sort fast.
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "The order a query really runs in": https://pankqx.github.io/solid-spork/step/asking/order-of-work
+
+Chapters
+0:00 Intro
+0:30 Written order vs run order
+1:29 On a real table
+2:13 The alias mistake
+2:46 The SQL, line by line
+3:54 GROUP BY errors
+4:15 Deeper: 1055, 1111 and the index
+5:13 Interview questions
+6:34 Recap
+6:49 Quick check
+
+Voice made with AI.
+
+Tags: sql order of execution, mysql, where vs having, sql alias, group by, dbms, second highest salary, sql interview questions, learn sql, baori
+
+
+SHORT
+Title: Why WHERE can't see your SQL alias #shorts
+
+Description:
+Your alias works in ORDER BY but not in WHERE. Here is the reason.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/asking/order-of-work
+
+Voice made with AI.
+
+#shorts #sql #database #coding

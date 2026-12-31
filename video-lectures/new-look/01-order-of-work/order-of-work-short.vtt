@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.956
+Your alias works in ORDER
+
+2
+00:00:01.956 --> 00:00:03.473
+BY, but not in WHERE?
+
+3
+00:00:03.853 --> 00:00:05.226
+Here is the reason.
+
+4
+00:00:06.331 --> 00:00:07.873
+We write SELECT first.
+
+5
+00:00:08.253 --> 00:00:11.505
+But MySQL runs FROM first, then WHERE.
+
+6
+00:00:12.355 --> 00:00:14.031
+Then GROUP BY and HAVING.
+
+7
+00:00:14.411 --> 00:00:16.089
+SELECT only comes fifth.
+
+8
+00:00:16.469 --> 00:00:18.310
+Then ORDER BY, and LIMIT.
+
+9
+00:00:19.160 --> 00:00:20.879
+So when WHERE runs, your
+
+10
+00:00:20.879 --> 00:00:22.669
+alias does not exist yet.
+
+11
+00:00:23.048 --> 00:00:26.198
+ORDER BY runs after SELECT, so it can use it.
+
+12
+00:00:27.048 --> 00:00:29.507
+In WHERE, repeat the expression instead.
+
+13
+00:00:31.157 --> 00:00:32.491
+Thanks for watching!
+
+14
+00:00:32.871 --> 00:00:35.531
+Learn databases for free on Baori.
+
+15
+00:00:35.911 --> 00:00:37.872
+The link is in the description.
+

@@ -1,0 +1,38 @@
+LONG VIDEO
+Title: GROUP BY and HAVING in SQL: WHERE vs HAVING, finally clear
+
+Description:
+How many students live in each city? Sort the marbles into jars, and count the jars. See how GROUP BY makes groups, how COUNT, SUM and AVG squash each group into one value, the real difference between WHERE and HAVING, and the one rule about columns behind error 1055. We run every query on a real MariaDB server, dig into COUNT and NULL, WITH ROLLUP and the speed of an index, then solve two interview questions: duplicate emails, and the top student in each city.
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "Filter the groups": https://pankqx.github.io/solid-spork/step/gathering/having
+
+Chapters
+0:00 Intro
+0:30 GROUP BY makes piles
+1:06 COUNT, SUM, AVG
+1:33 WHERE versus HAVING
+2:28 The one rule about columns
+2:53 The SQL, in the order it runs
+3:45 Deeper: COUNT, NULL, ROLLUP, speed
+4:38 Interview questions
+5:32 Recap
+5:49 Quick check
+
+Voice made with AI.
+
+Tags: group by, having, where vs having, sql aggregate functions, count, mysql, dbms, find duplicates sql, sql interview questions, baori
+
+
+SHORT
+Title: WHERE vs HAVING in one minute #shorts
+
+Description:
+WHERE or HAVING? Most people guess. Here is the real difference, in one minute.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/gathering/having
+
+Voice made with AI.
+
+#shorts #sql #database #coding

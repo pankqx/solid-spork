@@ -1,0 +1,74 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.636
+Your query is slow.
+
+2
+00:00:02.016 --> 00:00:03.167
+Stop guessing.
+
+3
+00:00:03.547 --> 00:00:05.320
+Put one word in front of it.
+
+4
+00:00:06.424 --> 00:00:07.411
+EXPLAIN.
+
+5
+00:00:07.791 --> 00:00:09.446
+The query does not run.
+
+6
+00:00:09.826 --> 00:00:12.366
+MySQL shows you its plan instead.
+
+7
+00:00:13.216 --> 00:00:14.317
+Look at type.
+
+8
+00:00:14.697 --> 00:00:16.947
+ALL means the whole table is read.
+
+9
+00:00:17.327 --> 00:00:19.208
+Key is NULL: no index.
+
+10
+00:00:19.588 --> 00:00:22.481
+And rows says six thousand rows will be read.
+
+11
+00:00:23.331 --> 00:00:24.799
+Now with an index.
+
+12
+00:00:25.179 --> 00:00:27.609
+Type is ref, the key is named, and
+
+13
+00:00:27.609 --> 00:00:29.396
+only a few rows are read.
+
+14
+00:00:29.776 --> 00:00:31.568
+That is what fast looks like.
+
+15
+00:00:32.418 --> 00:00:34.851
+Watch type, key, rows, and Extra.
+
+16
+00:00:36.501 --> 00:00:37.836
+Thanks for watching!
+
+17
+00:00:38.216 --> 00:00:40.875
+Learn databases for free on Baori.
+
+18
+00:00:41.255 --> 00:00:43.216
+The link is in the description.
+

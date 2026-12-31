@@ -1,0 +1,14 @@
+SHORT
+Title: Why does WHERE city <> 'Mangaluru' lose a row? #shorts
+
+Description:
+You ask for students whose city is not Mangaluru, and one student disappears. NULL means unknown, and WHERE keeps a row only when the answer is true.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/asking/null
+
+Voice made with AI.
+
+Tags: sql null, is null, null in sql, three valued logic, sql where clause, mysql, sql interview questions, sql tips, database basics, baori
+
+#shorts #sql #database #coding

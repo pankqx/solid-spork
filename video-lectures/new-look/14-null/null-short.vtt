@@ -1,0 +1,82 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.962
+You ask for students whose
+
+2
+00:00:01.962 --> 00:00:03.495
+city is not Mangaluru.
+
+3
+00:00:03.875 --> 00:00:05.691
+And one student disappears.
+
+4
+00:00:06.071 --> 00:00:07.164
+Here is why.
+
+5
+00:00:07.969 --> 00:00:09.356
+NULL means unknown.
+
+6
+00:00:09.736 --> 00:00:11.812
+Vikram's city is not empty.
+
+7
+00:00:12.192 --> 00:00:13.708
+We just do not know it.
+
+8
+00:00:14.558 --> 00:00:17.572
+Is an unknown city different from Mangaluru?
+
+9
+00:00:17.952 --> 00:00:19.345
+Nobody can say.
+
+10
+00:00:19.725 --> 00:00:22.690
+So the answer is not true, and not false.
+
+11
+00:00:23.070 --> 00:00:24.333
+It is unknown.
+
+12
+00:00:24.713 --> 00:00:26.316
+And WHERE keeps a row only
+
+13
+00:00:26.316 --> 00:00:27.796
+when the answer is true.
+
+14
+00:00:28.646 --> 00:00:31.011
+Even NULL equals NULL is unknown.
+
+15
+00:00:31.391 --> 00:00:34.057
+To find missing values, write IS NULL.
+
+16
+00:00:34.907 --> 00:00:36.653
+Never use equals NULL.
+
+17
+00:00:37.033 --> 00:00:38.245
+Use IS NULL.
+
+18
+00:00:39.895 --> 00:00:41.229
+Thanks for watching!
+
+19
+00:00:41.609 --> 00:00:44.269
+Learn databases for free on Baori.
+
+20
+00:00:44.649 --> 00:00:46.610
+The link is in the description.
+

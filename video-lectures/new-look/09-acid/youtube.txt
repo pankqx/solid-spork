@@ -1,0 +1,38 @@
+LONG VIDEO
+Title: Transactions and ACID | SQL explained simply
+
+Description:
+Asha sends Bilal ₹500, and halfway through the power goes out. Where did the money go? In a lamp-lit counting room with four steel money boxes, see how START TRANSACTION, COMMIT and ROLLBACK work, and what A, C, I and D really promise. We crash a real MariaDB server with kill -9, before and after COMMIT, and solve two interview questions: two withdrawals at the same moment, and an email sent inside a transaction that rolls back.
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "All or nothing": https://pankqx.github.io/solid-spork/step/many/all-or-nothing
+
+Chapters
+0:00 Intro
+0:32 Half a transfer
+1:09 START, COMMIT, ROLLBACK
+1:51 A real crash, line by line
+3:04 The four letters of ACID
+3:56 The autocommit trap
+4:18 Deeper: measured
+4:55 Interview questions
+6:26 Recap
+6:46 Quick check
+
+Voice made with AI.
+
+Tags: acid, sql transaction, commit rollback, mysql, database, dbms, atomicity, durability, autocommit, baori
+
+
+SHORT
+Title: What if the power fails mid-transfer? #shorts
+
+Description:
+A bank transfer is two updates. What if the power fails in between?
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/many/all-or-nothing
+
+Voice made with AI.
+
+#shorts #sql #database #coding

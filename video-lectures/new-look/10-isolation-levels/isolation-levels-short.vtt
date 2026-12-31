@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.435
+Can your query see a
+
+2
+00:00:01.435 --> 00:00:03.171
+balance that never existed?
+
+3
+00:00:03.551 --> 00:00:04.263
+Yes.
+
+4
+00:00:04.643 --> 00:00:06.380
+It is called a dirty read.
+
+5
+00:00:07.384 --> 00:00:10.008
+Session A sets Asha's balance to ninety
+
+6
+00:00:10.008 --> 00:00:12.364
+nine thousand, but does not commit.
+
+7
+00:00:13.214 --> 00:00:16.098
+At the lowest level, session B can read it.
+
+8
+00:00:16.478 --> 00:00:17.877
+Then A rolls back.
+
+9
+00:00:18.257 --> 00:00:20.553
+B saw money that never existed.
+
+10
+00:00:21.403 --> 00:00:23.427
+READ COMMITTED and above stop it.
+
+11
+00:00:23.807 --> 00:00:27.101
+MySQL's default is REPEATABLE READ.
+
+12
+00:00:28.751 --> 00:00:30.086
+Thanks for watching!
+
+13
+00:00:30.466 --> 00:00:33.125
+Learn databases for free on Baori.
+
+14
+00:00:33.505 --> 00:00:35.466
+The link is in the description.
+

@@ -1,0 +1,39 @@
+LONG VIDEO
+Title: Primary Key vs Foreign Key in SQL, explained with lockers
+
+Description:
+Two students called Asha Rao. You update one, and both change. In a hostel locker corridor, see why every table needs a primary key, why most tables use a plain surrogate id, and how a foreign key ties a post to its author. We run it all on a real MariaDB server: errors 1062, 1452 and 1451, RESTRICT, CASCADE and SET NULL, then two interview questions: primary key versus unique key, and how to find orphan rows.
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "Links that cannot break": https://pankqx.github.io/solid-spork/step/building/foreign-keys
+
+Chapters
+0:00 Intro
+0:29 Two Asha Raos, no key
+0:46 The primary key
+1:22 Natural or surrogate
+1:59 The foreign key
+2:25 What a delete does
+2:57 The SQL, line by line
+3:55 Deeper: gaps, cascades, two-column keys
+4:46 Interview questions
+5:53 Recap
+6:15 Quick check
+
+Voice made with AI.
+
+Tags: primary key, foreign key, sql keys, mysql, dbms, on delete cascade, unique key, auto increment, sql interview questions, baori
+
+
+SHORT
+Title: Primary key vs foreign key in one minute #shorts
+
+Description:
+Primary key, foreign key. What is the difference? One minute.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/building/foreign-keys
+
+Voice made with AI.
+
+#shorts #sql #database #coding

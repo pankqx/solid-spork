@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:02.122
+Two transactions, each waiting
+
+2
+00:00:02.122 --> 00:00:03.634
+for the other, forever.
+
+3
+00:00:04.014 --> 00:00:05.437
+This is a deadlock.
+
+4
+00:00:06.342 --> 00:00:07.679
+A locks row one.
+
+5
+00:00:08.059 --> 00:00:09.560
+B locks row two.
+
+6
+00:00:10.410 --> 00:00:13.490
+Now A wants row two, and B wants row one.
+
+7
+00:00:13.870 --> 00:00:15.318
+Each waits for the other.
+
+8
+00:00:15.698 --> 00:00:17.106
+Nobody can move.
+
+9
+00:00:17.956 --> 00:00:20.594
+MySQL spots the circle, rolls one
+
+10
+00:00:20.594 --> 00:00:22.831
+back, and the other goes on.
+
+11
+00:00:23.211 --> 00:00:26.071
+Retry, and always lock in the same order.
+
+12
+00:00:27.521 --> 00:00:28.855
+Thanks for watching!
+
+13
+00:00:29.235 --> 00:00:31.894
+Learn databases for free on Baori.
+
+14
+00:00:32.275 --> 00:00:34.236
+The link is in the description.
+

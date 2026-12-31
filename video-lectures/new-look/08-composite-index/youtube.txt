@@ -1,0 +1,39 @@
+LONG VIDEO
+Title: Composite Index in SQL: the leftmost prefix rule, explained
+
+Description:
+You added an index on three columns. Some queries got fast, others still use no index at all. With a phone book, see how an index on several columns is sorted, the leftmost prefix rule, why a range stops the index, and how to choose the column order. We test it on a real MariaDB server with two lakh trips: key_len, a full scan 370 times slower, the golden rule measured, and two interview questions on ORDER BY and two single indexes versus one composite.
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "Indexes on several columns": https://pankqx.github.io/solid-spork/step/speed/composite
+
+Chapters
+0:00 Intro
+0:33 The phone book
+1:02 An index on three columns
+1:28 The leftmost prefix rule
+2:06 Skipping the first column
+2:36 Ranges and the golden rule
+3:25 The SQL, measured
+4:38 Deeper: key_len and column order
+5:31 Interview questions
+6:35 Recap
+6:57 Quick check
+
+Voice made with AI.
+
+Tags: composite index, multi column index, leftmost prefix, mysql index, sql performance, explain key_len, database indexing, dbms, sql interview questions, baori
+
+
+SHORT
+Title: Why your two-column index is ignored #shorts
+
+Description:
+Your index on two columns is being ignored? It is the phone book rule.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/speed/composite
+
+Voice made with AI.
+
+#shorts #sql #database #coding

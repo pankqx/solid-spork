@@ -1,0 +1,50 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:03.967
+MongoDB's aggregation pipeline, in one minute.
+
+2
+00:00:04.971 --> 00:00:07.389
+A pipeline is a line of stages.
+
+3
+00:00:07.769 --> 00:00:09.644
+Documents go through them,
+
+4
+00:00:09.644 --> 00:00:11.374
+one stage after another.
+
+5
+00:00:12.224 --> 00:00:14.457
+Match keeps the students above seven.
+
+6
+00:00:14.837 --> 00:00:16.595
+Group counts them per city.
+
+7
+00:00:16.975 --> 00:00:18.812
+Sort puts the biggest first.
+
+8
+00:00:19.192 --> 00:00:20.520
+Limit keeps two.
+
+9
+00:00:21.370 --> 00:00:23.202
+And always put match first.
+
+10
+00:00:24.852 --> 00:00:26.187
+Thanks for watching!
+
+11
+00:00:26.567 --> 00:00:29.226
+Learn databases for free on Baori.
+
+12
+00:00:29.606 --> 00:00:31.567
+The link is in the description.
+

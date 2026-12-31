@@ -1,0 +1,14 @@
+SHORT
+Title: Slow SQL query? Put one word in front of it #shorts
+
+Description:
+EXPLAIN shows the plan MySQL will use, without running the query. Read type, key, rows and Extra, before and after an index.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/speed/explain
+
+Voice made with AI.
+
+Tags: mysql explain, explain plan, slow query, sql performance, mysql index, query optimization, full table scan, sql tips, database basics, baori
+
+#shorts #sql #mysql #coding

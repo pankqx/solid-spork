@@ -1,0 +1,66 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.863
+The fastest query never
+
+2
+00:00:01.863 --> 00:00:03.725
+touches the table at all.
+
+3
+00:00:04.105 --> 00:00:05.146
+Here is how.
+
+4
+00:00:06.250 --> 00:00:08.750
+A normal index search makes two trips.
+
+5
+00:00:09.130 --> 00:00:11.397
+First the index, to find the row.
+
+6
+00:00:11.777 --> 00:00:14.659
+Then the table, to fetch the other columns.
+
+7
+00:00:15.509 --> 00:00:18.464
+But if every column you ask for is already in
+
+8
+00:00:18.464 --> 00:00:20.959
+the index, the second trip is skipped.
+
+9
+00:00:21.339 --> 00:00:23.783
+EXPLAIN says: Using index.
+
+10
+00:00:24.163 --> 00:00:26.066
+The index covers the query.
+
+11
+00:00:26.916 --> 00:00:29.197
+SELECT star needs every column,
+
+12
+00:00:29.197 --> 00:00:31.038
+so no index can cover it.
+
+13
+00:00:31.418 --> 00:00:32.805
+Name your columns.
+
+14
+00:00:34.255 --> 00:00:35.589
+Thanks for watching!
+
+15
+00:00:35.969 --> 00:00:38.628
+Learn databases for free on Baori.
+
+16
+00:00:39.008 --> 00:00:40.970
+The link is in the description.
+

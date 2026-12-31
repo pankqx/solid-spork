@@ -1,0 +1,14 @@
+SHORT
+Title: The fastest query never touches the table #shorts
+
+Description:
+A covering index holds every column the query asks for, so MySQL skips the trip to the table. EXPLAIN shows Using index.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/speed/covering
+
+Voice made with AI.
+
+Tags: covering index, mysql index, using index, sql performance, select star, query optimization, database index, sql tips, database basics, baori
+
+#shorts #sql #mysql #coding

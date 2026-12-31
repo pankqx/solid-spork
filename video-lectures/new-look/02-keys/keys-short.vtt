@@ -1,0 +1,66 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:01.953
+Primary key, foreign key.
+
+2
+00:00:02.333 --> 00:00:03.797
+What is the difference?
+
+3
+00:00:04.177 --> 00:00:05.150
+One minute.
+
+4
+00:00:06.254 --> 00:00:08.749
+A primary key is each row's own name.
+
+5
+00:00:09.129 --> 00:00:11.732
+Unique, never empty, never changing.
+
+6
+00:00:12.582 --> 00:00:14.064
+A foreign key points at
+
+7
+00:00:14.064 --> 00:00:15.870
+another table's primary key.
+
+8
+00:00:16.250 --> 00:00:18.656
+Each post stores its author's id.
+
+9
+00:00:19.506 --> 00:00:21.001
+And it keeps a promise.
+
+10
+00:00:21.381 --> 00:00:23.797
+A post by author nine, who does
+
+11
+00:00:23.797 --> 00:00:25.511
+not exist, is refused.
+
+12
+00:00:26.361 --> 00:00:28.263
+Primary key: who I am.
+
+13
+00:00:28.643 --> 00:00:30.784
+Foreign key: who I point to.
+
+14
+00:00:32.434 --> 00:00:33.769
+Thanks for watching!
+
+15
+00:00:34.149 --> 00:00:36.808
+Learn databases for free on Baori.
+
+16
+00:00:37.188 --> 00:00:39.149
+The link is in the description.
+

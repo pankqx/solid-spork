@@ -1,0 +1,39 @@
+LONG VIDEO
+Title: MongoDB documents vs SQL tables: when to embed, when to link
+
+Description:
+In MySQL one student is spread across three tables. In MongoDB she can be one document. In a canteen, see three counters become one steel thali: what a document is, BSON, how to query inside it with dots, and the big design question, embed or link. We run the code: the 16 MB limit measured on 50,000 comments, a SQL join that repeats a row, a JSON column in MariaDB, and two interview questions, including how $lookup joins two collections.
+
+Learn MySQL and MongoDB, from your first table to the engine underneath, in your browser and for free, on Baori: https://pankqx.github.io/solid-spork/
+Practise this topic in the step "Embed or link?": https://pankqx.github.io/solid-spork/step/documents/embed-or-link
+
+Chapters
+0:00 Intro
+0:17 What you will learn
+0:35 One student, three tables
+0:57 One document
+1:34 No fixed shape, and finding inside
+1:59 Embed or link?
+3:15 The code, line by line
+4:03 Deeper: 16 MB, joins, JSON columns
+4:52 Interview questions
+5:55 Recap
+6:15 Quick check
+
+Voice made with AI.
+
+Tags: mongodb, mongodb tutorial, document database, embed vs reference, mongodb schema design, nosql vs sql, bson, mongodb lookup, database interview questions, baori
+
+
+SHORT
+Title: MongoDB: embed it, or link it? #shorts
+
+Description:
+Should related data go inside the MongoDB document, or in its own collection? One rule decides.
+
+Learn databases for free, in your browser, on Baori: https://pankqx.github.io/solid-spork/
+This topic, step by step: https://pankqx.github.io/solid-spork/step/documents/embed-or-link
+
+Voice made with AI.
+
+#shorts #mongodb #database #coding

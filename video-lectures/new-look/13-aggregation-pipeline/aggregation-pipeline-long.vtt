@@ -1,0 +1,534 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:04.630
+In SQL, you write one big query, and the database works out the steps.
+
+2
+00:00:05.010 --> 00:00:10.613
+In MongoDB's aggregation pipeline, you write the steps yourself, one after another.
+
+3
+00:00:10.993 --> 00:00:12.263
+Like a kitchen line.
+
+4
+00:00:17.739 --> 00:00:21.471
+In this video: The MongoDB aggregation pipeline.
+
+5
+00:00:21.851 --> 00:00:23.369
+Here is what you will learn.
+
+6
+00:00:24.219 --> 00:00:25.475
+What a pipeline is.
+
+7
+00:00:25.855 --> 00:00:28.498
+The stages match, group, sort and limit.
+
+8
+00:00:28.878 --> 00:00:30.741
+How each stage maps to SQL.
+
+9
+00:00:31.121 --> 00:00:33.245
+And why the order of stages matters.
+
+10
+00:00:34.695 --> 00:00:36.123
+Think of a kitchen line.
+
+11
+00:00:36.503 --> 00:00:39.443
+Each cook does one thing, and passes the plate on.
+
+12
+00:00:39.823 --> 00:00:41.896
+A pipeline is a list of stages.
+
+13
+00:00:42.276 --> 00:00:44.362
+Documents go into the first stage.
+
+14
+00:00:44.742 --> 00:00:46.811
+Whatever comes out goes into the next.
+
+15
+00:00:47.661 --> 00:00:48.919
+Here is the question.
+
+16
+00:00:49.299 --> 00:00:53.065
+Which cities have the most students with a CGPA above seven?
+
+17
+00:00:53.445 --> 00:00:54.627
+Show the top two.
+
+18
+00:00:55.477 --> 00:00:58.037
+Stage one filters, stage two groups.
+
+19
+00:00:58.417 --> 00:01:00.949
+Does the order of stages change the answer?
+
+20
+00:01:06.799 --> 00:01:08.402
+Twelve documents go in.
+
+21
+00:01:08.782 --> 00:01:10.049
+Stage one, match.
+
+22
+00:01:10.429 --> 00:01:15.717
+Like WHERE in SQL, it keeps only the documents with a CGPA above seven.
+
+23
+00:01:16.097 --> 00:01:17.109
+Eight come out.
+
+24
+00:01:17.959 --> 00:01:19.215
+Stage two, group.
+
+25
+00:01:19.595 --> 00:01:23.072
+Like GROUP BY, it makes one new document for each city,
+
+26
+00:01:23.072 --> 00:01:25.602
+and sum one counts the students in each.
+
+27
+00:01:26.452 --> 00:01:27.895
+Notice the dollar sign.
+
+28
+00:01:28.275 --> 00:01:31.960
+In a stage, dollar city means: the value of the city field.
+
+29
+00:01:32.340 --> 00:01:34.587
+That is how group knows what to group by.
+
+30
+00:01:38.437 --> 00:01:41.317
+Stage three, sort, by n, largest first.
+
+31
+00:01:41.697 --> 00:01:43.208
+Stage four, limit two.
+
+32
+00:01:43.588 --> 00:01:46.067
+Mangaluru with four, and Kochi with two.
+
+33
+00:01:46.917 --> 00:01:51.956
+The same answer as the SQL query with WHERE, GROUP BY, ORDER BY and LIMIT.
+
+34
+00:01:52.336 --> 00:01:56.315
+But here, you can see every step, and count what comes out of each one.
+
+35
+00:02:00.165 --> 00:02:02.851
+Here is how the common stages map to SQL.
+
+36
+00:02:03.701 --> 00:02:04.731
+Match is WHERE.
+
+37
+00:02:05.111 --> 00:02:07.402
+Or HAVING, when it comes after a group.
+
+38
+00:02:07.782 --> 00:02:09.103
+Group is GROUP BY.
+
+39
+00:02:09.483 --> 00:02:12.939
+Project picks the fields, like the column list in SELECT.
+
+40
+00:02:13.319 --> 00:02:16.253
+And set adds a computed field, keeping the rest.
+
+41
+00:02:17.503 --> 00:02:18.942
+Two more are worth knowing.
+
+42
+00:02:19.322 --> 00:02:24.143
+Unwind turns one document with a list into one document per item.
+
+43
+00:02:24.523 --> 00:02:27.707
+And lookup joins in documents from another collection.
+
+44
+00:02:28.957 --> 00:02:31.497
+Now, the one rule that surprises people.
+
+45
+00:02:31.877 --> 00:02:35.021
+Unlike a SQL query, a pipeline does exactly what
+
+46
+00:02:35.021 --> 00:02:37.444
+you wrote, in the order you wrote it.
+
+47
+00:02:41.294 --> 00:02:43.519
+Put limit three first, and then match.
+
+48
+00:02:43.899 --> 00:02:49.382
+It takes any three students, and only then looks for a high CGPA among those three.
+
+49
+00:02:49.762 --> 00:02:51.167
+A different, wrong answer.
+
+50
+00:02:52.017 --> 00:02:53.328
+So put match first.
+
+51
+00:02:53.708 --> 00:02:57.841
+It is right more often, it shrinks the data early, and match at the
+
+52
+00:02:57.841 --> 00:03:01.233
+very start is the only place where it can use an index.
+
+53
+00:03:03.350 --> 00:03:05.974
+Let's run the pipeline, and follow it stage by
+
+54
+00:03:05.974 --> 00:03:06.365
+stage.
+
+55
+00:03:07.265 --> 00:03:09.561
+Twelve student documents go in.
+
+56
+00:03:09.561 --> 00:03:12.646
+Line two, match, keeps a CGPA above seven.
+
+57
+00:03:12.646 --> 00:03:15.731
+Priya has exactly seven, so she stays out.
+
+58
+00:03:15.731 --> 00:03:17.597
+Eight documents come out.
+
+59
+00:03:18.497 --> 00:03:21.862
+Line three, group. The underscore id is dollar
+
+60
+00:03:21.862 --> 00:03:25.443
+city, so there is one new document for each city,
+
+61
+00:03:25.443 --> 00:03:28.235
+and sum one adds one for each student.
+
+62
+00:03:28.235 --> 00:03:31.171
+Four documents come out. Mangaluru four,
+
+63
+00:03:31.171 --> 00:03:33.821
+Kochi two, Mysuru one, and Pune one.
+
+64
+00:03:34.721 --> 00:03:37.548
+Line four sorts by n, largest first,
+
+65
+00:03:37.548 --> 00:03:40.681
+and line five keeps two. Mangaluru four,
+
+66
+00:03:40.681 --> 00:03:44.731
+and Kochi two. The SQL query on MariaDB gave exactly
+
+67
+00:03:44.731 --> 00:03:46.183
+the same two rows.
+
+68
+00:03:47.283 --> 00:03:49.541
+Now, what if we forget the dollar sign,
+
+69
+00:03:49.541 --> 00:03:51.685
+and write city in quotes, without it?
+
+70
+00:03:51.685 --> 00:03:52.645
+Pause and think.
+
+71
+00:03:57.245 --> 00:03:59.377
+Every student lands in one group,
+
+72
+00:03:59.377 --> 00:04:01.698
+called city, with a count of twelve.
+
+73
+00:04:01.698 --> 00:04:04.457
+Without the dollar sign, it is just a word,
+
+74
+00:04:04.457 --> 00:04:05.273
+not a field.
+
+75
+00:04:06.573 --> 00:04:08.649
+Now, let's go one level deeper.
+
+76
+00:04:09.549 --> 00:04:12.012
+Order changes the answer, measured.
+
+77
+00:04:12.012 --> 00:04:14.064
+Limit three first takes Asha,
+
+78
+00:04:14.064 --> 00:04:16.938
+Ravi and Meera. All three pass the match,
+
+79
+00:04:16.938 --> 00:04:19.607
+so the result is Mangaluru with three.
+
+80
+00:04:19.607 --> 00:04:22.480
+The right answer was Mangaluru with four,
+
+81
+00:04:22.480 --> 00:04:23.849
+and Kochi with two.
+
+82
+00:04:25.149 --> 00:04:27.214
+Match after group is HAVING.
+
+83
+00:04:27.214 --> 00:04:29.849
+Group by city with the average CGPA,
+
+84
+00:04:29.849 --> 00:04:32.341
+then match an average above eight.
+
+85
+00:04:32.341 --> 00:04:35.332
+Mangaluru, with eight point two two five,
+
+86
+00:04:35.332 --> 00:04:37.682
+and Pune, with eight point four.
+
+87
+00:04:37.682 --> 00:04:40.460
+The only student in Udupi has no CGPA,
+
+88
+00:04:40.460 --> 00:04:43.878
+so its average is null, and null is never above
+
+89
+00:04:43.878 --> 00:04:44.377
+eight.
+
+90
+00:04:45.677 --> 00:04:48.996
+Unwind, measured. Two orders hold three items
+
+91
+00:04:48.996 --> 00:04:52.533
+between them, so unwind turns two documents into
+
+92
+00:04:52.533 --> 00:04:55.347
+three. Then group by each item's name,
+
+93
+00:04:55.347 --> 00:04:57.512
+and sum quantity times price.
+
+94
+00:04:57.512 --> 00:05:00.111
+Book, two hundred and fifty rupees.
+
+95
+00:05:00.111 --> 00:05:02.131
+Pen, one hundred and forty.
+
+96
+00:05:03.431 --> 00:05:06.275
+Now, two questions that interviewers love to ask.
+
+97
+00:05:07.175 --> 00:05:10.238
+First. For each city, show the student with the
+
+98
+00:05:10.238 --> 00:05:12.217
+highest CGPA. Pause and think.
+
+99
+00:05:16.817 --> 00:05:19.756
+Match, then sort by CGPA, highest first.
+
+100
+00:05:19.756 --> 00:05:22.981
+Then group by city, and take the first name.
+
+101
+00:05:22.981 --> 00:05:25.634
+Because the documents arrive sorted,
+
+102
+00:05:25.634 --> 00:05:28.931
+first is the top student. Meera in Mangaluru,
+
+103
+00:05:28.931 --> 00:05:31.153
+Divya in Pune, Farah in Kochi,
+
+104
+00:05:31.153 --> 00:05:32.802
+and Karthik in Mysuru.
+
+105
+00:05:34.102 --> 00:05:36.743
+Second. What is the difference between project
+
+106
+00:05:36.743 --> 00:05:38.205
+and set? Pause and think.
+
+107
+00:05:42.805 --> 00:05:45.686
+Project keeps only the fields you list.
+
+108
+00:05:45.686 --> 00:05:48.999
+Set adds a new field, and keeps all the rest.
+
+109
+00:05:48.999 --> 00:05:52.456
+With project, Asha came back with only her name
+
+110
+00:05:52.456 --> 00:05:55.698
+and CGPA. With set, we added her percentage,
+
+111
+00:05:55.698 --> 00:05:57.714
+CGPA times nine point five,
+
+112
+00:05:57.714 --> 00:06:00.091
+which is eighty one point seven.
+
+113
+00:06:01.924 --> 00:06:02.953
+Let's recap.
+
+114
+00:06:03.803 --> 00:06:06.779
+An aggregation pipeline is a list of stages.
+
+115
+00:06:07.159 --> 00:06:09.199
+Documents flow through them in order.
+
+116
+00:06:09.579 --> 00:06:12.939
+Match filters, group groups, sort sorts, and limit cuts.
+
+117
+00:06:13.319 --> 00:06:15.901
+A dollar sign means the value of a field.
+
+118
+00:06:16.281 --> 00:06:17.661
+And match goes first.
+
+119
+00:06:19.511 --> 00:06:20.360
+Quick check.
+
+120
+00:06:20.740 --> 00:06:24.238
+A pipeline starts with sort, then limit five, then match.
+
+121
+00:06:24.618 --> 00:06:25.814
+What is wrong with it?
+
+122
+00:06:31.664 --> 00:06:36.186
+The match comes last, so it only filters the five documents that are left.
+
+123
+00:06:36.566 --> 00:06:40.748
+Put match first, so that it filters everything, and can use an index.
+
+124
+00:06:42.391 --> 00:06:43.891
+Remember just one thing.
+
+125
+00:06:44.591 --> 00:06:45.707
+Put match first.
+
+126
+00:06:47.414 --> 00:06:48.779
+Now try it yourself.
+
+127
+00:06:49.159 --> 00:06:53.916
+Open the step called A line of stages, in Baori, and run the examples.
+
+128
+00:06:54.296 --> 00:06:56.414
+Running them yourself is how it sticks.
+
+129
+00:06:57.864 --> 00:07:01.619
+Then test yourself on forty two practice problems, with hints.
+
+130
+00:07:01.999 --> 00:07:04.261
+And a few minutes a day keeps your well full.
+
+131
+00:07:05.611 --> 00:07:06.891
+Thanks for watching!
+
+132
+00:07:07.271 --> 00:07:13.031
+Learn databases, from your first table to the engine underneath, for free, on Baori.
+
+133
+00:07:13.411 --> 00:07:15.199
+The link is in the description.
+
