@@ -13,582 +13,582 @@ But the column is right there, in your SELECT!
 So why can't WHERE see it?
 
 4
-00:00:13.719 --> 00:00:16.715
+00:00:13.239 --> 00:00:16.235
 In this video: How SQL really runs your query.
 
 5
-00:00:17.095 --> 00:00:18.613
+00:00:16.615 --> 00:00:18.133
 Here is what you will learn.
 
 6
-00:00:19.463 --> 00:00:21.029
+00:00:18.983 --> 00:00:20.549
 The order you write a query.
 
 7
-00:00:21.409 --> 00:00:23.719
+00:00:20.929 --> 00:00:23.239
 The order MySQL really runs it.
 
 8
-00:00:24.099 --> 00:00:25.815
+00:00:23.619 --> 00:00:25.335
 Why an alias breaks in WHERE.
 
 9
-00:00:26.195 --> 00:00:28.872
+00:00:25.715 --> 00:00:28.392
 And how this one idea explains many errors.
 
 10
-00:00:30.322 --> 00:00:32.746
+00:00:29.842 --> 00:00:32.266
 Here is a query, in the order we write it.
 
 11
-00:00:33.126 --> 00:00:34.200
+00:00:32.646 --> 00:00:33.720
 SELECT first.
 
 12
-00:00:34.580 --> 00:00:37.962
+00:00:34.100 --> 00:00:37.482
 Then FROM, WHERE, GROUP BY, HAVING, ORDER BY, and LIMIT.
 
 13
-00:00:38.812 --> 00:00:41.703
+00:00:38.332 --> 00:00:41.223
 But MySQL does not work it out from the top.
 
 14
-00:00:42.083 --> 00:00:43.404
+00:00:41.603 --> 00:00:42.924
 It starts somewhere else.
 
 15
-00:00:47.254 --> 00:00:48.382
+00:00:46.774 --> 00:00:47.902
 Step one is FROM.
 
 16
-00:00:48.762 --> 00:00:50.481
+00:00:48.282 --> 00:00:50.001
 Gather the rows from the table.
 
 17
-00:00:50.861 --> 00:00:52.052
+00:00:50.381 --> 00:00:51.572
 Step two is WHERE.
 
 18
-00:00:52.432 --> 00:00:54.098
+00:00:51.952 --> 00:00:53.618
 Drop the rows you don't want.
 
 19
-00:00:54.948 --> 00:00:57.101
+00:00:54.468 --> 00:00:56.621
 Step three, GROUP BY, makes groups.
 
 20
-00:00:57.481 --> 00:00:59.824
+00:00:57.001 --> 00:00:59.344
 Step four, HAVING, drops whole groups.
 
 21
-00:01:00.674 --> 00:01:05.210
+00:01:00.194 --> 00:01:04.730
 Only now, at step five, does SELECT work out the columns you asked for.
 
 22
-00:01:06.060 --> 00:01:07.993
+00:01:05.580 --> 00:01:07.513
 Then ORDER BY sorts the result.
 
 23
-00:01:08.373 --> 00:01:09.570
+00:01:07.893 --> 00:01:09.090
 And LIMIT cuts it.
 
 24
-00:01:10.420 --> 00:01:13.042
+00:01:09.940 --> 00:01:12.562
 So SELECT is written first, but it runs fifth.
 
 25
-00:01:13.422 --> 00:01:14.992
+00:01:12.942 --> 00:01:14.512
 Keep that picture in your head.
 
 26
-00:01:18.842 --> 00:01:20.343
+00:01:18.362 --> 00:01:19.863
 You wrote SELECT first.
 
 27
-00:01:20.723 --> 00:01:23.251
+00:01:20.243 --> 00:01:22.771
 So does MySQL run SELECT first too?
 
 28
-00:01:29.101 --> 00:01:31.411
+00:01:28.621 --> 00:01:30.931
 Let's watch it run, on a real table.
 
 29
-00:01:31.791 --> 00:01:34.757
+00:01:31.311 --> 00:01:34.277
 Here are the professors, and their monthly salaries.
 
 30
-00:01:35.607 --> 00:01:38.998
+00:01:35.127 --> 00:01:38.518
 We want everyone who earns more than thirteen lakh a year.
 
 31
-00:01:39.378 --> 00:01:40.832
+00:01:38.898 --> 00:01:40.352
 Salary times twelve.
 
 32
-00:01:41.212 --> 00:01:43.309
+00:01:40.732 --> 00:01:42.829
 We call it yearly, and sort by it.
 
 33
-00:01:44.159 --> 00:01:45.253
+00:01:43.679 --> 00:01:44.773
 Step one, FROM.
 
 34
-00:01:45.633 --> 00:01:49.622
+00:01:45.153 --> 00:01:49.142
 MySQL gathers all six rows of the professors table.
 
 35
-00:01:50.472 --> 00:01:51.563
+00:01:49.992 --> 00:01:51.083
 Step two, WHERE.
 
 36
-00:01:51.943 --> 00:01:56.295
+00:01:51.463 --> 00:01:55.815
 Each row is tested: is salary times twelve more than thirteen lakh?
 
 37
-00:01:56.675 --> 00:01:58.700
+00:01:56.195 --> 00:01:58.220
 Three rows fail, and drop away.
 
 38
-00:01:59.550 --> 00:02:00.913
+00:01:59.070 --> 00:02:00.433
 Step five, SELECT.
 
 39
-00:02:01.293 --> 00:02:06.243
+00:02:00.813 --> 00:02:05.763
 Now, and only now, the yearly column is worked out, for the rows that are left.
 
 40
-00:02:07.093 --> 00:02:08.943
+00:02:06.613 --> 00:02:08.463
 Step six, ORDER BY yearly.
 
 41
-00:02:09.323 --> 00:02:12.651
+00:02:08.843 --> 00:02:12.171
 Sorting can use the new column, because it already exists.
 
 42
-00:02:13.501 --> 00:02:15.481
+00:02:13.021 --> 00:02:15.001
 Now the mistake everybody makes.
 
 43
-00:02:15.861 --> 00:02:18.017
+00:02:15.381 --> 00:02:17.537
 In WHERE, we use the short name, yearly.
 
 44
-00:02:18.867 --> 00:02:23.045
+00:02:18.387 --> 00:02:22.565
 And MySQL says: unknown column yearly, in the where clause.
 
 45
-00:02:23.895 --> 00:02:25.034
+00:02:23.415 --> 00:02:24.554
 Now you know why.
 
 46
-00:02:25.414 --> 00:02:26.878
+00:02:24.934 --> 00:02:26.398
 WHERE runs at step two.
 
 47
-00:02:27.258 --> 00:02:30.116
+00:02:26.778 --> 00:02:29.636
 The yearly column is only born at step five.
 
 48
-00:02:30.496 --> 00:02:32.984
+00:02:30.016 --> 00:02:32.504
 When WHERE looks for it, it does not exist yet.
 
 49
-00:02:33.834 --> 00:02:35.072
+00:02:33.354 --> 00:02:34.592
 The fix is simple.
 
 50
-00:02:35.452 --> 00:02:39.335
+00:02:34.972 --> 00:02:38.855
 In WHERE, repeat the expression itself: salary times twelve.
 
 51
-00:02:40.185 --> 00:02:45.492
+00:02:39.705 --> 00:02:45.012
 And ORDER BY yearly works fine, because ORDER BY runs at step six, after SELECT.
 
 52
-00:02:46.350 --> 00:02:48.838
+00:02:45.870 --> 00:02:48.358
 Let's run it on a real MariaDB server,
 
 53
-00:02:48.838 --> 00:02:51.135
+00:02:48.358 --> 00:02:50.655
 and follow the steps, line by line.
 
 54
-00:02:52.035 --> 00:02:55.647
+00:02:51.555 --> 00:02:55.167
 Line two runs first. FROM gathers all six professors.
 
 55
-00:02:56.547 --> 00:02:59.716
+00:02:56.067 --> 00:02:59.236
 Line three runs second. WHERE works out salary
 
 56
-00:02:59.716 --> 00:03:01.604
+00:02:59.236 --> 00:03:01.124
 times twelve, for each row,
 
 57
-00:03:01.604 --> 00:03:04.234
+00:03:01.124 --> 00:03:03.754
 and keeps three. Asha, Meera and Joel.
 
 58
-00:03:05.134 --> 00:03:08.070
+00:03:04.654 --> 00:03:07.590
 Line one runs fifth. Only now is yearly born,
 
 59
-00:03:08.070 --> 00:03:10.239
+00:03:07.590 --> 00:03:09.759
 for the three rows that are left.
 
 60
-00:03:11.139 --> 00:03:14.057
+00:03:10.659 --> 00:03:13.577
 Line four runs sixth. It sorts by yearly,
 
 61
-00:03:14.057 --> 00:03:16.072
+00:03:13.577 --> 00:03:15.592
 which already exists. Meera,
 
 62
-00:03:16.072 --> 00:03:18.364
+00:03:15.592 --> 00:03:17.884
 at sixteen lakh eighty thousand.
 
 63
-00:03:18.364 --> 00:03:19.893
+00:03:17.884 --> 00:03:19.413
 Then Asha, then Joel.
 
 64
-00:03:20.993 --> 00:03:24.173
+00:03:20.513 --> 00:03:23.693
 Pause and think. Line five uses yearly inside
 
 65
-00:03:24.173 --> 00:03:26.247
+00:03:23.693 --> 00:03:25.767
 WHERE. What will MariaDB say?
 
 66
-00:03:30.347 --> 00:03:32.607
+00:03:29.867 --> 00:03:32.127
 Unknown column yearly, in WHERE.
 
 67
-00:03:32.607 --> 00:03:35.004
+00:03:32.127 --> 00:03:34.524
 Error ten fifty four. At step two,
 
 68
-00:03:35.004 --> 00:03:36.647
+00:03:34.524 --> 00:03:36.167
 yearly is not born yet.
 
 69
-00:03:37.747 --> 00:03:41.319
+00:03:37.267 --> 00:03:40.839
 One surprise. MariaDB lets HAVING use the alias.
 
 70
-00:03:41.319 --> 00:03:43.360
+00:03:40.839 --> 00:03:42.880
 We tried it, and it worked.
 
 71
-00:03:43.360 --> 00:03:46.932
+00:03:42.880 --> 00:03:46.452
 That is a MySQL extension. Standard SQL does not
 
 72
-00:03:46.932 --> 00:03:50.577
+00:03:46.452 --> 00:03:50.097
 allow it, so repeating the expression is the safe
 
 73
-00:03:50.577 --> 00:03:51.087
+00:03:50.097 --> 00:03:50.607
 habit.
 
 74
-00:03:52.579 --> 00:03:54.150
+00:03:52.099 --> 00:03:53.670
 Two more things are good to know.
 
 75
-00:03:55.000 --> 00:03:57.901
+00:03:54.520 --> 00:03:57.421
 First, the same rule explains GROUP BY errors.
 
 76
-00:03:58.281 --> 00:04:02.048
+00:03:57.801 --> 00:04:01.568
 A column that is not grouped, and not inside a function like
 
 77
-00:04:02.048 --> 00:04:04.809
+00:04:01.568 --> 00:04:04.329
 COUNT, has no single value after step three.
 
 78
-00:04:05.659 --> 00:04:07.844
+00:04:05.179 --> 00:04:07.364
 Second, this is the order of meaning.
 
 79
-00:04:08.224 --> 00:04:11.059
+00:04:07.744 --> 00:04:10.579
 The server can take shortcuts, like using an
 
 80
-00:04:11.059 --> 00:04:13.700
+00:04:10.579 --> 00:04:13.220
 index, as long as the answer is the same.
 
 81
-00:04:14.487 --> 00:04:16.563
+00:04:14.007 --> 00:04:16.083
 Now, let's go one level deeper.
 
 82
-00:04:17.463 --> 00:04:19.461
+00:04:16.983 --> 00:04:18.981
 The GROUP BY rule, measured.
 
 83
-00:04:19.461 --> 00:04:22.975
+00:04:18.981 --> 00:04:22.495
 With strict grouping on, we grouped by department,
 
 84
-00:04:22.975 --> 00:04:25.661
+00:04:22.495 --> 00:04:25.181
 and asked for a name. MariaDB refused,
 
 85
-00:04:25.661 --> 00:04:28.761
+00:04:25.181 --> 00:04:28.281
 with error ten fifty five. After step three,
 
 86
-00:04:28.761 --> 00:04:30.759
+00:04:28.281 --> 00:04:30.279
 a department has many names,
 
 87
-00:04:30.759 --> 00:04:31.379
+00:04:30.279 --> 00:04:30.899
 not one.
 
 88
-00:04:32.479 --> 00:04:35.630
+00:04:31.999 --> 00:04:35.150
 WHERE versus HAVING. We tried WHERE COUNT star
 
 89
-00:04:35.630 --> 00:04:38.244
+00:04:35.150 --> 00:04:37.764
 is more than one. Error eleven eleven,
 
 90
-00:04:38.244 --> 00:04:40.322
+00:04:37.764 --> 00:04:39.842
 invalid use of group function.
 
 91
-00:04:40.322 --> 00:04:43.473
+00:04:39.842 --> 00:04:42.993
 At step two, there are no groups to count yet.
 
 92
-00:04:44.373 --> 00:04:46.677
+00:04:43.893 --> 00:04:46.197
 With HAVING, at step four, it works.
 
 93
-00:04:46.677 --> 00:04:49.105
+00:04:46.197 --> 00:04:48.625
 Computer science has three professors,
 
 94
-00:04:49.105 --> 00:04:50.289
+00:04:48.625 --> 00:04:49.809
 and maths has two.
 
 95
-00:04:51.389 --> 00:04:53.922
+00:04:50.909 --> 00:04:53.442
 And the shortcuts. On two lakh rows,
 
 96
-00:04:53.922 --> 00:04:57.346
+00:04:53.442 --> 00:04:56.866
 with an index on salary, salary times twelve made
 
 97
-00:04:57.346 --> 00:04:59.400
+00:04:56.866 --> 00:04:58.920
 MariaDB read the whole index.
 
 98
-00:04:59.400 --> 00:05:02.961
+00:04:58.920 --> 00:05:02.481
 Salary greater than thirteen lakh divided by twelve
 
 99
-00:05:02.961 --> 00:05:05.837
+00:05:02.481 --> 00:05:05.357
 let it read a range, about half the rows.
 
 100
-00:05:05.837 --> 00:05:09.261
+00:05:05.357 --> 00:05:08.781
 The same answer, sixty nine thousand four hundred
 
 101
-00:05:09.261 --> 00:05:10.425
+00:05:08.781 --> 00:05:09.945
 and thirty nine.
 
 102
-00:05:11.925 --> 00:05:14.662
+00:05:11.445 --> 00:05:14.182
 Now, two questions that interviewers really ask.
 
 103
-00:05:15.562 --> 00:05:17.297
+00:05:15.082 --> 00:05:16.817
 Question one, a famous one.
 
 104
-00:05:17.297 --> 00:05:19.281
+00:05:16.817 --> 00:05:18.801
 Find the second highest salary.
 
 105
-00:05:22.381 --> 00:05:24.851
+00:05:21.901 --> 00:05:24.371
 ORDER BY salary, from high to low,
 
 106
-00:05:24.851 --> 00:05:26.827
+00:05:24.371 --> 00:05:26.347
 then LIMIT one, OFFSET one.
 
 107
-00:05:26.827 --> 00:05:30.215
+00:05:26.347 --> 00:05:29.735
 ORDER BY runs at step six, and LIMIT runs last,
 
 108
-00:05:30.215 --> 00:05:33.745
+00:05:29.735 --> 00:05:33.265
 so it cuts after the sort. We got one lakh twenty
 
 109
-00:05:33.745 --> 00:05:34.803
+00:05:33.265 --> 00:05:34.323
 five thousand.
 
 110
-00:05:35.703 --> 00:05:38.101
+00:05:35.223 --> 00:05:37.621
 Careful with ties. We added Nisha,
 
 111
-00:05:38.101 --> 00:05:40.841
+00:05:37.621 --> 00:05:40.361
 who also earns one lakh forty thousand.
 
 112
-00:05:40.841 --> 00:05:43.991
+00:05:40.361 --> 00:05:43.511
 Without DISTINCT, the second row was one lakh
 
 113
-00:05:43.991 --> 00:05:46.526
+00:05:43.511 --> 00:05:46.046
 forty thousand again. With DISTINCT,
 
 114
-00:05:46.526 --> 00:05:49.129
+00:05:46.046 --> 00:05:48.649
 it was one lakh twenty five thousand.
 
 115
-00:05:50.629 --> 00:05:53.477
+00:05:50.149 --> 00:05:52.997
 Question two. Find departments with more than
 
 116
-00:05:53.477 --> 00:05:56.325
+00:05:52.997 --> 00:05:55.845
 one professor. A candidate writes WHERE COUNT
 
 117
-00:05:56.325 --> 00:05:58.678
+00:05:55.845 --> 00:05:58.198
 star is more than one. What is wrong?
 
 118
-00:06:01.778 --> 00:06:04.891
+00:06:01.298 --> 00:06:04.411
 WHERE runs at step two, before any groups exist.
 
 119
-00:06:04.891 --> 00:06:06.670
+00:06:04.411 --> 00:06:06.190
 COUNT has nothing to count.
 
 120
-00:06:07.570 --> 00:06:10.206
+00:06:07.090 --> 00:06:09.726
 Move it to HAVING, which runs at step four.
 
 121
-00:06:10.206 --> 00:06:12.123
+00:06:09.726 --> 00:06:11.643
 The answer is computer science,
 
 122
-00:06:12.123 --> 00:06:12.782
+00:06:11.643 --> 00:06:12.302
 and maths.
 
 123
-00:06:14.282 --> 00:06:17.403
+00:06:13.802 --> 00:06:16.923
 Pause and think. Does LIMIT ten make a query that
 
 124
-00:06:17.403 --> 00:06:19.089
+00:06:16.923 --> 00:06:18.609
 sorts a million rows fast?
 
 125
-00:06:23.189 --> 00:06:25.437
+00:06:22.709 --> 00:06:24.957
 Not on its own. LIMIT runs last,
 
 126
-00:06:25.437 --> 00:06:27.752
+00:06:24.957 --> 00:06:27.272
 so the sort still sees every row.
 
 127
-00:06:27.752 --> 00:06:30.954
+00:06:27.272 --> 00:06:30.474
 An index on the sort column can let the server
 
 128
-00:06:30.954 --> 00:06:31.771
+00:06:30.474 --> 00:06:31.291
 stop early.
 
 129
-00:06:33.334 --> 00:06:34.362
+00:06:32.854 --> 00:06:33.882
 Let's recap.
 
 130
-00:06:35.212 --> 00:06:40.101
+00:06:34.732 --> 00:06:39.621
 MySQL runs FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, and LIMIT.
 
 131
-00:06:40.481 --> 00:06:42.828
+00:06:40.001 --> 00:06:42.348
 SELECT is written first, but runs fifth.
 
 132
-00:06:43.208 --> 00:06:46.015
+00:06:42.728 --> 00:06:45.535
 So WHERE cannot see an alias, and ORDER BY can.
 
 133
-00:06:47.865 --> 00:06:48.714
+00:06:47.385 --> 00:06:48.234
 Quick check.
 
 134
-00:06:49.094 --> 00:06:51.327
+00:06:48.614 --> 00:06:50.847
 WHERE and GROUP BY are both in your query.
 
 135
-00:06:51.707 --> 00:06:53.159
+00:06:51.227 --> 00:06:52.679
 Which one happens first?
 
 136
-00:06:59.009 --> 00:07:00.313
+00:06:58.529 --> 00:06:59.833
 WHERE, at step two.
 
 137
-00:07:00.693 --> 00:07:05.557
+00:07:00.213 --> 00:07:05.077
 Rows are dropped first, and only the rows that are left get grouped, at step three.
 
 138
-00:07:07.371 --> 00:07:08.871
+00:07:06.891 --> 00:07:08.391
 Remember just one thing.
 
 139
-00:07:09.571 --> 00:07:11.989
+00:07:09.091 --> 00:07:11.509
 SELECT is written first, but it runs fifth.
 
 140
-00:07:13.525 --> 00:07:14.891
+00:07:13.045 --> 00:07:14.411
 Now try it yourself.
 
 141
-00:07:15.271 --> 00:07:18.388
+00:07:14.791 --> 00:07:17.908
 Open the step called The order a query really
 
 142
-00:07:18.388 --> 00:07:21.159
+00:07:17.908 --> 00:07:20.679
 runs in, in Baori, and run the examples.
 
 143
-00:07:21.539 --> 00:07:23.656
+00:07:21.059 --> 00:07:23.176
 Running them yourself is how it sticks.
 
 144
-00:07:25.106 --> 00:07:28.861
+00:07:24.626 --> 00:07:28.381
 Then test yourself on forty two practice problems, with hints.
 
 145
-00:07:29.241 --> 00:07:31.503
+00:07:28.761 --> 00:07:31.023
 And a few minutes a day keeps your well full.
 
 146
-00:07:32.853 --> 00:07:34.134
+00:07:32.373 --> 00:07:33.654
 Thanks for watching!
 
 147
-00:07:34.514 --> 00:07:40.274
+00:07:34.034 --> 00:07:39.794
 Learn databases, from your first table to the engine underneath, for free, on Baori.
 
 148
-00:07:40.654 --> 00:07:42.441
+00:07:40.174 --> 00:07:41.961
 The link is in the description.
 

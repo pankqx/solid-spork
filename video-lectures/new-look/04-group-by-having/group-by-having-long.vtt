@@ -13,494 +13,494 @@ You could count them by hand, one by one.
 Or you could let the database sort them into piles, and count the piles.
 
 4
-00:00:14.949 --> 00:00:17.268
+00:00:14.469 --> 00:00:16.788
 In this video: GROUP BY and HAVING.
 
 5
-00:00:17.648 --> 00:00:19.166
+00:00:17.168 --> 00:00:18.686
 Here is what you will learn.
 
 6
-00:00:20.016 --> 00:00:21.584
+00:00:19.536 --> 00:00:21.104
 How GROUP BY makes groups.
 
 7
-00:00:21.964 --> 00:00:24.527
+00:00:21.484 --> 00:00:24.047
 How COUNT, SUM and AVG squash each group.
 
 8
-00:00:24.907 --> 00:00:27.174
+00:00:24.427 --> 00:00:26.694
 The real difference between WHERE and HAVING.
 
 9
-00:00:27.554 --> 00:00:29.342
+00:00:27.074 --> 00:00:28.862
 And the one rule about columns.
 
 10
-00:00:30.792 --> 00:00:34.375
+00:00:30.312 --> 00:00:33.895
 Here are twelve students, with their city and their CGPA.
 
 11
-00:00:35.225 --> 00:00:39.403
+00:00:34.745 --> 00:00:38.923
 We ask: SELECT city, COUNT star, FROM students, GROUP BY city.
 
 12
-00:00:40.253 --> 00:00:44.392
+00:00:39.773 --> 00:00:43.912
 GROUP BY city puts every row with the same city into one pile.
 
 13
-00:00:44.772 --> 00:00:46.716
+00:00:44.292 --> 00:00:46.236
 All the Mangaluru students together.
 
 14
-00:00:47.096 --> 00:00:48.898
+00:00:46.616 --> 00:00:48.418
 All the Kochi students together.
 
 15
-00:00:50.148 --> 00:00:52.076
+00:00:49.668 --> 00:00:51.596
 Then COUNT star counts each pile.
 
 16
-00:00:52.456 --> 00:00:55.507
+00:00:51.976 --> 00:00:55.027
 Each pile becomes exactly one row in the result.
 
 17
-00:00:56.357 --> 00:00:57.664
+00:00:55.877 --> 00:00:57.184
 Twelve rows went in.
 
 18
-00:00:58.044 --> 00:01:00.376
+00:00:57.564 --> 00:00:59.896
 Seven came out, one for each city.
 
 19
-00:01:00.756 --> 00:01:03.565
+00:01:00.276 --> 00:01:03.085
 And look at the last one: Vikram has no city.
 
 20
-00:01:03.945 --> 00:01:05.701
+00:01:03.465 --> 00:01:05.221
 The NULLs get a group of their own.
 
 21
-00:01:06.551 --> 00:01:08.319
+00:01:06.071 --> 00:01:07.839
 COUNT is not the only one.
 
 22
-00:01:08.699 --> 00:01:14.182
+00:01:08.219 --> 00:01:13.702
 SUM, AVG, MIN and MAX also squash a whole pile into one value.
 
 23
-00:01:14.562 --> 00:01:19.148
+00:01:14.082 --> 00:01:18.668
 AVG of cgpa gives the average CGPA of each city.
 
 24
-00:01:22.998 --> 00:01:24.790
+00:01:22.518 --> 00:01:24.310
 You want only the big cities.
 
 25
-00:01:25.170 --> 00:01:27.688
+00:01:24.690 --> 00:01:27.208
 Can WHERE filter groups that do not exist yet?
 
 26
-00:01:33.538 --> 00:01:34.915
+00:01:33.058 --> 00:01:34.435
 Now a harder question.
 
 27
-00:01:35.295 --> 00:01:39.536
+00:01:34.815 --> 00:01:39.056
 Which cities have more than one student with a CGPA above seven?
 
 28
-00:01:40.386 --> 00:01:41.313
+00:01:39.906 --> 00:01:40.833
 First, WHERE.
 
 29
-00:01:41.693 --> 00:01:44.509
+00:01:41.213 --> 00:01:44.029
 It looks at each row, before any groups exist.
 
 30
-00:01:44.889 --> 00:01:48.808
+00:01:44.409 --> 00:01:48.328
 Four students have seven or less, or no CGPA at all.
 
 31
-00:01:49.188 --> 00:01:50.205
+00:01:48.708 --> 00:01:49.725
 They are dropped.
 
 32
-00:01:51.055 --> 00:01:54.063
+00:01:50.575 --> 00:01:53.583
 Then GROUP BY makes piles from the rows that are left.
 
 33
-00:01:54.443 --> 00:01:55.534
+00:01:53.963 --> 00:01:55.054
 Kochi has two.
 
 34
-00:01:55.914 --> 00:01:57.254
+00:01:55.434 --> 00:01:56.774
 Mangaluru has four.
 
 35
-00:01:57.634 --> 00:01:59.552
+00:01:57.154 --> 00:01:59.072
 Mysuru and Pune have one each.
 
 36
-00:02:00.402 --> 00:02:01.445
+00:01:59.922 --> 00:02:00.965
 Last, HAVING.
 
 37
-00:02:01.825 --> 00:02:04.278
+00:02:01.345 --> 00:02:03.798
 It looks at whole groups, after they are counted.
 
 38
-00:02:04.658 --> 00:02:07.442
+00:02:04.178 --> 00:02:06.962
 Keep a group only if its count is more than one.
 
 39
-00:02:07.822 --> 00:02:09.716
+00:02:07.342 --> 00:02:09.236
 Mysuru and Pune are dropped.
 
 40
-00:02:10.566 --> 00:02:12.401
+00:02:10.086 --> 00:02:11.921
 So here is the whole difference.
 
 41
-00:02:12.781 --> 00:02:14.921
+00:02:12.301 --> 00:02:14.441
 WHERE filters rows, before grouping.
 
 42
-00:02:15.301 --> 00:02:17.633
+00:02:14.821 --> 00:02:17.153
 HAVING filters groups, after counting.
 
 43
-00:02:21.483 --> 00:02:24.718
+00:02:21.003 --> 00:02:24.238
 That is why WHERE COUNT star greater than one is an error.
 
 44
-00:02:25.098 --> 00:02:27.737
+00:02:24.618 --> 00:02:27.257
 When WHERE runs, nothing has been counted yet.
 
 45
-00:02:28.587 --> 00:02:29.714
+00:02:28.107 --> 00:02:29.234
 One last rule.
 
 46
-00:02:30.094 --> 00:02:32.723
+00:02:29.614 --> 00:02:32.243
 Try to show the name, while grouping by city.
 
 47
-00:02:33.573 --> 00:02:35.287
+00:02:33.093 --> 00:02:34.807
 MySQL refuses.
 
 48
-00:02:35.667 --> 00:02:39.272
+00:02:35.187 --> 00:02:38.792
 Mangaluru's pile has four students, so it has four names.
 
 49
-00:02:39.652 --> 00:02:40.933
+00:02:39.172 --> 00:02:40.453
 Which one should it show?
 
 50
-00:02:41.313 --> 00:02:42.467
+00:02:40.833 --> 00:02:41.987
 It cannot choose.
 
 51
-00:02:43.317 --> 00:02:48.867
+00:02:42.837 --> 00:02:48.387
 So every column in SELECT must either be in GROUP BY, or inside a function
 
 52
-00:02:48.867 --> 00:02:52.917
+00:02:48.387 --> 00:02:52.437
 like COUNT or MAX, that turns the pile into one value.
 
 53
-00:02:53.450 --> 00:02:55.888
+00:02:52.970 --> 00:02:55.408
 Let's run it on a real MariaDB server,
 
 54
-00:02:55.888 --> 00:02:58.513
+00:02:55.408 --> 00:02:58.033
 and follow the code in the order it runs.
 
 55
-00:02:59.413 --> 00:03:02.790
+00:02:58.933 --> 00:03:02.310
 Line two runs first. FROM brings all twelve students.
 
 56
-00:03:03.690 --> 00:03:07.206
+00:03:03.210 --> 00:03:06.726
 Line three. WHERE keeps the rows with a CGPA above
 
 57
-00:03:07.206 --> 00:03:09.137
+00:03:06.726 --> 00:03:08.657
 seven. Eight rows are left.
 
 58
-00:03:10.037 --> 00:03:12.624
+00:03:09.557 --> 00:03:12.144
 Line four. GROUP BY makes four piles:
 
 59
-00:03:12.624 --> 00:03:15.143
+00:03:12.144 --> 00:03:14.663
 Mangaluru with four, Kochi with two,
 
 60
-00:03:15.143 --> 00:03:17.254
+00:03:14.663 --> 00:03:16.774
 Mysuru and Pune with one each.
 
 61
-00:03:18.154 --> 00:03:21.313
+00:03:17.674 --> 00:03:20.833
 Line five. HAVING keeps a pile only if its count
 
 62
-00:03:21.313 --> 00:03:23.569
+00:03:20.833 --> 00:03:23.089
 is more than one. Pause and think.
 
 63
-00:03:23.569 --> 00:03:25.051
+00:03:23.089 --> 00:03:24.571
 Which cities are left?
 
 64
-00:03:29.651 --> 00:03:32.920
+00:03:29.171 --> 00:03:32.440
 Mangaluru and Kochi. Mysuru and Pune are dropped,
 
 65
-00:03:32.920 --> 00:03:34.031
+00:03:32.440 --> 00:03:33.551
 as whole groups.
 
 66
-00:03:35.131 --> 00:03:38.746
+00:03:34.651 --> 00:03:38.266
 Line one runs now. SELECT builds one row per group,
 
 67
-00:03:38.746 --> 00:03:42.013
+00:03:38.266 --> 00:03:41.533
 with the count, named n. And line six sorts by
 
 68
-00:03:42.013 --> 00:03:44.098
+00:03:41.533 --> 00:03:43.618
 n. Mangaluru four, Kochi two.
 
 69
-00:03:45.398 --> 00:03:47.474
+00:03:44.918 --> 00:03:46.994
 Now, let's go one level deeper.
 
 70
-00:03:48.374 --> 00:03:51.050
+00:03:47.894 --> 00:03:50.570
 Which COUNT? COUNT star counts rows:
 
 71
-00:03:51.050 --> 00:03:54.376
+00:03:50.570 --> 00:03:53.896
 twelve. COUNT of the CGPA column skips NULLs:
 
 72
-00:03:54.376 --> 00:03:57.847
+00:03:53.896 --> 00:03:57.367
 eleven. COUNT of distinct city counts different
 
 73
-00:03:57.847 --> 00:04:01.173
+00:03:57.367 --> 00:04:00.693
 cities: six, because NULL is not counted as a
 
 74
-00:04:01.173 --> 00:04:01.607
+00:04:00.693 --> 00:04:01.127
 city.
 
 75
-00:04:02.907 --> 00:04:06.512
+00:04:02.427 --> 00:04:06.032
 AVG skips NULLs too. Udupi has one student,
 
 76
-00:04:06.512 --> 00:04:09.952
+00:04:06.032 --> 00:04:09.472
 with no CGPA, so its average is not zero.
 
 77
-00:04:09.952 --> 00:04:10.935
+00:04:09.472 --> 00:04:10.455
 It is NULL.
 
 78
-00:04:12.035 --> 00:04:14.691
+00:04:11.555 --> 00:04:14.211
 WITH ROLLUP adds one more row at the end:
 
 79
-00:04:14.691 --> 00:04:16.650
+00:04:14.211 --> 00:04:16.170
 a grand total. The four piles,
 
 80
-00:04:16.650 --> 00:04:19.622
+00:04:16.170 --> 00:04:19.142
 then eight for everyone, with NULL in the city
 
 81
-00:04:19.622 --> 00:04:20.127
+00:04:19.142 --> 00:04:19.647
 column.
 
 82
-00:04:21.227 --> 00:04:23.435
+00:04:20.747 --> 00:04:22.955
 And speed. On two lakh students,
 
 83
-00:04:23.435 --> 00:04:26.578
+00:04:22.955 --> 00:04:26.098
 GROUP BY city with no index builds a temporary
 
 84
-00:04:26.578 --> 00:04:30.324
+00:04:26.098 --> 00:04:29.844
 table and sorts it, in about thirty eight milliseconds.
 
 85
-00:04:30.324 --> 00:04:33.468
+00:04:29.844 --> 00:04:32.988
 With an index on city, the rows already sit in
 
 86
-00:04:33.468 --> 00:04:36.210
+00:04:32.988 --> 00:04:35.730
 city order, and it takes about eighteen.
 
 87
-00:04:37.510 --> 00:04:40.354
+00:04:37.030 --> 00:04:39.874
 Now, two questions that interviewers love to ask.
 
 88
-00:04:41.254 --> 00:04:44.294
+00:04:40.774 --> 00:04:43.814
 First. Find every email address that appears more
 
 89
-00:04:44.294 --> 00:04:45.997
+00:04:43.814 --> 00:04:45.517
 than once. Pause and think.
 
 90
-00:04:50.597 --> 00:04:53.749
+00:04:50.117 --> 00:04:53.269
 Group by email, and keep the groups with HAVING
 
 91
-00:04:53.749 --> 00:04:55.653
+00:04:53.269 --> 00:04:55.173
 COUNT star greater than one.
 
 92
-00:04:55.653 --> 00:04:58.477
+00:04:55.173 --> 00:04:57.997
 One email comes back: ravi at mail dot in,
 
 93
-00:04:58.477 --> 00:04:59.265
+00:04:57.997 --> 00:04:58.785
 used twice.
 
 94
-00:05:00.565 --> 00:05:03.425
+00:05:00.085 --> 00:05:02.945
 Second. Show the student with the highest CGPA
 
 95
-00:05:03.425 --> 00:05:05.190
+00:05:02.945 --> 00:05:04.710
 in each city, with the name.
 
 96
-00:05:05.190 --> 00:05:06.225
+00:05:04.710 --> 00:05:05.745
 Pause and think.
 
 97
-00:05:10.825 --> 00:05:13.119
+00:05:10.345 --> 00:05:12.639
 MAX alone cannot give the name,
 
 98
-00:05:13.119 --> 00:05:15.484
+00:05:12.639 --> 00:05:15.004
 because the pile has many names.
 
 99
-00:05:15.484 --> 00:05:18.280
+00:05:15.004 --> 00:05:17.800
 So find each city's MAX in a subquery,
 
 100
-00:05:18.280 --> 00:05:20.288
+00:05:17.800 --> 00:05:19.808
 then join back to students,
 
 101
-00:05:20.288 --> 00:05:22.223
+00:05:19.808 --> 00:05:21.743
 on the city and that CGPA.
 
 102
-00:05:23.123 --> 00:05:25.593
+00:05:22.643 --> 00:05:25.113
 Meera in Mangaluru, Farah in Kochi,
 
 103
-00:05:25.593 --> 00:05:28.817
+00:05:25.113 --> 00:05:28.337
 Divya in Pune, and so on. If two students tie,
 
 104
-00:05:28.817 --> 00:05:29.914
+00:05:28.337 --> 00:05:29.434
 both come back.
 
 105
-00:05:31.631 --> 00:05:32.659
+00:05:31.151 --> 00:05:32.179
 Let's recap.
 
 106
-00:05:33.509 --> 00:05:36.541
+00:05:33.029 --> 00:05:36.061
 GROUP BY puts rows with the same value into one
 
 107
-00:05:36.541 --> 00:05:38.992
+00:05:36.061 --> 00:05:38.512
 group, and each group becomes one row.
 
 108
-00:05:39.372 --> 00:05:42.641
+00:05:38.892 --> 00:05:42.161
 COUNT, SUM and AVG squash a group into one value.
 
 109
-00:05:43.021 --> 00:05:44.906
+00:05:42.541 --> 00:05:44.426
 WHERE drops rows before grouping.
 
 110
-00:05:45.286 --> 00:05:47.379
+00:05:44.806 --> 00:05:46.899
 HAVING drops groups after counting.
 
 111
-00:05:49.229 --> 00:05:50.077
+00:05:48.749 --> 00:05:49.597
 Quick check.
 
 112
-00:05:50.457 --> 00:05:54.105
+00:05:49.977 --> 00:05:53.625
 You want cities whose average CGPA is above eight.
 
 113
-00:05:54.485 --> 00:05:57.082
+00:05:54.005 --> 00:05:56.602
 Does the condition go in WHERE or in HAVING?
 
 114
-00:06:02.932 --> 00:06:03.600
+00:06:02.452 --> 00:06:03.120
 HAVING.
 
 115
-00:06:03.980 --> 00:06:07.791
+00:06:03.500 --> 00:06:07.311
 The average only exists after the groups are made, so you
 
 116
-00:06:07.791 --> 00:06:10.732
+00:06:07.311 --> 00:06:10.252
 write HAVING AVG of cgpa greater than eight.
 
 117
-00:06:12.214 --> 00:06:13.714
+00:06:11.734 --> 00:06:13.234
 Remember just one thing.
 
 118
-00:06:14.414 --> 00:06:17.194
+00:06:13.934 --> 00:06:16.714
 WHERE filters rows. HAVING filters groups.
 
 119
-00:06:19.062 --> 00:06:20.428
+00:06:18.582 --> 00:06:19.948
 Now try it yourself.
 
 120
-00:06:20.808 --> 00:06:25.330
+00:06:20.328 --> 00:06:24.850
 Open the step called Filter the groups, in Baori, and run the examples.
 
 121
-00:06:25.710 --> 00:06:27.828
+00:06:25.230 --> 00:06:27.348
 Running them yourself is how it sticks.
 
 122
-00:06:29.278 --> 00:06:33.033
+00:06:28.798 --> 00:06:32.553
 Then test yourself on forty two practice problems, with hints.
 
 123
-00:06:33.413 --> 00:06:35.675
+00:06:32.933 --> 00:06:35.195
 And a few minutes a day keeps your well full.
 
 124
-00:06:37.025 --> 00:06:38.305
+00:06:36.545 --> 00:06:37.825
 Thanks for watching!
 
 125
-00:06:38.685 --> 00:06:44.445
+00:06:38.205 --> 00:06:43.965
 Learn databases, from your first table to the engine underneath, for free, on Baori.
 
 126
-00:06:44.825 --> 00:06:46.613
+00:06:44.345 --> 00:06:46.133
 The link is in the description.
 
