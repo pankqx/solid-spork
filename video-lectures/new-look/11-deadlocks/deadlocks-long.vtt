@@ -21,558 +21,558 @@ Until MySQL steps in, and kills one of them.
 What just happened?
 
 6
-00:00:15.506 --> 00:00:17.826
+00:00:15.426 --> 00:00:17.746
 In this video: Deadlocks, explained.
 
 7
-00:00:18.206 --> 00:00:19.724
+00:00:18.126 --> 00:00:19.644
 Here is what you will learn.
 
 8
-00:00:20.574 --> 00:00:21.874
+00:00:20.494 --> 00:00:21.794
 What a row lock is.
 
 9
-00:00:22.254 --> 00:00:23.715
+00:00:22.174 --> 00:00:23.635
 How a deadlock forms.
 
 10
-00:00:24.095 --> 00:00:25.916
+00:00:24.015 --> 00:00:25.836
 What MySQL does about it.
 
 11
-00:00:26.296 --> 00:00:27.873
+00:00:26.216 --> 00:00:27.793
 And how to have fewer of them.
 
 12
-00:00:29.323 --> 00:00:32.536
+00:00:29.243 --> 00:00:32.456
 When a transaction changes a row, it locks that row.
 
 13
-00:00:32.916 --> 00:00:37.375
+00:00:32.836 --> 00:00:37.295
 Nobody else can change it, until the transaction commits or rolls back.
 
 14
-00:00:41.225 --> 00:00:43.925
+00:00:41.145 --> 00:00:43.845
 Each one holds a lock, and waits for the other's.
 
 15
-00:00:44.305 --> 00:00:45.440
+00:00:44.225 --> 00:00:45.360
 Who moves first?
 
 16
-00:00:51.290 --> 00:00:53.546
+00:00:51.210 --> 00:00:53.466
 Session A sends ten from Asha to Bilal.
 
 17
-00:00:53.925 --> 00:00:56.400
+00:00:53.845 --> 00:00:56.320
 Session B sends twenty from Bilal to Asha.
 
 18
-00:00:56.780 --> 00:00:58.341
+00:00:56.700 --> 00:00:58.261
 Both start a transaction.
 
 19
-00:00:59.191 --> 00:01:00.645
+00:00:59.111 --> 00:01:00.565
 A takes ten from Asha.
 
 20
-00:01:01.025 --> 00:01:03.016
+00:01:00.945 --> 00:01:02.936
 Now A holds the lock on row one.
 
 21
-00:01:03.866 --> 00:01:05.438
+00:01:03.786 --> 00:01:05.358
 B takes twenty from Bilal.
 
 22
-00:01:05.818 --> 00:01:07.728
+00:01:05.738 --> 00:01:07.648
 B holds the lock on row two.
 
 23
-00:01:08.578 --> 00:01:11.345
+00:01:08.498 --> 00:01:11.265
 Now A wants to add ten to Bilal, in row two.
 
 24
-00:01:11.725 --> 00:01:13.119
+00:01:11.645 --> 00:01:13.039
 But B holds row two.
 
 25
-00:01:13.499 --> 00:01:14.431
+00:01:13.419 --> 00:01:14.351
 So A waits.
 
 26
-00:01:15.281 --> 00:01:18.169
+00:01:15.201 --> 00:01:18.089
 And B wants to add twenty to Asha, in row one.
 
 27
-00:01:18.549 --> 00:01:19.867
+00:01:18.469 --> 00:01:19.787
 But A holds row one.
 
 28
-00:01:20.247 --> 00:01:21.488
+00:01:20.167 --> 00:01:21.408
 So B waits too.
 
 29
-00:01:22.338 --> 00:01:23.473
+00:01:22.258 --> 00:01:23.393
 A waits for B.
 
 30
-00:01:23.853 --> 00:01:24.896
+00:01:23.773 --> 00:01:24.816
 B waits for A.
 
 31
-00:01:25.276 --> 00:01:26.726
+00:01:25.196 --> 00:01:26.646
 Neither can ever move.
 
 32
-00:01:27.106 --> 00:01:28.744
+00:01:27.026 --> 00:01:28.664
 This circle is a deadlock.
 
 33
-00:01:32.594 --> 00:01:35.624
+00:01:32.514 --> 00:01:35.544
 InnoDB notices the circle at once.
 
 34
-00:01:36.004 --> 00:01:39.188
+00:01:35.924 --> 00:01:39.108
 It picks one transaction as the victim, and rolls the
 
 35
-00:01:39.188 --> 00:01:41.892
+00:01:39.108 --> 00:01:41.812
 whole of it back, with error twelve thirteen.
 
 36
-00:01:42.742 --> 00:01:47.392
+00:01:42.662 --> 00:01:47.312
 Row two is free again, so A goes on, finishes its transfer, and commits.
 
 37
-00:01:48.242 --> 00:01:52.305
+00:01:48.162 --> 00:01:52.225
 So a deadlock is not a disaster, and not a bug in MySQL.
 
 38
-00:01:52.685 --> 00:01:54.120
+00:01:52.605 --> 00:01:54.040
 It is a normal event.
 
 39
-00:01:54.500 --> 00:01:59.214
+00:01:54.420 --> 00:01:59.134
 Your code should expect error twelve thirteen, and simply retry the transaction.
 
 40
-00:01:59.650 --> 00:02:02.545
+00:01:59.570 --> 00:02:02.465
 Let's run this for real, with two sessions on
 
 41
-00:02:02.545 --> 00:02:05.566
+00:02:02.465 --> 00:02:05.486
 one MariaDB server, and follow it line by line.
 
 42
-00:02:06.466 --> 00:02:10.091
+00:02:06.386 --> 00:02:10.011
 Lines one and two. Both sessions start a transaction.
 
 43
-00:02:10.091 --> 00:02:11.635
+00:02:10.011 --> 00:02:11.555
 Nothing is locked yet.
 
 44
-00:02:12.535 --> 00:02:14.768
+00:02:12.455 --> 00:02:14.688
 Line three. A takes ten from Asha,
 
 45
-00:02:14.768 --> 00:02:17.001
+00:02:14.688 --> 00:02:16.921
 and now holds the lock on row one.
 
 46
-00:02:17.901 --> 00:02:20.223
+00:02:17.821 --> 00:02:20.143
 Line four. B takes twenty from Bilal,
 
 47
-00:02:20.223 --> 00:02:21.385
+00:02:20.143 --> 00:02:21.305
 and holds row two.
 
 48
-00:02:22.285 --> 00:02:24.195
+00:02:22.205 --> 00:02:24.115
 Line five. A asks for row two,
 
 49
-00:02:24.195 --> 00:02:25.427
+00:02:24.115 --> 00:02:25.347
 and starts to wait.
 
 50
-00:02:26.327 --> 00:02:28.311
+00:02:26.247 --> 00:02:28.231
 Line six. B asks for row one.
 
 51
-00:02:28.311 --> 00:02:31.155
+00:02:28.231 --> 00:02:31.075
 Pause and think. What does MariaDB do now?
 
 52
-00:02:35.755 --> 00:02:37.761
+00:02:35.675 --> 00:02:37.681
 B gets error twelve thirteen,
 
 53
-00:02:37.761 --> 00:02:40.235
+00:02:37.681 --> 00:02:40.155
 deadlock found, in about one second.
 
 54
-00:02:40.235 --> 00:02:42.776
+00:02:40.155 --> 00:02:42.696
 Its whole transaction is rolled back.
 
 55
-00:02:42.776 --> 00:02:45.383
+00:02:42.696 --> 00:02:45.303
 A's wait ends, and line seven commits.
 
 56
-00:02:46.483 --> 00:02:49.649
+00:02:46.403 --> 00:02:49.569
 Line eight. B simply runs its transfer again,
 
 57
-00:02:49.649 --> 00:02:52.884
+00:02:49.569 --> 00:02:52.804
 and it commits. Asha ends with one hundred and
 
 58
-00:02:52.884 --> 00:02:56.257
+00:02:52.804 --> 00:02:56.177
 ten, Bilal with ninety. Both transfers happened,
 
 59
-00:02:56.257 --> 00:02:57.221
+00:02:56.177 --> 00:02:57.141
 exactly once.
 
 60
-00:02:58.835 --> 00:03:01.694
+00:02:58.755 --> 00:03:01.614
 You can have far fewer of them, with four habits.
 
 61
-00:03:02.544 --> 00:03:03.136
+00:03:02.464 --> 00:03:03.056
 One.
 
 62
-00:03:03.516 --> 00:03:05.730
+00:03:03.436 --> 00:03:05.650
 Always lock rows in the same order.
 
 63
-00:03:06.110 --> 00:03:10.904
+00:03:06.030 --> 00:03:10.824
 If every transfer updates the smaller id first, the circle can never form.
 
 64
-00:03:11.754 --> 00:03:12.372
+00:03:11.674 --> 00:03:12.292
 Two.
 
 65
-00:03:12.752 --> 00:03:14.318
+00:03:12.672 --> 00:03:14.238
 Keep transactions short.
 
 66
-00:03:14.698 --> 00:03:19.033
+00:03:14.618 --> 00:03:18.953
 No web requests and no waiting for people, inside a transaction.
 
 67
-00:03:19.883 --> 00:03:20.554
+00:03:19.803 --> 00:03:20.474
 Three.
 
 68
-00:03:20.934 --> 00:03:24.916
+00:03:20.854 --> 00:03:24.836
 Use indexes, so that an update locks only the rows it needs.
 
 69
-00:03:25.766 --> 00:03:26.545
+00:03:25.686 --> 00:03:26.465
 And four.
 
 70
-00:03:26.925 --> 00:03:30.431
+00:03:26.845 --> 00:03:30.351
 Lock everything you need at the start, with SELECT FOR UPDATE.
 
 71
-00:03:31.681 --> 00:03:35.393
+00:03:31.601 --> 00:03:35.313
 One more error to know: twelve oh five, lock wait timeout.
 
 72
-00:03:35.773 --> 00:03:37.402
+00:03:35.693 --> 00:03:37.322
 That one is not a circle.
 
 73
-00:03:37.782 --> 00:03:39.931
+00:03:37.702 --> 00:03:39.851
 Someone just held a lock for too long.
 
 74
-00:03:40.311 --> 00:03:43.620
+00:03:40.231 --> 00:03:43.540
 After fifty seconds, MySQL gives up on that one
 
 75
-00:03:43.620 --> 00:03:46.647
+00:03:43.540 --> 00:03:46.567
 statement, but your transaction stays open.
 
 76
-00:03:47.121 --> 00:03:49.197
+00:03:47.041 --> 00:03:49.117
 Now, let's go one level deeper.
 
 77
-00:03:50.097 --> 00:03:53.164
+00:03:50.017 --> 00:03:53.084
 Who becomes the victim? InnoDB rolls back the
 
 78
-00:03:53.164 --> 00:03:55.897
+00:03:53.084 --> 00:03:55.817
 transaction that has changed fewer rows,
 
 79
-00:03:55.897 --> 00:03:57.964
+00:03:55.817 --> 00:03:57.884
 because it is cheaper to undo.
 
 80
-00:03:57.964 --> 00:04:00.498
+00:03:57.884 --> 00:04:00.418
 We made A change two rows, and B one.
 
 81
-00:04:00.498 --> 00:04:03.098
+00:04:00.418 --> 00:04:03.018
 B was rolled back. Then we flipped it,
 
 82
-00:04:03.098 --> 00:04:04.631
+00:04:03.018 --> 00:04:04.551
 and A was rolled back.
 
 83
-00:04:05.931 --> 00:04:08.026
+00:04:05.851 --> 00:04:07.946
 Error twelve oh five, measured.
 
 84
-00:04:08.026 --> 00:04:10.120
+00:04:07.946 --> 00:04:10.040
 We set the wait to two seconds,
 
 85
-00:04:10.120 --> 00:04:13.457
+00:04:10.040 --> 00:04:13.377
 and the update gave up after two point oh seconds.
 
 86
-00:04:13.457 --> 00:04:15.617
+00:04:13.377 --> 00:04:15.537
 But the transaction stayed open.
 
 87
-00:04:15.617 --> 00:04:18.758
+00:04:15.537 --> 00:04:18.678
 We committed it, and only half the transfer was
 
 88
-00:04:18.758 --> 00:04:21.703
+00:04:18.678 --> 00:04:21.623
 saved. Asha lost ten, and Bilal got nothing.
 
 89
-00:04:23.003 --> 00:04:25.785
+00:04:22.923 --> 00:04:25.705
 So after twelve oh five, roll back yourself.
 
 90
-00:04:25.785 --> 00:04:27.639
+00:04:25.705 --> 00:04:27.559
 Never commit half a transfer.
 
 91
-00:04:28.739 --> 00:04:30.815
+00:04:28.659 --> 00:04:30.735
 And the index habit, measured.
 
 92
-00:04:30.815 --> 00:04:33.894
+00:04:30.735 --> 00:04:33.814
 A thousand seats. Session A updates the seats
 
 93
-00:04:33.894 --> 00:04:36.907
+00:04:33.814 --> 00:04:36.827
 of one show, with no index on the show name.
 
 94
-00:04:36.907 --> 00:04:40.188
+00:04:36.827 --> 00:04:40.108
 It has to read every row, so it locks every row.
 
 95
-00:04:40.188 --> 00:04:43.133
+00:04:40.108 --> 00:04:43.053
 Session B, updating a seat of another show,
 
 96
-00:04:43.133 --> 00:04:46.213
+00:04:43.053 --> 00:04:46.133
 is blocked. Add an index, and B goes straight
 
 97
-00:04:46.213 --> 00:04:46.815
+00:04:46.133 --> 00:04:46.735
 through.
 
 98
-00:04:48.115 --> 00:04:50.959
+00:04:48.035 --> 00:04:50.879
 Now, two questions that interviewers love to ask.
 
 99
-00:04:51.859 --> 00:04:54.604
+00:04:51.779 --> 00:04:54.524
 First. Your app logs a deadlock once a day.
 
 100
-00:04:54.604 --> 00:04:57.099
+00:04:54.524 --> 00:04:57.019
 Is the database broken? What do you do?
 
 101
-00:04:57.099 --> 00:04:58.159
+00:04:57.019 --> 00:04:58.079
 Pause and think.
 
 102
-00:05:02.759 --> 00:05:04.782
+00:05:02.679 --> 00:05:04.702
 No, it is working as designed.
 
 103
-00:05:04.782 --> 00:05:06.674
+00:05:04.702 --> 00:05:06.594
 Catch error twelve thirteen,
 
 104
-00:05:06.674 --> 00:05:08.827
+00:05:06.594 --> 00:05:08.747
 and retry the whole transaction,
 
 105
-00:05:08.827 --> 00:05:12.089
+00:05:08.747 --> 00:05:12.009
 two or three times, with a short wait in between.
 
 106
-00:05:12.989 --> 00:05:16.522
+00:05:12.909 --> 00:05:16.442
 To find the cause, SHOW ENGINE INNODB STATUS prints
 
 107
-00:05:16.522 --> 00:05:18.560
+00:05:16.442 --> 00:05:18.480
 the latest detected deadlock:
 
 108
-00:05:18.560 --> 00:05:21.278
+00:05:18.480 --> 00:05:21.198
 both transactions, the locks they held,
 
 109
-00:05:21.278 --> 00:05:23.385
+00:05:21.198 --> 00:05:23.305
 and which one was rolled back.
 
 110
-00:05:24.685 --> 00:05:27.436
+00:05:24.605 --> 00:05:27.356
 Second. What is the difference between a deadlock
 
 111
-00:05:27.436 --> 00:05:29.747
+00:05:27.356 --> 00:05:29.667
 and a lock wait timeout? Pause and think.
 
 112
-00:05:34.347 --> 00:05:37.614
+00:05:34.267 --> 00:05:37.534
 A deadlock is a circle. InnoDB sees it at once,
 
 113
-00:05:37.614 --> 00:05:39.655
+00:05:37.534 --> 00:05:39.575
 in our test about one second,
 
 114
-00:05:39.655 --> 00:05:42.241
+00:05:39.575 --> 00:05:42.161
 and rolls back the whole transaction,
 
 115
-00:05:42.241 --> 00:05:44.146
+00:05:42.161 --> 00:05:44.066
 with error twelve thirteen.
 
 116
-00:05:45.046 --> 00:05:47.653
+00:05:44.966 --> 00:05:47.573
 A timeout is a long wait in a queue,
 
 117
-00:05:47.653 --> 00:05:50.894
+00:05:47.573 --> 00:05:50.814
 not a circle. After fifty seconds by default,
 
 118
-00:05:50.894 --> 00:05:53.078
+00:05:50.814 --> 00:05:52.998
 only that one statement fails,
 
 119
-00:05:53.078 --> 00:05:56.530
+00:05:52.998 --> 00:05:56.450
 with twelve oh five. The transaction stays open,
 
 120
-00:05:56.530 --> 00:05:58.855
+00:05:56.450 --> 00:05:58.775
 and rolling it back is your job.
 
 121
-00:06:00.531 --> 00:06:01.559
+00:06:00.451 --> 00:06:01.479
 Let's recap.
 
 122
-00:06:02.409 --> 00:06:05.140
+00:06:02.329 --> 00:06:05.060
 A transaction locks the rows it changes.
 
 123
-00:06:05.520 --> 00:06:08.647
+00:06:05.440 --> 00:06:08.567
 When two transactions each hold a lock the other
 
 124
-00:06:08.647 --> 00:06:11.123
+00:06:08.567 --> 00:06:11.043
 wants, they form a circle: a deadlock.
 
 125
-00:06:11.503 --> 00:06:15.824
+00:06:11.423 --> 00:06:15.744
 InnoDB rolls one back, with error twelve thirteen, and you retry.
 
 126
-00:06:16.204 --> 00:06:19.383
+00:06:16.124 --> 00:06:19.303
 Lock in the same order, and keep transactions short.
 
 127
-00:06:21.233 --> 00:06:22.082
+00:06:21.153 --> 00:06:22.002
 Quick check.
 
 128
-00:06:22.462 --> 00:06:25.599
+00:06:22.382 --> 00:06:25.519
 Transfer one updates account four, then account one.
 
 129
-00:06:25.979 --> 00:06:29.069
+00:06:25.899 --> 00:06:28.989
 Transfer two updates account one, then account four.
 
 130
-00:06:29.449 --> 00:06:31.557
+00:06:29.369 --> 00:06:31.477
 How do you make a deadlock impossible?
 
 131
-00:06:37.407 --> 00:06:39.404
+00:06:37.327 --> 00:06:39.324
 Make both lock in the same order.
 
 132
-00:06:39.784 --> 00:06:44.271
+00:06:39.704 --> 00:06:44.191
 For example, always update the smaller id first: account one, then
 
 133
-00:06:44.271 --> 00:06:47.874
+00:06:44.191 --> 00:06:47.794
 account four, even when the money goes the other way.
 
 134
-00:06:48.855 --> 00:06:50.355
+00:06:48.775 --> 00:06:50.275
 Remember just one thing.
 
 135
-00:06:51.055 --> 00:06:53.270
+00:06:50.975 --> 00:06:53.190
 Always lock rows in the same order,
 
 136
-00:06:53.270 --> 00:06:55.115
+00:06:53.190 --> 00:06:55.035
 and retry on twelve thirteen.
 
 137
-00:06:57.484 --> 00:06:58.849
+00:06:57.404 --> 00:06:58.769
 Now try it yourself.
 
 138
-00:06:59.229 --> 00:07:03.288
+00:06:59.149 --> 00:07:03.208
 Open the step called Deadlocks, in Baori, and run the examples.
 
 139
-00:07:03.668 --> 00:07:05.785
+00:07:03.588 --> 00:07:05.705
 Running them yourself is how it sticks.
 
 140
-00:07:07.235 --> 00:07:10.990
+00:07:07.155 --> 00:07:10.910
 Then test yourself on forty two practice problems, with hints.
 
 141
-00:07:11.370 --> 00:07:13.632
+00:07:11.290 --> 00:07:13.552
 And a few minutes a day keeps your well full.
 
 142
-00:07:14.982 --> 00:07:16.263
+00:07:14.902 --> 00:07:16.183
 Thanks for watching!
 
 143
-00:07:16.643 --> 00:07:22.403
+00:07:16.563 --> 00:07:22.323
 Learn databases, from your first table to the engine underneath, for free, on Baori.
 
 144
-00:07:22.783 --> 00:07:24.570
+00:07:22.703 --> 00:07:24.490
 The link is in the description.
 
