@@ -17,510 +17,510 @@ Which way is better?
 It comes down to one question.
 
 5
-00:00:17.148 --> 00:00:21.287
+00:00:16.968 --> 00:00:21.107
 In this video: MongoDB documents vs SQL tables.
 
 6
-00:00:21.667 --> 00:00:23.185
+00:00:21.487 --> 00:00:23.005
 Here is what you will learn.
 
 7
-00:00:24.035 --> 00:00:26.057
+00:00:23.855 --> 00:00:25.877
 What a MongoDB document is.
 
 8
-00:00:26.437 --> 00:00:28.634
+00:00:26.257 --> 00:00:28.454
 How it compares to tables and joins.
 
 9
-00:00:29.014 --> 00:00:30.510
+00:00:28.834 --> 00:00:30.330
 How to query inside it.
 
 10
-00:00:30.890 --> 00:00:34.059
+00:00:30.710 --> 00:00:33.879
 And the big question: when to embed, and when to link.
 
 11
-00:00:35.509 --> 00:00:38.538
+00:00:35.329 --> 00:00:38.358
 In MySQL, Asha lives in three tables.
 
 12
-00:00:38.918 --> 00:00:40.289
+00:00:38.738 --> 00:00:40.109
 Her row in students.
 
 13
-00:00:40.669 --> 00:00:42.389
+00:00:40.489 --> 00:00:42.209
 Her phones in a phones table.
 
 14
-00:00:42.769 --> 00:00:44.249
+00:00:42.589 --> 00:00:44.069
 Her marks in enrollments.
 
 15
-00:00:44.629 --> 00:00:46.491
+00:00:44.449 --> 00:00:46.311
 To see all of her, you join them.
 
 16
-00:00:47.341 --> 00:00:49.721
+00:00:47.161 --> 00:00:49.541
 Three tables just to show one student.
 
 17
-00:00:50.101 --> 00:00:51.907
+00:00:49.921 --> 00:00:51.727
 Could one record hold all of it?
 
 18
-00:00:57.757 --> 00:01:00.668
+00:00:57.577 --> 00:01:00.488
 In MongoDB, she can be one document.
 
 19
-00:01:01.048 --> 00:01:03.092
+00:01:00.868 --> 00:01:02.912
 Everything about her, in one place.
 
 20
-00:01:03.472 --> 00:01:06.224
+00:01:03.292 --> 00:01:06.044
 One read brings it all back, with no joins.
 
 21
-00:01:07.074 --> 00:01:08.816
+00:01:06.894 --> 00:01:08.636
 A document looks like JSON.
 
 22
-00:01:09.196 --> 00:01:10.528
+00:01:09.016 --> 00:01:10.348
 Fields and values.
 
 23
-00:01:10.908 --> 00:01:13.157
+00:01:10.728 --> 00:01:12.977
 A value can be a list, like her phones.
 
 24
-00:01:13.537 --> 00:01:16.601
+00:01:13.357 --> 00:01:16.421
 Or a list of smaller documents, like her courses.
 
 25
-00:01:17.451 --> 00:01:21.518
+00:01:17.271 --> 00:01:21.338
 Every document has an underscore id, unique in its collection.
 
 26
-00:01:21.898 --> 00:01:26.466
+00:01:21.718 --> 00:01:26.286
 And inside, MongoDB stores it as BSON, a binary form with
 
 27
-00:01:26.466 --> 00:01:30.393
+00:01:26.286 --> 00:01:30.213
 real types: dates, whole numbers, exact decimals.
 
 28
-00:01:34.243 --> 00:01:37.652
+00:01:34.063 --> 00:01:37.472
 Documents in one collection do not need the same shape.
 
 29
-00:01:38.033 --> 00:01:42.598
+00:01:37.853 --> 00:01:42.418
 Joel has no phones at all, so his document simply has no phones field.
 
 30
-00:01:43.448 --> 00:01:45.470
+00:01:43.268 --> 00:01:45.290
 Finding documents looks like this.
 
 31
-00:01:45.850 --> 00:01:48.490
+00:01:45.670 --> 00:01:48.310
 Find the students whose city is Mangaluru.
 
 32
-00:01:49.340 --> 00:01:51.938
+00:01:49.160 --> 00:01:51.758
 And you can reach inside the list, with a dot.
 
 33
-00:01:52.318 --> 00:01:57.502
+00:01:52.138 --> 00:01:57.322
 Courses dot title equals Databases finds every student who took that course.
 
 34
-00:01:57.882 --> 00:01:59.125
+00:01:57.702 --> 00:01:58.945
 No join needed.
 
 35
-00:01:59.975 --> 00:02:03.452
+00:01:59.795 --> 00:02:03.272
 Now the big question in every MongoDB design.
 
 36
-00:02:03.832 --> 00:02:07.033
+00:02:03.652 --> 00:02:06.853
 Should related data go inside the document, embedded?
 
 37
-00:02:07.413 --> 00:02:10.095
+00:02:07.233 --> 00:02:09.915
 Or in its own collection, linked by an id?
 
 38
-00:02:10.945 --> 00:02:14.166
+00:02:10.765 --> 00:02:13.986
 In SQL, you design from the data, and join later.
 
 39
-00:02:14.546 --> 00:02:17.533
+00:02:14.366 --> 00:02:17.353
 In MongoDB, you design from the questions.
 
 40
-00:02:17.913 --> 00:02:19.442
+00:02:17.733 --> 00:02:19.262
 What does your app load together?
 
 41
-00:02:19.822 --> 00:02:20.991
+00:02:19.642 --> 00:02:20.811
 Store that together.
 
 42
-00:02:24.841 --> 00:02:27.986
+00:02:24.661 --> 00:02:27.806
 Embed when the data is always read with its parent,
 
 43
-00:02:27.986 --> 00:02:30.514
+00:02:27.806 --> 00:02:30.334
 belongs to nothing else, and stays small.
 
 44
-00:02:30.894 --> 00:02:33.711
+00:02:30.714 --> 00:02:33.531
 The items of an order are the classic example.
 
 45
-00:02:34.560 --> 00:02:37.715
+00:02:34.380 --> 00:02:37.535
 Link when it is shared by many parents, changes
 
 46
-00:02:37.715 --> 00:02:40.466
+00:02:37.535 --> 00:02:40.286
 often by itself, or can grow without end.
 
 47
-00:02:40.846 --> 00:02:44.089
+00:02:40.666 --> 00:02:43.909
 A popular blog post can get fifty thousand comments.
 
 48
-00:02:44.469 --> 00:02:48.152
+00:02:44.289 --> 00:02:47.972
 Inside the post, that array would never stop growing, and
 
 49
-00:02:48.152 --> 00:02:51.253
+00:02:47.972 --> 00:02:51.073
 one document can hold at most sixteen megabytes.
 
 50
-00:02:52.103 --> 00:02:56.348
+00:02:51.923 --> 00:02:56.168
 So each comment becomes its own document, pointing back to its post.
 
 51
-00:02:56.728 --> 00:03:01.912
+00:02:56.548 --> 00:03:01.732
 And many apps copy the newest ten comments into the post too, for a fast first page.
 
 52
-00:03:02.762 --> 00:03:04.732
+00:03:02.582 --> 00:03:04.552
 There is one more reason to embed.
 
 53
-00:03:05.112 --> 00:03:08.049
+00:03:04.932 --> 00:03:07.869
 One document is always changed all or nothing.
 
 54
-00:03:08.429 --> 00:03:11.337
+00:03:08.249 --> 00:03:11.157
 If the data that must change together lives in one
 
 55
-00:03:11.337 --> 00:03:13.954
+00:03:11.157 --> 00:03:13.774
 document, you do not even need a transaction.
 
 56
-00:03:15.150 --> 00:03:17.951
+00:03:14.970 --> 00:03:17.771
 Let's run the code, and follow it line by line.
 
 57
-00:03:18.851 --> 00:03:20.991
+00:03:18.671 --> 00:03:20.811
 Lines one to three insert Asha,
 
 58
-00:03:20.991 --> 00:03:23.666
+00:03:20.811 --> 00:03:23.486
 as one document. Her phones are a list,
 
 59
-00:03:23.666 --> 00:03:26.943
+00:03:23.486 --> 00:03:26.763
 and her courses are a list of smaller documents.
 
 60
-00:03:27.843 --> 00:03:30.074
+00:03:27.663 --> 00:03:29.894
 Lines four and five insert Joel.
 
 61
-00:03:30.074 --> 00:03:33.453
+00:03:29.894 --> 00:03:33.273
 Joel has no phones, so his document has no phones
 
 62
-00:03:33.453 --> 00:03:34.399
+00:03:33.273 --> 00:03:34.219
 field at all.
 
 63
-00:03:35.299 --> 00:03:38.233
+00:03:35.119 --> 00:03:38.053
 Line six reaches inside the courses list,
 
 64
-00:03:38.233 --> 00:03:40.747
+00:03:38.053 --> 00:03:40.567
 with a dot. It finds Asha and Joel,
 
 65
-00:03:40.747 --> 00:03:42.773
+00:03:40.567 --> 00:03:42.593
 because both took Databases.
 
 66
-00:03:43.673 --> 00:03:46.793
+00:03:43.493 --> 00:03:46.613
 Line seven asks for documents where phones does
 
 67
-00:03:46.793 --> 00:03:48.613
+00:03:46.613 --> 00:03:48.433
 not exist. Pause and think.
 
 68
-00:03:48.613 --> 00:03:49.653
+00:03:48.433 --> 00:03:49.473
 Who comes back?
 
 69
-00:03:54.253 --> 00:03:56.805
+00:03:54.073 --> 00:03:56.625
 Only Joel. And Asha's whole document,
 
 70
-00:03:56.805 --> 00:03:58.752
+00:03:56.625 --> 00:03:58.572
 phones and courses included,
 
 71
-00:03:58.752 --> 00:04:02.110
+00:03:58.572 --> 00:04:01.930
 is just one hundred and fifty four bytes of BSON.
 
 72
-00:04:03.410 --> 00:04:05.486
+00:04:03.230 --> 00:04:05.306
 Now, let's go one level deeper.
 
 73
-00:04:06.386 --> 00:04:08.200
+00:04:06.206 --> 00:04:08.020
 The sixteen megabyte limit,
 
 74
-00:04:08.200 --> 00:04:11.829
+00:04:08.020 --> 00:04:11.649
 measured. One comment of about three hundred characters
 
 75
-00:04:11.829 --> 00:04:15.004
+00:04:11.649 --> 00:04:14.824
 takes three hundred and sixty one bytes of BSON.
 
 76
-00:04:15.004 --> 00:04:17.984
+00:04:14.824 --> 00:04:17.804
 So one post can hold about forty six thousand
 
 77
-00:04:17.984 --> 00:04:21.289
+00:04:17.804 --> 00:04:21.109
 of them. Fifty thousand comments come to seventeen
 
 78
-00:04:21.289 --> 00:04:24.334
+00:04:21.109 --> 00:04:24.154
 point four megabytes, which is over the limit.
 
 79
-00:04:25.634 --> 00:04:28.998
+00:04:25.454 --> 00:04:28.818
 In SQL, the same student comes back from a join.
 
 80
-00:04:28.998 --> 00:04:31.470
+00:04:28.818 --> 00:04:31.290
 Asha has two phones and one course,
 
 81
-00:04:31.470 --> 00:04:33.530
+00:04:31.290 --> 00:04:33.350
 so the join returns two rows,
 
 82
-00:04:33.530 --> 00:04:35.452
+00:04:33.350 --> 00:04:35.272
 and her marks appear twice.
 
 83
-00:04:35.452 --> 00:04:37.581
+00:04:35.272 --> 00:04:37.401
 A document gives you one Asha,
 
 84
-00:04:37.581 --> 00:04:37.993
+00:04:37.401 --> 00:04:37.813
 once.
 
 85
-00:04:39.293 --> 00:04:41.995
+00:04:39.113 --> 00:04:41.815
 And SQL can store documents too.
 
 86
-00:04:41.995 --> 00:04:46.008
+00:04:41.815 --> 00:04:45.828
 MariaDB has a JSON column. JSON VALUE pulled out
 
 87
-00:04:46.008 --> 00:04:48.874
+00:04:45.828 --> 00:04:48.694
 her first course title, Databases,
 
 88
-00:04:48.874 --> 00:04:51.822
+00:04:48.694 --> 00:04:51.642
 and JSON LENGTH counted two phones.
 
 89
-00:04:52.922 --> 00:04:55.766
+00:04:52.742 --> 00:04:55.586
 Now, two questions that interviewers love to ask.
 
 90
-00:04:56.666 --> 00:04:58.758
+00:04:56.486 --> 00:04:58.578
 First. An online shop has users,
 
 91
-00:04:58.758 --> 00:05:01.103
+00:04:58.578 --> 00:05:00.923
 orders, and the items in each order.
 
 92
-00:05:01.103 --> 00:05:03.702
+00:05:00.923 --> 00:05:03.522
 What do you embed, and what do you link?
 
 93
-00:05:03.702 --> 00:05:04.779
+00:05:03.522 --> 00:05:04.599
 Pause and think.
 
 94
-00:05:09.379 --> 00:05:11.695
+00:05:09.199 --> 00:05:11.515
 Embed the items inside the order.
 
 95
-00:05:11.695 --> 00:05:15.169
+00:05:11.515 --> 00:05:14.989
 They are read with it, and belong to nothing else.
 
 96
-00:05:15.169 --> 00:05:17.144
+00:05:14.989 --> 00:05:16.964
 Link each order to its user,
 
 97
-00:05:17.144 --> 00:05:20.618
+00:05:16.964 --> 00:05:20.438
 by the user's id, because one user can have orders
 
 98
-00:05:20.618 --> 00:05:21.503
+00:05:20.438 --> 00:05:21.323
 without end.
 
 99
-00:05:22.403 --> 00:05:25.975
+00:05:22.223 --> 00:05:25.795
 We added an item and raised the total in one update,
 
 100
-00:05:25.975 --> 00:05:27.861
+00:05:25.795 --> 00:05:27.681
 with push and inc together.
 
 101
-00:05:27.861 --> 00:05:30.355
+00:05:27.681 --> 00:05:30.175
 One document changes all or nothing,
 
 102
-00:05:30.355 --> 00:05:32.309
+00:05:30.175 --> 00:05:32.129
 so no transaction is needed.
 
 103
-00:05:33.609 --> 00:05:35.655
+00:05:33.429 --> 00:05:35.475
 Second. Can MongoDB join at all?
 
 104
-00:05:35.655 --> 00:05:36.709
+00:05:35.475 --> 00:05:36.529
 Pause and think.
 
 105
-00:05:41.309 --> 00:05:44.345
+00:05:41.129 --> 00:05:44.165
 Yes. The aggregation stage called lookup joins
 
 106
-00:05:44.345 --> 00:05:47.317
+00:05:44.165 --> 00:05:47.137
 two collections. We looked up the comments of
 
 107
-00:05:47.317 --> 00:05:50.677
+00:05:47.137 --> 00:05:50.497
 post seven. It returned Asha's and Joel's comments,
 
 108
-00:05:50.677 --> 00:05:53.390
+00:05:50.497 --> 00:05:53.210
 and left out the comment on another post.
 
 109
-00:05:55.444 --> 00:05:56.472
+00:05:55.264 --> 00:05:56.292
 Let's recap.
 
 110
-00:05:57.322 --> 00:06:02.889
+00:05:57.142 --> 00:06:02.709
 A document holds a whole thing in one place, with lists and nested documents inside.
 
 111
-00:06:03.269 --> 00:06:05.299
+00:06:03.089 --> 00:06:05.119
 You can query inside it with dots.
 
 112
-00:06:05.679 --> 00:06:09.001
+00:06:05.499 --> 00:06:08.821
 Embed what you always read together, and what stays small.
 
 113
-00:06:09.381 --> 00:06:13.275
+00:06:09.201 --> 00:06:13.095
 Link what is shared, changes on its own, or grows without end.
 
 114
-00:06:15.125 --> 00:06:15.974
+00:06:14.945 --> 00:06:15.794
 Quick check.
 
 115
-00:06:16.354 --> 00:06:19.739
+00:06:16.174 --> 00:06:19.559
 A person has at most three emergency contacts, and they
 
 116
-00:06:19.739 --> 00:06:22.263
+00:06:19.559 --> 00:06:22.083
 are always shown on the person's profile.
 
 117
-00:06:22.643 --> 00:06:24.219
+00:06:22.463 --> 00:06:24.039
 Embed them, or link them?
 
 118
-00:06:30.069 --> 00:06:30.955
+00:06:29.889 --> 00:06:30.775
 Embed them.
 
 119
-00:06:31.335 --> 00:06:34.309
+00:06:31.155 --> 00:06:34.129
 There are only a few, they are always read with the
 
 120
-00:06:34.309 --> 00:06:36.874
+00:06:34.129 --> 00:06:36.694
 profile, and they belong to just one person.
 
 121
-00:06:37.254 --> 00:06:39.339
+00:06:37.074 --> 00:06:39.159
 That is the perfect case for embedding.
 
 122
-00:06:40.290 --> 00:06:41.790
+00:06:40.110 --> 00:06:41.610
 Remember just one thing.
 
 123
-00:06:42.490 --> 00:06:44.566
+00:06:42.310 --> 00:06:44.386
 Store together what you read together.
 
 124
-00:06:46.965 --> 00:06:48.330
+00:06:46.785 --> 00:06:48.150
 Now try it yourself.
 
 125
-00:06:48.710 --> 00:06:53.387
+00:06:48.530 --> 00:06:53.207
 Open the step called Embed or link?, in Baori, and run the examples.
 
 126
-00:06:53.768 --> 00:06:55.885
+00:06:53.588 --> 00:06:55.705
 Running them yourself is how it sticks.
 
 127
-00:06:57.335 --> 00:07:01.090
+00:06:57.155 --> 00:07:00.910
 Then test yourself on forty two practice problems, with hints.
 
 128
-00:07:01.470 --> 00:07:03.732
+00:07:01.290 --> 00:07:03.552
 And a few minutes a day keeps your well full.
 
 129
-00:07:05.082 --> 00:07:06.362
+00:07:04.902 --> 00:07:06.182
 Thanks for watching!
 
 130
-00:07:06.742 --> 00:07:12.502
+00:07:06.562 --> 00:07:12.322
 Learn databases, from your first table to the engine underneath, for free, on Baori.
 
 131
-00:07:12.882 --> 00:07:14.670
+00:07:12.702 --> 00:07:14.490
 The link is in the description.
 

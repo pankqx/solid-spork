@@ -17,506 +17,506 @@ But GROUP BY squashes your rows, and the names disappear.
 So how do you keep them?
 
 5
-00:00:15.887 --> 00:00:18.757
+00:00:15.707 --> 00:00:18.577
 In this video: Window functions, explained.
 
 6
-00:00:19.137 --> 00:00:20.655
+00:00:18.957 --> 00:00:20.475
 Here is what you will learn.
 
 7
-00:00:21.505 --> 00:00:23.385
+00:00:21.325 --> 00:00:23.205
 Why GROUP BY loses your rows.
 
 8
-00:00:23.765 --> 00:00:25.329
+00:00:23.585 --> 00:00:25.149
 How OVER keeps every row.
 
 9
-00:00:25.709 --> 00:00:27.266
+00:00:25.529 --> 00:00:27.086
 What PARTITION BY means.
 
 10
-00:00:27.646 --> 00:00:29.565
+00:00:27.466 --> 00:00:29.385
 And how to rank rows, with ties.
 
 11
-00:00:31.015 --> 00:00:34.381
+00:00:30.835 --> 00:00:34.201
 Here are six professors, their department, and their salary.
 
 12
-00:00:35.231 --> 00:00:39.028
+00:00:35.051 --> 00:00:38.848
 With GROUP BY, we can get the average salary of each department.
 
 13
-00:00:39.878 --> 00:00:41.281
+00:00:39.698 --> 00:00:41.101
 But look at what came out.
 
 14
-00:00:41.661 --> 00:00:44.399
+00:00:41.481 --> 00:00:44.219
 Six rows went in, and only four came out.
 
 15
-00:00:44.779 --> 00:00:46.075
+00:00:44.599 --> 00:00:45.895
 One per department.
 
 16
-00:00:46.455 --> 00:00:47.608
+00:00:46.275 --> 00:00:47.428
 The names are gone.
 
 17
-00:00:47.988 --> 00:00:49.410
+00:00:47.808 --> 00:00:49.230
 GROUP BY squashed them.
 
 18
-00:00:50.260 --> 00:00:51.860
+00:00:50.080 --> 00:00:51.680
 GROUP BY squashed the rows.
 
 19
-00:00:52.240 --> 00:00:55.372
+00:00:52.060 --> 00:00:55.192
 Is there a way to get the average and keep every name?
 
 20
-00:01:01.222 --> 00:01:02.965
+00:01:01.042 --> 00:01:02.785
 Now add one word: OVER.
 
 21
-00:01:03.345 --> 00:01:07.043
+00:01:03.165 --> 00:01:06.863
 AVG of salary, OVER, partition by dept id.
 
 22
-00:01:07.893 --> 00:01:11.993
+00:01:07.713 --> 00:01:11.813
 Each row looks through a window at the other rows in its department,
 
 23
-00:01:11.993 --> 00:01:15.189
+00:01:11.813 --> 00:01:15.009
 works out the average, and stays exactly where it is.
 
 24
-00:01:16.539 --> 00:01:19.555
+00:01:16.359 --> 00:01:19.375
 PARTITION BY says which rows each window can see.
 
 25
-00:01:19.935 --> 00:01:22.613
+00:01:19.755 --> 00:01:22.433
 Here, the rows with the same dept id.
 
 26
-00:01:22.993 --> 00:01:28.134
+00:01:22.813 --> 00:01:27.954
 Dr. Lakshmi, Dr. Bose and Dr. Anand all see the same three salaries.
 
 27
-00:01:28.984 --> 00:01:31.167
+00:01:28.804 --> 00:01:30.987
 Six rows in, six rows out.
 
 28
-00:01:31.547 --> 00:01:33.125
+00:01:31.367 --> 00:01:32.945
 That is the whole difference.
 
 29
-00:01:33.505 --> 00:01:35.148
+00:01:33.325 --> 00:01:34.968
 GROUP BY squashes rows.
 
 30
-00:01:35.528 --> 00:01:37.184
+00:01:35.348 --> 00:01:37.004
 A window function keeps them.
 
 31
-00:01:41.034 --> 00:01:46.016
+00:01:40.854 --> 00:01:45.836
 And with empty brackets, OVER with nothing inside, the window is the whole table.
 
 32
-00:01:46.396 --> 00:01:50.547
+00:01:46.216 --> 00:01:50.367
 So you can show each salary as a percent of the total, on the same line.
 
 33
-00:01:51.397 --> 00:01:53.566
+00:01:51.217 --> 00:01:53.386
 Window functions can also rank.
 
 34
-00:01:53.946 --> 00:01:56.637
+00:01:53.766 --> 00:01:56.457
 RANK, OVER, order by salary descending.
 
 35
-00:01:57.487 --> 00:02:01.988
+00:01:57.307 --> 00:02:01.808
 The rows line up by salary, highest first, and each one gets its place.
 
 36
-00:02:02.368 --> 00:02:03.433
+00:02:02.188 --> 00:02:03.253
 One, two, three.
 
 37
-00:02:04.283 --> 00:02:05.176
+00:02:04.103 --> 00:02:04.996
 Now a tie.
 
 38
-00:02:05.556 --> 00:02:09.459
+00:02:05.376 --> 00:02:09.279
 Dr. Bose and Dr. Anand both earn ninety eight thousand.
 
 39
-00:02:09.839 --> 00:02:11.774
+00:02:09.659 --> 00:02:11.594
 RANK gives them both fourth place.
 
 40
-00:02:12.154 --> 00:02:15.525
+00:02:11.974 --> 00:02:15.345
 And the next one is sixth, because two people took place four.
 
 41
-00:02:16.375 --> 00:02:18.367
+00:02:16.195 --> 00:02:18.187
 ROW_NUMBER never gives a tie.
 
 42
-00:02:18.747 --> 00:02:20.979
+00:02:18.567 --> 00:02:20.799
 It just counts: four, five, six.
 
 43
-00:02:21.359 --> 00:02:25.520
+00:02:21.179 --> 00:02:25.340
 And DENSE_RANK gives a tie, but leaves no gap: four, four, five.
 
 44
-00:02:26.370 --> 00:02:28.564
+00:02:26.190 --> 00:02:28.384
 Want the top earner in each department?
 
 45
-00:02:28.944 --> 00:02:32.524
+00:02:28.764 --> 00:02:32.344
 Add PARTITION BY dept id inside the brackets, and
 
 46
-00:02:32.524 --> 00:02:35.301
+00:02:32.344 --> 00:02:35.121
 every department gets its own ranking.
 
 47
-00:02:39.151 --> 00:02:40.239
+00:02:38.971 --> 00:02:40.059
 One thing to know.
 
 48
-00:02:40.619 --> 00:02:43.905
+00:02:40.439 --> 00:02:43.725
 Window functions are worked out after WHERE and HAVING.
 
 49
-00:02:44.285 --> 00:02:46.250
+00:02:44.105 --> 00:02:46.070
 So you cannot filter on them in WHERE.
 
 50
-00:02:46.630 --> 00:02:49.702
+00:02:46.450 --> 00:02:49.522
 Wrap the query in a subquery, and filter outside.
 
 51
-00:02:50.050 --> 00:02:52.950
+00:02:49.870 --> 00:02:52.770
 Let's run one query on a real MariaDB server,
 
 52
-00:02:52.950 --> 00:02:55.219
+00:02:52.770 --> 00:02:55.039
 and follow it in the order it runs.
 
 53
-00:02:56.119 --> 00:02:59.731
+00:02:55.939 --> 00:02:59.551
 Line four runs first. FROM brings all six professors.
 
 54
-00:03:00.631 --> 00:03:04.450
+00:03:00.451 --> 00:03:04.270
 Line five. WHERE keeps salaries above ninety thousand.
 
 55
-00:03:04.450 --> 00:03:07.227
+00:03:04.270 --> 00:03:07.047
 Doctor Pinto, at eighty seven thousand,
 
 56
-00:03:07.227 --> 00:03:09.449
+00:03:07.047 --> 00:03:09.269
 is dropped. Five rows are left.
 
 57
-00:03:10.349 --> 00:03:12.666
+00:03:10.169 --> 00:03:12.486
 Now the windows. They run after WHERE,
 
 58
-00:03:12.666 --> 00:03:14.686
+00:03:12.486 --> 00:03:14.506
 so they only see these five rows.
 
 59
-00:03:15.586 --> 00:03:18.987
+00:03:15.406 --> 00:03:18.807
 Line two. Each row looks at its own department.
 
 60
-00:03:18.987 --> 00:03:22.885
+00:03:18.807 --> 00:03:22.705
 Lakshmi, Bose and Anand all get one lakh two thousand.
 
 61
-00:03:22.885 --> 00:03:25.223
+00:03:22.705 --> 00:03:25.043
 Rao is alone in that department,
 
 62
-00:03:25.223 --> 00:03:27.774
+00:03:25.043 --> 00:03:27.594
 so the average is Rao's own salary.
 
 63
-00:03:28.674 --> 00:03:31.443
+00:03:28.494 --> 00:03:31.263
 Line three ranks the five rows by salary.
 
 64
-00:03:31.443 --> 00:03:34.739
+00:03:31.263 --> 00:03:34.559
 Pause and think. What rank do Bose and Anand get?
 
 65
-00:03:39.339 --> 00:03:42.507
+00:03:39.159 --> 00:03:42.327
 Both get four. RANK gives a tie the same place.
 
 66
-00:03:42.507 --> 00:03:45.674
+00:03:42.327 --> 00:03:45.494
 And five rows come out, the same five that went
 
 67
-00:03:45.674 --> 00:03:45.938
+00:03:45.494 --> 00:03:45.758
 in.
 
 68
-00:03:47.238 --> 00:03:49.314
+00:03:47.058 --> 00:03:49.134
 Now, let's go one level deeper.
 
 69
-00:03:50.214 --> 00:03:52.445
+00:03:50.034 --> 00:03:52.265
 A running total. SUM of salary,
 
 70
-00:03:52.445 --> 00:03:55.583
+00:03:52.265 --> 00:03:55.403
 OVER, order by salary. Watch Bose and Anand.
 
 71
-00:03:55.583 --> 00:03:58.511
+00:03:55.403 --> 00:03:58.331
 Both show two lakh eighty three thousand,
 
 72
-00:03:58.511 --> 00:04:01.718
+00:03:58.331 --> 00:04:01.538
 because by default the window takes every row
 
 73
-00:04:01.718 --> 00:04:03.810
+00:04:01.538 --> 00:04:03.630
 with an equal salary at once.
 
 74
-00:04:05.110 --> 00:04:08.425
+00:04:04.930 --> 00:04:08.245
 Say ROWS between unbounded preceding and current
 
 75
-00:04:08.425 --> 00:04:11.469
+00:04:08.245 --> 00:04:11.289
 row, and the window moves one row at a time.
 
 76
-00:04:11.469 --> 00:04:14.243
+00:04:11.289 --> 00:04:14.063
 Bose gets one lakh eighty five thousand,
 
 77
-00:04:14.243 --> 00:04:17.085
+00:04:14.063 --> 00:04:16.905
 and Anand two lakh eighty three thousand.
 
 78
-00:04:18.385 --> 00:04:21.906
+00:04:18.205 --> 00:04:21.726
 LAG looks one row back. Salary minus LAG of salary
 
 79
-00:04:21.906 --> 00:04:24.323
+00:04:21.726 --> 00:04:24.143
 gives the gap to the person above:
 
 80
-00:04:24.323 --> 00:04:26.808
+00:04:24.143 --> 00:04:26.628
 fifteen thousand, fifteen thousand,
 
 81
-00:04:26.808 --> 00:04:29.570
+00:04:26.628 --> 00:04:29.390
 twelve thousand, then zero for the tie.
 
 82
-00:04:30.670 --> 00:04:34.092
+00:04:30.490 --> 00:04:33.912
 And the rule, measured. Put RANK inside WHERE,
 
 83
-00:04:34.092 --> 00:04:37.077
+00:04:33.912 --> 00:04:36.897
 and MariaDB says error forty oh fifteen:
 
 84
-00:04:37.077 --> 00:04:40.572
+00:04:36.897 --> 00:04:40.392
 a window function is allowed only in the select
 
 85
-00:04:40.572 --> 00:04:43.630
+00:04:40.392 --> 00:04:43.450
 list and order by. Use its alias instead,
 
 86
-00:04:43.630 --> 00:04:45.960
+00:04:43.450 --> 00:04:45.780
 and it is error ten fifty four,
 
 87
-00:04:45.960 --> 00:04:47.125
+00:04:45.780 --> 00:04:46.945
 unknown column.
 
 88
-00:04:48.425 --> 00:04:51.269
+00:04:48.245 --> 00:04:51.089
 Now, two questions that interviewers love to ask.
 
 89
-00:04:52.169 --> 00:04:55.512
+00:04:51.989 --> 00:04:55.332
 First. Show the top two salaries in each department,
 
 90
-00:04:55.512 --> 00:04:57.530
+00:04:55.332 --> 00:04:57.350
 ties included. Pause and think.
 
 91
-00:05:02.130 --> 00:05:04.973
+00:05:01.950 --> 00:05:04.793
 Use DENSE RANK, partition by department,
 
 92
-00:05:04.973 --> 00:05:06.915
+00:05:04.793 --> 00:05:06.735
 order by salary descending,
 
 93
-00:05:06.915 --> 00:05:10.174
+00:05:06.735 --> 00:05:09.994
 inside a subquery. Then keep the rows where it
 
 94
-00:05:10.174 --> 00:05:11.907
+00:05:09.994 --> 00:05:11.727
 is two or less, outside.
 
 95
-00:05:12.807 --> 00:05:14.840
+00:05:12.627 --> 00:05:14.660
 Department one keeps Lakshmi,
 
 96
-00:05:14.840 --> 00:05:18.227
+00:05:14.660 --> 00:05:18.047
 and both Bose and Anand, because their tie shares
 
 97
-00:05:18.227 --> 00:05:21.411
+00:05:18.047 --> 00:05:21.231
 second place. DENSE RANK never skips a number.
 
 98
-00:05:22.711 --> 00:05:25.024
+00:05:22.531 --> 00:05:24.844
 Second. A table has duplicate rows,
 
 99
-00:05:25.024 --> 00:05:27.978
+00:05:24.844 --> 00:05:27.798
 with the same email twice. Delete the copies,
 
 100
-00:05:27.978 --> 00:05:30.483
+00:05:27.798 --> 00:05:30.303
 and keep one of each. Pause and think.
 
 101
-00:05:35.083 --> 00:05:37.352
+00:05:34.903 --> 00:05:37.172
 ROW NUMBER, partition by email,
 
 102
-00:05:37.352 --> 00:05:40.047
+00:05:37.172 --> 00:05:39.867
 order by id. The first copy gets one,
 
 103
-00:05:40.047 --> 00:05:42.813
+00:05:39.867 --> 00:05:42.633
 and every extra copy gets two or more.
 
 104
-00:05:43.713 --> 00:05:46.520
+00:05:43.533 --> 00:05:46.340
 Delete the rows where it is more than one.
 
 105
-00:05:46.520 --> 00:05:49.002
+00:05:46.340 --> 00:05:48.822
 We had eight rows and two duplicates.
 
 106
-00:05:49.002 --> 00:05:51.679
+00:05:48.822 --> 00:05:51.499
 Two rows were deleted, and six are left,
 
 107
-00:05:51.679 --> 00:05:52.658
+00:05:51.499 --> 00:05:52.478
 one per email.
 
 108
-00:05:54.460 --> 00:05:55.488
+00:05:54.280 --> 00:05:55.308
 Let's recap.
 
 109
-00:05:56.338 --> 00:06:01.004
+00:05:56.158 --> 00:06:00.824
 A window function does a sum, an average or a rank, without squashing rows.
 
 110
-00:06:01.384 --> 00:06:03.141
+00:06:01.204 --> 00:06:02.961
 OVER makes it a window function.
 
 111
-00:06:03.521 --> 00:06:06.132
+00:06:03.341 --> 00:06:05.952
 PARTITION BY splits the rows into windows.
 
 112
-00:06:06.512 --> 00:06:11.560
+00:06:06.332 --> 00:06:11.380
 And ORDER BY inside OVER lets you rank, with RANK, DENSE_RANK or ROW_NUMBER.
 
 113
-00:06:13.410 --> 00:06:14.259
+00:06:13.230 --> 00:06:14.079
 Quick check.
 
 114
-00:06:14.639 --> 00:06:15.850
+00:06:14.459 --> 00:06:15.670
 Six professors.
 
 115
-00:06:16.230 --> 00:06:19.387
+00:06:16.050 --> 00:06:19.207
 SELECT name, SUM of salary OVER, empty brackets.
 
 116
-00:06:19.767 --> 00:06:21.196
+00:06:19.587 --> 00:06:21.016
 How many rows come out?
 
 117
-00:06:27.046 --> 00:06:27.740
+00:06:26.866 --> 00:06:27.560
 Six.
 
 118
-00:06:28.120 --> 00:06:31.427
+00:06:27.940 --> 00:06:31.247
 A window function never changes the number of rows.
 
 119
-00:06:31.807 --> 00:06:36.031
+00:06:31.627 --> 00:06:35.851
 Every row gets the same total, six hundred and fifty eight thousand.
 
 120
-00:06:37.358 --> 00:06:38.858
+00:06:37.178 --> 00:06:38.678
 Remember just one thing.
 
 121
-00:06:39.558 --> 00:06:42.722
+00:06:39.378 --> 00:06:42.542
 GROUP BY squashes rows. A window function keeps
 
 122
-00:06:42.722 --> 00:06:43.447
+00:06:42.542 --> 00:06:43.267
 every row.
 
 123
-00:06:45.470 --> 00:06:46.835
+00:06:45.290 --> 00:06:46.655
 Now try it yourself.
 
 124
-00:06:47.215 --> 00:06:51.780
+00:06:47.035 --> 00:06:51.600
 Open the step called Window functions, in Baori, and run the examples.
 
 125
-00:06:52.160 --> 00:06:54.278
+00:06:51.980 --> 00:06:54.098
 Running them yourself is how it sticks.
 
 126
-00:06:55.728 --> 00:06:59.483
+00:06:55.548 --> 00:06:59.303
 Then test yourself on forty two practice problems, with hints.
 
 127
-00:06:59.863 --> 00:07:02.125
+00:06:59.683 --> 00:07:01.945
 And a few minutes a day keeps your well full.
 
 128
-00:07:03.475 --> 00:07:04.755
+00:07:03.295 --> 00:07:04.575
 Thanks for watching!
 
 129
-00:07:05.135 --> 00:07:10.895
+00:07:04.955 --> 00:07:10.715
 Learn databases, from your first table to the engine underneath, for free, on Baori.
 
 130
-00:07:11.275 --> 00:07:13.063
+00:07:11.095 --> 00:07:12.883
 The link is in the description.
 

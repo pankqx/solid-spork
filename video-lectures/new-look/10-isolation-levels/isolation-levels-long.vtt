@@ -13,538 +13,538 @@ One of them reads a balance that never existed.
 How is that even possible?
 
 4
-00:00:14.258 --> 00:00:18.226
+00:00:13.778 --> 00:00:17.746
 In this video: Dirty reads, phantoms and isolation levels.
 
 5
-00:00:18.606 --> 00:00:20.124
+00:00:18.126 --> 00:00:19.644
 Here is what you will learn.
 
 6
-00:00:20.974 --> 00:00:24.992
+00:00:20.494 --> 00:00:24.512
 The three read problems: dirty, non repeatable, and phantom.
 
 7
-00:00:25.372 --> 00:00:27.133
+00:00:24.892 --> 00:00:26.653
 The four isolation levels.
 
 8
-00:00:27.513 --> 00:00:29.646
+00:00:27.033 --> 00:00:29.166
 What MySQL does by default.
 
 9
-00:00:30.026 --> 00:00:31.537
+00:00:29.546 --> 00:00:31.057
 And how to pick the right one.
 
 10
-00:00:32.987 --> 00:00:34.854
+00:00:32.507 --> 00:00:34.374
 Here are two sessions, A and B.
 
 11
-00:00:35.234 --> 00:00:38.711
+00:00:34.754 --> 00:00:38.231
 Two people, connected to the same bank, at the same time.
 
 12
-00:00:39.091 --> 00:00:40.402
+00:00:38.611 --> 00:00:39.922
 Watch both sides.
 
 13
-00:00:41.252 --> 00:00:44.871
+00:00:40.772 --> 00:00:44.391
 A starts a transaction, and sets Asha's balance to ninety
 
 14
-00:00:44.871 --> 00:00:47.665
+00:00:44.391 --> 00:00:47.185
 nine thousand, nine hundred and ninety nine.
 
 15
-00:00:48.045 --> 00:00:49.333
+00:00:47.565 --> 00:00:48.853
 A has not committed.
 
 16
-00:00:50.183 --> 00:00:53.289
+00:00:49.703 --> 00:00:52.809
 Now B reads Asha's balance, and sees ninety nine
 
 17
-00:00:53.289 --> 00:00:55.814
+00:00:52.809 --> 00:00:55.334
 thousand, nine hundred and ninety nine.
 
 18
-00:00:56.664 --> 00:00:59.256
+00:00:56.184 --> 00:00:58.776
 Then A changes its mind, and rolls back.
 
 19
-00:00:59.636 --> 00:01:01.824
+00:00:59.156 --> 00:01:01.344
 The balance goes back to five thousand.
 
 20
-00:01:02.204 --> 00:01:04.395
+00:01:01.724 --> 00:01:03.915
 B saw a balance that never existed.
 
 21
-00:01:04.775 --> 00:01:08.317
+00:01:04.295 --> 00:01:07.837
 This is a dirty read: reading work that was never committed.
 
 22
-00:01:12.167 --> 00:01:15.175
+00:01:11.687 --> 00:01:14.695
 Your friend changed a row, but has not committed yet.
 
 23
-00:01:15.555 --> 00:01:16.961
+00:01:15.075 --> 00:01:16.481
 Should you be able to see it?
 
 24
-00:01:22.811 --> 00:01:24.055
+00:01:22.331 --> 00:01:23.575
 The second problem.
 
 25
-00:01:24.435 --> 00:01:27.315
+00:01:23.955 --> 00:01:26.835
 B starts a report, and reads Asha's balance.
 
 26
-00:01:27.695 --> 00:01:28.794
+00:01:27.215 --> 00:01:28.314
 Five thousand.
 
 27
-00:01:29.644 --> 00:01:32.770
+00:01:29.164 --> 00:01:32.290
 Meanwhile, A updates the balance to one, and commits.
 
 28
-00:01:33.620 --> 00:01:36.308
+00:01:33.140 --> 00:01:35.828
 B reads the same row again, in the same
 
 29
-00:01:36.308 --> 00:01:39.479
+00:01:35.828 --> 00:01:38.999
 transaction, and gets a different answer: one.
 
 30
-00:01:39.859 --> 00:01:43.955
+00:01:39.379 --> 00:01:43.475
 Half of B's report used five thousand, and the other half used one.
 
 31
-00:01:44.335 --> 00:01:46.329
+00:01:43.855 --> 00:01:45.849
 This is a non repeatable read.
 
 32
-00:01:50.179 --> 00:01:51.404
+00:01:49.699 --> 00:01:50.924
 The third problem.
 
 33
-00:01:51.784 --> 00:01:54.639
+00:01:51.304 --> 00:01:54.159
 B counts the accounts with more than two thousand.
 
 34
-00:01:55.019 --> 00:01:55.983
+00:01:54.539 --> 00:01:55.503
 There are three.
 
 35
-00:01:56.833 --> 00:02:00.765
+00:01:56.353 --> 00:02:00.285
 A opens a new account for Zoya, with eight thousand, and commits.
 
 36
-00:02:01.615 --> 00:02:03.812
+00:02:01.135 --> 00:02:03.332
 B counts again, and now there are four.
 
 37
-00:02:04.192 --> 00:02:06.708
+00:02:03.712 --> 00:02:06.228
 A row appeared out of nowhere, like a ghost.
 
 38
-00:02:07.088 --> 00:02:08.957
+00:02:06.608 --> 00:02:08.477
 That is why it is called a phantom.
 
 39
-00:02:12.807 --> 00:02:16.562
+00:02:12.327 --> 00:02:16.082
 To guard against these, SQL has four isolation levels.
 
 40
-00:02:16.942 --> 00:02:20.718
+00:02:16.462 --> 00:02:20.238
 Each one rules out more problems, and costs a little more waiting.
 
 41
-00:02:21.568 --> 00:02:25.065
+00:02:21.088 --> 00:02:24.585
 READ UNCOMMITTED allows everything, even dirty reads.
 
 42
-00:02:25.445 --> 00:02:27.474
+00:02:24.965 --> 00:02:26.994
 READ COMMITTED stops dirty reads.
 
 43
-00:02:27.854 --> 00:02:29.845
+00:02:27.374 --> 00:02:29.365
 You only ever see committed work.
 
 44
-00:02:30.695 --> 00:02:34.215
+00:02:30.215 --> 00:02:33.735
 REPEATABLE READ also stops non repeatable reads.
 
 45
-00:02:34.595 --> 00:02:36.735
+00:02:34.115 --> 00:02:36.255
 And SERIALIZABLE stops all three.
 
 46
-00:02:37.585 --> 00:02:41.510
+00:02:37.105 --> 00:02:41.030
 MySQL uses REPEATABLE READ, unless you change it.
 
 47
-00:02:41.890 --> 00:02:45.965
+00:02:41.410 --> 00:02:45.485
 PostgreSQL, Oracle and SQL Server use READ COMMITTED.
 
 48
-00:02:46.345 --> 00:02:52.489
+00:02:45.865 --> 00:02:52.009
 And in MySQL's InnoDB, plain reads at REPEATABLE READ do not see phantoms either.
 
 49
-00:02:53.339 --> 00:02:55.195
+00:02:52.859 --> 00:02:54.715
 How does REPEATABLE READ do it?
 
 50
-00:02:55.575 --> 00:02:58.336
+00:02:55.095 --> 00:02:57.856
 Let's replay the second problem, at this level.
 
 51
-00:02:59.186 --> 00:03:00.814
+00:02:58.706 --> 00:03:00.334
 B reads five thousand.
 
 52
-00:03:01.194 --> 00:03:04.322
+00:03:00.714 --> 00:03:03.842
 At that first read, B takes a snapshot of the data.
 
 53
-00:03:05.172 --> 00:03:07.435
+00:03:04.692 --> 00:03:06.955
 A sets the balance to one, and commits.
 
 54
-00:03:07.815 --> 00:03:10.816
+00:03:07.335 --> 00:03:10.336
 But B reads again, and still sees five thousand.
 
 55
-00:03:11.196 --> 00:03:16.060
+00:03:10.716 --> 00:03:15.580
 B keeps working with its own snapshot, so its report always agrees with itself.
 
 56
-00:03:16.910 --> 00:03:20.207
+00:03:16.430 --> 00:03:19.727
 Only after B commits does it see the new world, with one.
 
 57
-00:03:21.057 --> 00:03:23.537
+00:03:20.577 --> 00:03:23.057
 And SERIALIZABLE goes one step further.
 
 58
-00:03:23.917 --> 00:03:27.825
+00:03:23.437 --> 00:03:27.345
 A plain SELECT inside a transaction locks what it reads, so
 
 59
-00:03:27.825 --> 00:03:30.872
+00:03:27.345 --> 00:03:30.392
 a writer has to wait until the reader is done.
 
 60
-00:03:31.950 --> 00:03:34.951
+00:03:31.470 --> 00:03:34.471
 Let's run the second problem on a real MariaDB
 
 61
-00:03:34.951 --> 00:03:37.889
+00:03:34.471 --> 00:03:37.409
 server, with two sessions, and follow it line
 
 62
-00:03:37.889 --> 00:03:38.463
+00:03:37.409 --> 00:03:37.983
 by line.
 
 63
-00:03:39.363 --> 00:03:42.228
+00:03:38.883 --> 00:03:41.748
 Line one sets session B to READ COMMITTED.
 
 64
-00:03:42.228 --> 00:03:44.426
+00:03:41.748 --> 00:03:43.946
 Line two starts its transaction.
 
 65
-00:03:45.326 --> 00:03:47.770
+00:03:44.846 --> 00:03:47.290
 Line three. B reads Asha's balance:
 
 66
-00:03:47.770 --> 00:03:48.789
+00:03:47.290 --> 00:03:48.309
 five thousand.
 
 67
-00:03:49.689 --> 00:03:52.282
+00:03:49.209 --> 00:03:51.802
 Line four. Session A sets it to one.
 
 68
-00:03:52.282 --> 00:03:55.157
+00:03:51.802 --> 00:03:54.677
 Autocommit is on, so it commits at once.
 
 69
-00:03:56.057 --> 00:03:59.192
+00:03:55.577 --> 00:03:58.712
 Line five. B reads again. At READ COMMITTED,
 
 70
-00:03:59.192 --> 00:04:02.677
+00:03:58.712 --> 00:04:02.197
 it gets one. Two answers, inside one transaction.
 
 71
-00:04:03.777 --> 00:04:06.266
+00:04:03.297 --> 00:04:05.786
 Now change line one to REPEATABLE READ,
 
 72
-00:04:06.266 --> 00:04:08.444
+00:04:05.786 --> 00:04:07.964
 and run it again. Pause and think.
 
 73
-00:04:08.444 --> 00:04:10.311
+00:04:07.964 --> 00:04:09.831
 What does line five read now?
 
 74
-00:04:14.911 --> 00:04:18.351
+00:04:14.431 --> 00:04:17.871
 Five thousand, both times. B reads from the snapshot
 
 75
-00:04:18.351 --> 00:04:21.207
+00:04:17.871 --> 00:04:20.727
 it took at line three. Only after line six,
 
 76
-00:04:21.207 --> 00:04:23.089
+00:04:20.727 --> 00:04:22.609
 the COMMIT, does it see one.
 
 77
-00:04:24.389 --> 00:04:26.465
+00:04:23.909 --> 00:04:25.985
 Now, let's go one level deeper.
 
 78
-00:04:27.365 --> 00:04:29.295
+00:04:26.885 --> 00:04:28.815
 When is the snapshot taken?
 
 79
-00:04:29.295 --> 00:04:32.673
+00:04:28.815 --> 00:04:32.193
 Not at START TRANSACTION, but at the first read.
 
 80
-00:04:32.673 --> 00:04:35.155
+00:04:32.193 --> 00:04:34.675
 We started B, then A committed one,
 
 81
-00:04:35.155 --> 00:04:37.361
+00:04:34.675 --> 00:04:36.881
 then B read for the first time.
 
 82
-00:04:37.361 --> 00:04:40.808
+00:04:36.881 --> 00:04:40.328
 B saw one. With START TRANSACTION WITH CONSISTENT
 
 83
-00:04:40.808 --> 00:04:42.945
+00:04:40.328 --> 00:04:42.465
 SNAPSHOT, B saw five thousand.
 
 84
-00:04:44.245 --> 00:04:46.397
+00:04:43.765 --> 00:04:45.917
 A plain read uses the snapshot,
 
 85
-00:04:46.397 --> 00:04:48.348
+00:04:45.917 --> 00:04:47.868
 but a locking read does not.
 
 86
-00:04:48.348 --> 00:04:51.779
+00:04:47.868 --> 00:04:51.299
 At REPEATABLE READ, B counted three accounts above
 
 87
-00:04:51.779 --> 00:04:53.999
+00:04:51.299 --> 00:04:53.519
 two thousand, then A added Zoya.
 
 88
-00:04:53.999 --> 00:04:56.151
+00:04:53.519 --> 00:04:55.671
 A plain count still said three.
 
 89
-00:04:56.151 --> 00:04:58.102
+00:04:55.671 --> 00:04:57.622
 SELECT FOR UPDATE said four,
 
 90
-00:04:58.102 --> 00:05:01.062
+00:04:57.622 --> 00:05:00.582
 because it reads the latest committed rows.
 
 91
-00:05:02.362 --> 00:05:05.416
+00:05:01.882 --> 00:05:04.936
 And at SERIALIZABLE, we measured the wait.
 
 92
-00:05:05.416 --> 00:05:08.327
+00:05:04.936 --> 00:05:07.847
 B read Asha's row. A tried to update it,
 
 93
-00:05:08.327 --> 00:05:11.097
+00:05:07.847 --> 00:05:10.617
 waited, and gave up after two seconds,
 
 94
-00:05:11.097 --> 00:05:13.014
+00:05:10.617 --> 00:05:12.534
 with error twelve oh five.
 
 95
-00:05:14.114 --> 00:05:16.958
+00:05:13.634 --> 00:05:16.478
 Now, two questions that interviewers love to ask.
 
 96
-00:05:17.858 --> 00:05:21.284
+00:05:17.378 --> 00:05:20.804
 First. At REPEATABLE READ, B has read five thousand
 
 97
-00:05:21.284 --> 00:05:24.316
+00:05:20.804 --> 00:05:23.836
 from its snapshot. A sets the balance to one,
 
 98
-00:05:24.316 --> 00:05:27.742
+00:05:23.836 --> 00:05:27.262
 and commits. Now B adds one hundred to the balance.
 
 99
-00:05:27.742 --> 00:05:29.587
+00:05:27.262 --> 00:05:29.107
 What does B see afterwards?
 
 100
-00:05:29.587 --> 00:05:30.707
+00:05:29.107 --> 00:05:30.227
 Pause and think.
 
 101
-00:05:35.307 --> 00:05:38.798
+00:05:34.827 --> 00:05:38.318
 One hundred and one, not five thousand one hundred.
 
 102
-00:05:38.798 --> 00:05:41.954
+00:05:38.318 --> 00:05:41.474
 An UPDATE always works on the latest committed
 
 103
-00:05:41.954 --> 00:05:45.445
+00:05:41.474 --> 00:05:44.965
 row, not on the snapshot. And after its own change,
 
 104
-00:05:45.445 --> 00:05:47.325
+00:05:44.965 --> 00:05:46.845
 B sees one hundred and one.
 
 105
-00:05:48.625 --> 00:05:51.145
+00:05:48.145 --> 00:05:50.665
 Second. How do you check the isolation level,
 
 106
-00:05:51.145 --> 00:05:52.898
+00:05:50.665 --> 00:05:52.418
 and change it? Pause and think.
 
 107
-00:05:57.498 --> 00:06:00.664
+00:05:57.018 --> 00:06:00.184
 Select the tx isolation variable to see it.
 
 108
-00:06:00.664 --> 00:06:04.118
+00:06:00.184 --> 00:06:03.638
 On MariaDB ten eleven, it says REPEATABLE READ.
 
 109
-00:06:04.118 --> 00:06:07.572
+00:06:03.638 --> 00:06:07.092
 SET SESSION TRANSACTION ISOLATION LEVEL changes
 
 110
-00:06:07.572 --> 00:06:09.515
+00:06:07.092 --> 00:06:09.035
 it for your whole session.
 
 111
-00:06:10.415 --> 00:06:12.638
+00:06:09.935 --> 00:06:12.158
 Careful. Without the word SESSION,
 
 112
-00:06:12.638 --> 00:06:15.876
+00:06:12.158 --> 00:06:15.396
 SET TRANSACTION changes only the next transaction.
 
 113
-00:06:15.876 --> 00:06:17.654
+00:06:15.396 --> 00:06:17.174
 We saw READ COMMITTED once,
 
 114
-00:06:17.654 --> 00:06:20.321
+00:06:17.174 --> 00:06:19.841
 and then it went back to REPEATABLE READ.
 
 115
-00:06:21.993 --> 00:06:23.021
+00:06:21.513 --> 00:06:22.541
 Let's recap.
 
 116
-00:06:23.871 --> 00:06:26.068
+00:06:23.391 --> 00:06:25.588
 A dirty read sees uncommitted work.
 
 117
-00:06:26.448 --> 00:06:29.963
+00:06:25.968 --> 00:06:29.483
 A non repeatable read gets two answers for one row.
 
 118
-00:06:30.343 --> 00:06:32.453
+00:06:29.863 --> 00:06:31.973
 A phantom is a row that appears.
 
 119
-00:06:32.833 --> 00:06:35.264
+00:06:32.353 --> 00:06:34.784
 Four levels rule out more and more of them.
 
 120
-00:06:35.644 --> 00:06:40.314
+00:06:35.164 --> 00:06:39.834
 MySQL's default is REPEATABLE READ, which reads from a snapshot.
 
 121
-00:06:42.164 --> 00:06:43.013
+00:06:41.684 --> 00:06:42.533
 Quick check.
 
 122
-00:06:43.393 --> 00:06:47.959
+00:06:42.913 --> 00:06:47.479
 A nightly report runs ten queries, and the totals must agree with each other.
 
 123
-00:06:48.339 --> 00:06:51.028
+00:06:47.859 --> 00:06:50.548
 What is the lowest isolation level that will do?
 
 124
-00:06:56.878 --> 00:06:58.068
+00:06:56.398 --> 00:06:57.588
 REPEATABLE READ.
 
 125
-00:06:58.448 --> 00:07:03.248
+00:06:57.968 --> 00:07:02.768
 Run all ten queries in one transaction, and they all read the same snapshot.
 
 126
-00:07:03.628 --> 00:07:06.022
+00:07:03.148 --> 00:07:05.542
 Nobody has to wait for the report, either.
 
 127
-00:07:06.721 --> 00:07:08.221
+00:07:06.241 --> 00:07:07.741
 Remember just one thing.
 
 128
-00:07:08.921 --> 00:07:11.010
+00:07:08.441 --> 00:07:10.530
 Each level stops one more problem,
 
 129
-00:07:11.010 --> 00:07:13.578
+00:07:10.530 --> 00:07:13.098
 and REPEATABLE READ reads from a snapshot.
 
 130
-00:07:16.229 --> 00:07:17.594
+00:07:15.749 --> 00:07:17.114
 Now try it yourself.
 
 131
-00:07:17.974 --> 00:07:23.457
+00:07:17.494 --> 00:07:22.977
 Open the step called Four levels of isolation, in Baori, and run the examples.
 
 132
-00:07:23.837 --> 00:07:25.955
+00:07:23.357 --> 00:07:25.475
 Running them yourself is how it sticks.
 
 133
-00:07:27.405 --> 00:07:31.159
+00:07:26.925 --> 00:07:30.679
 Then test yourself on forty two practice problems, with hints.
 
 134
-00:07:31.539 --> 00:07:33.802
+00:07:31.059 --> 00:07:33.322
 And a few minutes a day keeps your well full.
 
 135
-00:07:35.152 --> 00:07:36.432
+00:07:34.672 --> 00:07:35.952
 Thanks for watching!
 
 136
-00:07:36.812 --> 00:07:42.572
+00:07:36.332 --> 00:07:42.092
 Learn databases, from your first table to the engine underneath, for free, on Baori.
 
 137
-00:07:42.952 --> 00:07:44.739
+00:07:42.472 --> 00:07:44.259
 The link is in the description.
 

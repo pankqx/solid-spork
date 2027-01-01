@@ -13,522 +13,522 @@ In MongoDB's aggregation pipeline, you write the steps yourself, one after anoth
 Like a kitchen line.
 
 4
-00:00:17.739 --> 00:00:21.471
+00:00:17.159 --> 00:00:20.891
 In this video: The MongoDB aggregation pipeline.
 
 5
-00:00:21.851 --> 00:00:23.369
+00:00:21.271 --> 00:00:22.789
 Here is what you will learn.
 
 6
-00:00:24.219 --> 00:00:25.475
+00:00:23.639 --> 00:00:24.895
 What a pipeline is.
 
 7
-00:00:25.855 --> 00:00:28.498
+00:00:25.275 --> 00:00:27.918
 The stages match, group, sort and limit.
 
 8
-00:00:28.878 --> 00:00:30.741
+00:00:28.298 --> 00:00:30.161
 How each stage maps to SQL.
 
 9
-00:00:31.121 --> 00:00:33.245
+00:00:30.541 --> 00:00:32.665
 And why the order of stages matters.
 
 10
-00:00:34.695 --> 00:00:36.123
+00:00:34.115 --> 00:00:35.543
 Think of a kitchen line.
 
 11
-00:00:36.503 --> 00:00:39.443
+00:00:35.923 --> 00:00:38.863
 Each cook does one thing, and passes the plate on.
 
 12
-00:00:39.823 --> 00:00:41.896
+00:00:39.243 --> 00:00:41.316
 A pipeline is a list of stages.
 
 13
-00:00:42.276 --> 00:00:44.362
+00:00:41.696 --> 00:00:43.782
 Documents go into the first stage.
 
 14
-00:00:44.742 --> 00:00:46.811
+00:00:44.162 --> 00:00:46.231
 Whatever comes out goes into the next.
 
 15
-00:00:47.661 --> 00:00:48.919
+00:00:47.081 --> 00:00:48.339
 Here is the question.
 
 16
-00:00:49.299 --> 00:00:53.065
+00:00:48.719 --> 00:00:52.485
 Which cities have the most students with a CGPA above seven?
 
 17
-00:00:53.445 --> 00:00:54.627
+00:00:52.865 --> 00:00:54.047
 Show the top two.
 
 18
-00:00:55.477 --> 00:00:58.037
+00:00:54.897 --> 00:00:57.457
 Stage one filters, stage two groups.
 
 19
-00:00:58.417 --> 00:01:00.949
+00:00:57.837 --> 00:01:00.369
 Does the order of stages change the answer?
 
 20
-00:01:06.799 --> 00:01:08.402
+00:01:06.219 --> 00:01:07.822
 Twelve documents go in.
 
 21
-00:01:08.782 --> 00:01:10.049
+00:01:08.202 --> 00:01:09.469
 Stage one, match.
 
 22
-00:01:10.429 --> 00:01:15.717
+00:01:09.849 --> 00:01:15.137
 Like WHERE in SQL, it keeps only the documents with a CGPA above seven.
 
 23
-00:01:16.097 --> 00:01:17.109
+00:01:15.517 --> 00:01:16.529
 Eight come out.
 
 24
-00:01:17.959 --> 00:01:19.215
+00:01:17.379 --> 00:01:18.635
 Stage two, group.
 
 25
-00:01:19.595 --> 00:01:23.072
+00:01:19.015 --> 00:01:22.492
 Like GROUP BY, it makes one new document for each city,
 
 26
-00:01:23.072 --> 00:01:25.602
+00:01:22.492 --> 00:01:25.022
 and sum one counts the students in each.
 
 27
-00:01:26.452 --> 00:01:27.895
+00:01:25.872 --> 00:01:27.315
 Notice the dollar sign.
 
 28
-00:01:28.275 --> 00:01:31.960
+00:01:27.695 --> 00:01:31.380
 In a stage, dollar city means: the value of the city field.
 
 29
-00:01:32.340 --> 00:01:34.587
+00:01:31.760 --> 00:01:34.007
 That is how group knows what to group by.
 
 30
-00:01:38.437 --> 00:01:41.317
+00:01:37.857 --> 00:01:40.737
 Stage three, sort, by n, largest first.
 
 31
-00:01:41.697 --> 00:01:43.208
+00:01:41.117 --> 00:01:42.628
 Stage four, limit two.
 
 32
-00:01:43.588 --> 00:01:46.067
+00:01:43.008 --> 00:01:45.487
 Mangaluru with four, and Kochi with two.
 
 33
-00:01:46.917 --> 00:01:51.956
+00:01:46.337 --> 00:01:51.376
 The same answer as the SQL query with WHERE, GROUP BY, ORDER BY and LIMIT.
 
 34
-00:01:52.336 --> 00:01:56.315
+00:01:51.756 --> 00:01:55.735
 But here, you can see every step, and count what comes out of each one.
 
 35
-00:02:00.165 --> 00:02:02.851
+00:01:59.585 --> 00:02:02.271
 Here is how the common stages map to SQL.
 
 36
-00:02:03.701 --> 00:02:04.731
+00:02:03.121 --> 00:02:04.151
 Match is WHERE.
 
 37
-00:02:05.111 --> 00:02:07.402
+00:02:04.531 --> 00:02:06.822
 Or HAVING, when it comes after a group.
 
 38
-00:02:07.782 --> 00:02:09.103
+00:02:07.202 --> 00:02:08.523
 Group is GROUP BY.
 
 39
-00:02:09.483 --> 00:02:12.939
+00:02:08.903 --> 00:02:12.359
 Project picks the fields, like the column list in SELECT.
 
 40
-00:02:13.319 --> 00:02:16.253
+00:02:12.739 --> 00:02:15.673
 And set adds a computed field, keeping the rest.
 
 41
-00:02:17.503 --> 00:02:18.942
+00:02:16.923 --> 00:02:18.362
 Two more are worth knowing.
 
 42
-00:02:19.322 --> 00:02:24.143
+00:02:18.742 --> 00:02:23.563
 Unwind turns one document with a list into one document per item.
 
 43
-00:02:24.523 --> 00:02:27.707
+00:02:23.943 --> 00:02:27.127
 And lookup joins in documents from another collection.
 
 44
-00:02:28.957 --> 00:02:31.497
+00:02:28.377 --> 00:02:30.917
 Now, the one rule that surprises people.
 
 45
-00:02:31.877 --> 00:02:35.021
+00:02:31.297 --> 00:02:34.441
 Unlike a SQL query, a pipeline does exactly what
 
 46
-00:02:35.021 --> 00:02:37.444
+00:02:34.441 --> 00:02:36.864
 you wrote, in the order you wrote it.
 
 47
-00:02:41.294 --> 00:02:43.519
+00:02:40.714 --> 00:02:42.939
 Put limit three first, and then match.
 
 48
-00:02:43.899 --> 00:02:49.382
+00:02:43.319 --> 00:02:48.802
 It takes any three students, and only then looks for a high CGPA among those three.
 
 49
-00:02:49.762 --> 00:02:51.167
+00:02:49.182 --> 00:02:50.587
 A different, wrong answer.
 
 50
-00:02:52.017 --> 00:02:53.328
+00:02:51.437 --> 00:02:52.748
 So put match first.
 
 51
-00:02:53.708 --> 00:02:57.841
+00:02:53.128 --> 00:02:57.261
 It is right more often, it shrinks the data early, and match at the
 
 52
-00:02:57.841 --> 00:03:01.233
+00:02:57.261 --> 00:03:00.653
 very start is the only place where it can use an index.
 
 53
-00:03:03.350 --> 00:03:05.974
+00:03:02.770 --> 00:03:05.394
 Let's run the pipeline, and follow it stage by
 
 54
-00:03:05.974 --> 00:03:06.365
+00:03:05.394 --> 00:03:05.785
 stage.
 
 55
-00:03:07.265 --> 00:03:09.561
+00:03:06.685 --> 00:03:08.981
 Twelve student documents go in.
 
 56
-00:03:09.561 --> 00:03:12.646
+00:03:08.981 --> 00:03:12.066
 Line two, match, keeps a CGPA above seven.
 
 57
-00:03:12.646 --> 00:03:15.731
+00:03:12.066 --> 00:03:15.151
 Priya has exactly seven, so she stays out.
 
 58
-00:03:15.731 --> 00:03:17.597
+00:03:15.151 --> 00:03:17.017
 Eight documents come out.
 
 59
-00:03:18.497 --> 00:03:21.862
+00:03:17.917 --> 00:03:21.282
 Line three, group. The underscore id is dollar
 
 60
-00:03:21.862 --> 00:03:25.443
+00:03:21.282 --> 00:03:24.863
 city, so there is one new document for each city,
 
 61
-00:03:25.443 --> 00:03:28.235
+00:03:24.863 --> 00:03:27.655
 and sum one adds one for each student.
 
 62
-00:03:28.235 --> 00:03:31.171
+00:03:27.655 --> 00:03:30.591
 Four documents come out. Mangaluru four,
 
 63
-00:03:31.171 --> 00:03:33.821
+00:03:30.591 --> 00:03:33.241
 Kochi two, Mysuru one, and Pune one.
 
 64
-00:03:34.721 --> 00:03:37.548
+00:03:34.141 --> 00:03:36.968
 Line four sorts by n, largest first,
 
 65
-00:03:37.548 --> 00:03:40.681
+00:03:36.968 --> 00:03:40.101
 and line five keeps two. Mangaluru four,
 
 66
-00:03:40.681 --> 00:03:44.731
+00:03:40.101 --> 00:03:44.151
 and Kochi two. The SQL query on MariaDB gave exactly
 
 67
-00:03:44.731 --> 00:03:46.183
+00:03:44.151 --> 00:03:45.603
 the same two rows.
 
 68
-00:03:47.283 --> 00:03:49.541
+00:03:46.703 --> 00:03:48.961
 Now, what if we forget the dollar sign,
 
 69
-00:03:49.541 --> 00:03:51.685
+00:03:48.961 --> 00:03:51.105
 and write city in quotes, without it?
 
 70
-00:03:51.685 --> 00:03:52.645
+00:03:51.105 --> 00:03:52.065
 Pause and think.
 
 71
-00:03:57.245 --> 00:03:59.377
+00:03:56.665 --> 00:03:58.797
 Every student lands in one group,
 
 72
-00:03:59.377 --> 00:04:01.698
+00:03:58.797 --> 00:04:01.118
 called city, with a count of twelve.
 
 73
-00:04:01.698 --> 00:04:04.457
+00:04:01.118 --> 00:04:03.877
 Without the dollar sign, it is just a word,
 
 74
-00:04:04.457 --> 00:04:05.273
+00:04:03.877 --> 00:04:04.693
 not a field.
 
 75
-00:04:06.573 --> 00:04:08.649
+00:04:05.993 --> 00:04:08.069
 Now, let's go one level deeper.
 
 76
-00:04:09.549 --> 00:04:12.012
+00:04:08.969 --> 00:04:11.432
 Order changes the answer, measured.
 
 77
-00:04:12.012 --> 00:04:14.064
+00:04:11.432 --> 00:04:13.484
 Limit three first takes Asha,
 
 78
-00:04:14.064 --> 00:04:16.938
+00:04:13.484 --> 00:04:16.358
 Ravi and Meera. All three pass the match,
 
 79
-00:04:16.938 --> 00:04:19.607
+00:04:16.358 --> 00:04:19.027
 so the result is Mangaluru with three.
 
 80
-00:04:19.607 --> 00:04:22.480
+00:04:19.027 --> 00:04:21.900
 The right answer was Mangaluru with four,
 
 81
-00:04:22.480 --> 00:04:23.849
+00:04:21.900 --> 00:04:23.269
 and Kochi with two.
 
 82
-00:04:25.149 --> 00:04:27.214
+00:04:24.569 --> 00:04:26.634
 Match after group is HAVING.
 
 83
-00:04:27.214 --> 00:04:29.849
+00:04:26.634 --> 00:04:29.269
 Group by city with the average CGPA,
 
 84
-00:04:29.849 --> 00:04:32.341
+00:04:29.269 --> 00:04:31.761
 then match an average above eight.
 
 85
-00:04:32.341 --> 00:04:35.332
+00:04:31.761 --> 00:04:34.752
 Mangaluru, with eight point two two five,
 
 86
-00:04:35.332 --> 00:04:37.682
+00:04:34.752 --> 00:04:37.102
 and Pune, with eight point four.
 
 87
-00:04:37.682 --> 00:04:40.460
+00:04:37.102 --> 00:04:39.880
 The only student in Udupi has no CGPA,
 
 88
-00:04:40.460 --> 00:04:43.878
+00:04:39.880 --> 00:04:43.298
 so its average is null, and null is never above
 
 89
-00:04:43.878 --> 00:04:44.377
+00:04:43.298 --> 00:04:43.797
 eight.
 
 90
-00:04:45.677 --> 00:04:48.996
+00:04:45.097 --> 00:04:48.416
 Unwind, measured. Two orders hold three items
 
 91
-00:04:48.996 --> 00:04:52.533
+00:04:48.416 --> 00:04:51.953
 between them, so unwind turns two documents into
 
 92
-00:04:52.533 --> 00:04:55.347
+00:04:51.953 --> 00:04:54.767
 three. Then group by each item's name,
 
 93
-00:04:55.347 --> 00:04:57.512
+00:04:54.767 --> 00:04:56.932
 and sum quantity times price.
 
 94
-00:04:57.512 --> 00:05:00.111
+00:04:56.932 --> 00:04:59.531
 Book, two hundred and fifty rupees.
 
 95
-00:05:00.111 --> 00:05:02.131
+00:04:59.531 --> 00:05:01.551
 Pen, one hundred and forty.
 
 96
-00:05:03.431 --> 00:05:06.275
+00:05:02.851 --> 00:05:05.695
 Now, two questions that interviewers love to ask.
 
 97
-00:05:07.175 --> 00:05:10.238
+00:05:06.595 --> 00:05:09.658
 First. For each city, show the student with the
 
 98
-00:05:10.238 --> 00:05:12.217
+00:05:09.658 --> 00:05:11.637
 highest CGPA. Pause and think.
 
 99
-00:05:16.817 --> 00:05:19.756
+00:05:16.237 --> 00:05:19.176
 Match, then sort by CGPA, highest first.
 
 100
-00:05:19.756 --> 00:05:22.981
+00:05:19.176 --> 00:05:22.401
 Then group by city, and take the first name.
 
 101
-00:05:22.981 --> 00:05:25.634
+00:05:22.401 --> 00:05:25.054
 Because the documents arrive sorted,
 
 102
-00:05:25.634 --> 00:05:28.931
+00:05:25.054 --> 00:05:28.351
 first is the top student. Meera in Mangaluru,
 
 103
-00:05:28.931 --> 00:05:31.153
+00:05:28.351 --> 00:05:30.573
 Divya in Pune, Farah in Kochi,
 
 104
-00:05:31.153 --> 00:05:32.802
+00:05:30.573 --> 00:05:32.222
 and Karthik in Mysuru.
 
 105
-00:05:34.102 --> 00:05:36.743
+00:05:33.522 --> 00:05:36.163
 Second. What is the difference between project
 
 106
-00:05:36.743 --> 00:05:38.205
+00:05:36.163 --> 00:05:37.625
 and set? Pause and think.
 
 107
-00:05:42.805 --> 00:05:45.686
+00:05:42.225 --> 00:05:45.106
 Project keeps only the fields you list.
 
 108
-00:05:45.686 --> 00:05:48.999
+00:05:45.106 --> 00:05:48.419
 Set adds a new field, and keeps all the rest.
 
 109
-00:05:48.999 --> 00:05:52.456
+00:05:48.419 --> 00:05:51.876
 With project, Asha came back with only her name
 
 110
-00:05:52.456 --> 00:05:55.698
+00:05:51.876 --> 00:05:55.118
 and CGPA. With set, we added her percentage,
 
 111
-00:05:55.698 --> 00:05:57.714
+00:05:55.118 --> 00:05:57.134
 CGPA times nine point five,
 
 112
-00:05:57.714 --> 00:06:00.091
+00:05:57.134 --> 00:05:59.511
 which is eighty one point seven.
 
 113
-00:06:01.924 --> 00:06:02.953
+00:06:01.344 --> 00:06:02.373
 Let's recap.
 
 114
-00:06:03.803 --> 00:06:06.779
+00:06:03.223 --> 00:06:06.199
 An aggregation pipeline is a list of stages.
 
 115
-00:06:07.159 --> 00:06:09.199
+00:06:06.579 --> 00:06:08.619
 Documents flow through them in order.
 
 116
-00:06:09.579 --> 00:06:12.939
+00:06:08.999 --> 00:06:12.359
 Match filters, group groups, sort sorts, and limit cuts.
 
 117
-00:06:13.319 --> 00:06:15.901
+00:06:12.739 --> 00:06:15.321
 A dollar sign means the value of a field.
 
 118
-00:06:16.281 --> 00:06:17.661
+00:06:15.701 --> 00:06:17.081
 And match goes first.
 
 119
-00:06:19.511 --> 00:06:20.360
+00:06:18.931 --> 00:06:19.780
 Quick check.
 
 120
-00:06:20.740 --> 00:06:24.238
+00:06:20.160 --> 00:06:23.658
 A pipeline starts with sort, then limit five, then match.
 
 121
-00:06:24.618 --> 00:06:25.814
+00:06:24.038 --> 00:06:25.234
 What is wrong with it?
 
 122
-00:06:31.664 --> 00:06:36.186
+00:06:31.084 --> 00:06:35.606
 The match comes last, so it only filters the five documents that are left.
 
 123
-00:06:36.566 --> 00:06:40.748
+00:06:35.986 --> 00:06:40.168
 Put match first, so that it filters everything, and can use an index.
 
 124
-00:06:42.391 --> 00:06:43.891
+00:06:41.811 --> 00:06:43.311
 Remember just one thing.
 
 125
-00:06:44.591 --> 00:06:45.707
+00:06:44.011 --> 00:06:45.127
 Put match first.
 
 126
-00:06:47.414 --> 00:06:48.779
+00:06:46.834 --> 00:06:48.199
 Now try it yourself.
 
 127
-00:06:49.159 --> 00:06:53.916
+00:06:48.579 --> 00:06:53.336
 Open the step called A line of stages, in Baori, and run the examples.
 
 128
-00:06:54.296 --> 00:06:56.414
+00:06:53.716 --> 00:06:55.834
 Running them yourself is how it sticks.
 
 129
-00:06:57.864 --> 00:07:01.619
+00:06:57.284 --> 00:07:01.039
 Then test yourself on forty two practice problems, with hints.
 
 130
-00:07:01.999 --> 00:07:04.261
+00:07:01.419 --> 00:07:03.681
 And a few minutes a day keeps your well full.
 
 131
-00:07:05.611 --> 00:07:06.891
+00:07:05.031 --> 00:07:06.311
 Thanks for watching!
 
 132
-00:07:07.271 --> 00:07:13.031
+00:07:06.691 --> 00:07:12.451
 Learn databases, from your first table to the engine underneath, for free, on Baori.
 
 133
-00:07:13.411 --> 00:07:15.199
+00:07:12.831 --> 00:07:14.619
 The link is in the description.
 
