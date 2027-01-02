@@ -8,6 +8,7 @@ import { Active, Blocks } from '@/ui/blocks'
 import { type Lab, Live, useLab } from '@/ui/lab'
 import { flat, key, useTitle } from '@/ui/frame'
 import NotFound from './NotFound'
+import { videoFor } from '@/content/videos'
 
 export default function Step() {
   const { level, step } = useParams(), k = `${level}/${step}`, i = flat.findIndex((x) => x.k === k), here = flat[i]
@@ -39,6 +40,7 @@ function Open({ k, i, l }: { k: string; i: number; l: Lesson }) {
         <div className="crumb"><Link to={`/map#${level.slug}`}>Level {level.n}: {level.title}</Link><nav className="treads" aria-label="Steps in this level">{level.steps.map((x) => { const kk = key(level, x); return <Link key={kk} to={`/step/${kk}`} title={x.title} aria-label={x.title} aria-current={kk === k ? 'step' : undefined} className={kk === k ? 'now' : p.steps[kk] ? 'done' : ''} style={{ '--h': `${8 + level.steps.indexOf(x) * 1.6}px` } as never} /> })}</nav></div>
         <h1>{l.title}</h1>
         {l.blurb && <p className="lede">{l.blurb}</p>}
+        <Watch k={k} />
         <Active.Provider value={mark}><Blocks blocks={l.blocks} lab={live ? lab : null} world={l.world} setup={l.setup} db={l.db} lesson={k} /></Active.Provider>
         <div className="slab" style={{ marginTop: 40, maxWidth: 860 }}>
           <h2>{p.steps[k] ? 'You have been here' : 'End of this step'}</h2>
@@ -48,5 +50,19 @@ function Open({ k, i, l }: { k: string; i: number; l: Lesson }) {
       </article>
       {panel && <aside className="side" aria-label="Live data"><div className="row between" style={{ marginBottom: 8 }}><h2 style={{ fontSize: '1.15rem', margin: 0 }}>{l.db === 'mongo' ? 'Collections right now' : 'Tables right now'}</h2><button className="link" onClick={() => { shown.reset() }}>Reset</button></div><Live lab={shown} focus={focus} /></aside>}
     </div>
+  )
+}
+// The step's video lesson, when its YouTube link is set in video-lectures/youtube-links.json.
+function Watch({ k }: { k: string }) {
+  const v = videoFor(k)
+  if (!v) return null
+  return (
+    <aside className="watch" aria-label="Video lesson">
+      <div><h2>Watch it first</h2><p>The idea drawn simply, the query run for real, then interview questions. It opens on YouTube.</p></div>
+      <div className="row">
+        {v.long && <a className="btn" href={`https://www.youtube.com/watch?v=${v.long}`} target="_blank" rel="noreferrer">Watch the video lesson</a>}
+        {v.short && <a className={v.long ? 'link' : 'btn'} href={`https://www.youtube.com/shorts/${v.short}`} target="_blank" rel="noreferrer">Watch the 60-second Short</a>}
+      </div>
+    </aside>
   )
 }

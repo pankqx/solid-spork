@@ -1,0 +1,106 @@
+{
+  "_how": "Paste each YouTube link into long and short. Leave a field empty and that video stays hidden on the site. Any youtube.com or youtu.be link works.",
+  "01-order-of-work": {
+    "title": "SQL Order of Execution: why WHERE can't see your alias",
+    "lesson": "asking/order-of-work",
+    "long": "",
+    "short": ""
+  },
+  "02-keys": {
+    "title": "Primary Key vs Foreign Key in SQL, explained with lockers",
+    "lesson": "building/foreign-keys",
+    "long": "",
+    "short": ""
+  },
+  "03-joins": {
+    "title": "INNER JOIN vs LEFT JOIN",
+    "lesson": "joining/left-join",
+    "long": "",
+    "short": ""
+  },
+  "04-group-by-having": {
+    "title": "GROUP BY and HAVING in SQL: WHERE vs HAVING, finally clear",
+    "lesson": "gathering/having",
+    "long": "",
+    "short": ""
+  },
+  "05-window-functions": {
+    "title": "SQL Window Functions explained: OVER, PARTITION BY, RANK",
+    "lesson": "nesting/window-functions",
+    "long": "",
+    "short": ""
+  },
+  "06-normalization": {
+    "title": "Database Normalization: 1NF, 2NF, 3NF",
+    "lesson": "designing/first-and-second",
+    "long": "",
+    "short": ""
+  },
+  "07-b-plus-tree": {
+    "title": "How a Database Index Works: the B+ Tree",
+    "lesson": "speed/b-plus-tree",
+    "long": "",
+    "short": ""
+  },
+  "08-composite-index": {
+    "title": "Composite Index in SQL: the leftmost prefix rule, explained",
+    "lesson": "speed/composite",
+    "long": "",
+    "short": ""
+  },
+  "09-acid": {
+    "title": "Transactions and ACID",
+    "lesson": "many/all-or-nothing",
+    "long": "",
+    "short": ""
+  },
+  "10-isolation-levels": {
+    "title": "Isolation Levels explained: dirty reads, phantoms, snapshots",
+    "lesson": "many/isolation-levels",
+    "long": "",
+    "short": ""
+  },
+  "11-deadlocks": {
+    "title": "Database Deadlocks explained: two trucks, one-lane road",
+    "lesson": "many/deadlocks",
+    "long": "",
+    "short": ""
+  },
+  "12-documents": {
+    "title": "MongoDB documents vs SQL tables: when to embed, when to link",
+    "lesson": "documents/embed-or-link",
+    "long": "",
+    "short": ""
+  },
+  "13-aggregation-pipeline": {
+    "title": "MongoDB aggregation pipeline: $match, $group, $sort, $limit",
+    "lesson": "pipelines/first-pipeline",
+    "long": "",
+    "short": ""
+  },
+  "14-null": {
+    "title": "Why does WHERE city <> 'Mangaluru' lose a row?",
+    "lesson": "asking/null",
+    "short": ""
+  },
+  "15-explain": {
+    "title": "Slow SQL query? Put one word in front of it",
+    "lesson": "speed/explain",
+    "short": ""
+  },
+  "16-covering-index": {
+    "title": "The fastest query never touches the table",
+    "lesson": "speed/covering",
+    "short": ""
+  },
+  "17-crash-recovery": {
+    "title": "You commit, the power goes out. Is your data safe?",
+    "lesson": "water/surviving-a-crash",
+    "short": ""
+  },
+  "18-cap": {
+    "title": "CAP theorem is not pick two of three",
+    "lesson": "water/cap",
+    "short": ""
+  }
+}

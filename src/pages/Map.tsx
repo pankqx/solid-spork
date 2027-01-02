@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { videoFor } from '@/content/videos'
 import course from 'virtual:course'
 import { useProgress } from '@/store/progress'
 import { levelStyle } from '@/ui/art'
@@ -17,7 +18,7 @@ export default function CourseMap() {
             <section key={l.slug} id={l.slug} className="level" style={levelStyle(l.n)} aria-labelledby={`h-${l.slug}`}>
               <div className="inner">
                 <div className="what"><div className="no num">Level {l.n}{n ? `, ${n} of ${l.steps.length} done` : ''}</div><h2 id={`h-${l.slug}`}>{l.title}</h2><p>{l.about}</p></div>
-                <ol className={`flight${up ? ' up' : ''}`} style={{ '--r': row } as never}>{l.steps.map((s, i) => { const at = key(l, s), d = !!p.steps[at]; return <li key={at}><Link to={`/step/${at}`} className={d ? 'done' : next?.k === at ? 'next' : ''} style={{ '--i': i, '--j': i % row } as never} lang="en">{s.title}<small>{d ? 'Done' : next?.k === at ? 'You are here' : `${s.minutes} min`}</small></Link></li> })}</ol>
+                <ol className={`flight${up ? ' up' : ''}`} style={{ '--r': row } as never}>{l.steps.map((s, i) => { const at = key(l, s), d = !!p.steps[at]; return <li key={at}><Link to={`/step/${at}`} className={d ? 'done' : next?.k === at ? 'next' : ''} style={{ '--i': i, '--j': i % row } as never} lang="en">{s.title}<small>{d ? 'Done' : next?.k === at ? 'You are here' : `${s.minutes} min`}{videoFor(at) ? ', video' : ''}</small></Link></li> })}</ol>
               </div>
             </section>
           )

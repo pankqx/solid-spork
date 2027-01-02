@@ -27,3 +27,7 @@ Each video has its own place, colours, layout, hook and thumbnail, in a flat sty
 | 16 | Covering Index | - | [short](16-covering-index/covering-index-short.mp4) | [thumbnail](16-covering-index/covering-index-thumbnail.jpg) |
 | 17 | Crash Recovery | - | [short](17-crash-recovery/crash-recovery-short.mp4) | [thumbnail](17-crash-recovery/crash-recovery-thumbnail.jpg) |
 | 18 | CAP Theorem | - | [short](18-cap/cap-short.mp4) | [thumbnail](18-cap/cap-thumbnail.jpg) |
+
+## YouTube links
+
+Once a video is on YouTube, put its link in [`../youtube-links.json`](../youtube-links.json): `long` for the long video, `short` for the Short. The step named in `lesson` then shows "Watch it first" with a button that opens the video on YouTube, and the map adds "video" under that step. An empty link stays hidden. Any youtube.com, youtu.be or Shorts link works. The video opens on YouTube rather than inside the page, because Baori's content security policy allows no outside requests.

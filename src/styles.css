@@ -144,3 +144,8 @@ main > .hero.hero { align-items: flex-end; padding-bottom: 9vh; } .hero h1 { fon
 .static { max-width: 68ch; margin: 0 auto; padding: 24px 20px 80px }
 .static pre { background: var(--panel, #2a1030); color: #f6e6ee; padding: 14px; overflow-x: auto }
 .static a { margin-right: 10px }
+
+/* the video lesson of a step, when its YouTube link is set */
+.watch { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: center; max-width: 860px; margin: 0 0 28px; padding: clamp(14px, 2vw, 20px) clamp(16px, 2.2vw, 24px); background: var(--slab); box-shadow: inset 4px 0 0 var(--rani); clip-path: var(--notch); }
+.watch h2 { font-size: 1.15rem; margin: 0 0 0.2em; } .watch p { margin: 0; }
+@media (max-width: 700px) { .watch { grid-template-columns: minmax(0, 1fr); } }
