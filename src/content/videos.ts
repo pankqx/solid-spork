@@ -1,8 +1,8 @@
-// Video lessons on YouTube. The links live in video-lectures/youtube-links.json, one entry per video folder.
+// Video lessons on YouTube. The links live in src/youtube-links.json, one entry per video folder.
 // Fill in "long" and "short" there and the matching step shows a link to the video. An empty link stays hidden.
 // Baori makes no outside requests (see the content security policy), so the video opens on YouTube
 // in a new tab instead of playing inside the page.
-import links from '../../video-lectures/youtube-links.json'
+import links from '../youtube-links.json'
 
 export interface Video { title: string; long: string | null; short: string | null }
 

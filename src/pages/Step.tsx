@@ -52,7 +52,7 @@ function Open({ k, i, l }: { k: string; i: number; l: Lesson }) {
     </div>
   )
 }
-// The step's video lesson, when its YouTube link is set in video-lectures/youtube-links.json.
+// The step's video lesson, when its YouTube link is set in src/youtube-links.json.
 function Watch({ k }: { k: string }) {
   const v = videoFor(k)
   if (!v) return null

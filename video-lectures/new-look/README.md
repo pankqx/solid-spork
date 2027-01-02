@@ -30,4 +30,4 @@ Each video has its own place, colours, layout, hook and thumbnail, in a flat sty
 
 ## YouTube links
 
-Once a video is on YouTube, put its link in [`../youtube-links.json`](../youtube-links.json): `long` for the long video, `short` for the Short. The step named in `lesson` then shows "Watch it first" with a button that opens the video on YouTube, and the map adds "video" under that step. An empty link stays hidden. Any youtube.com, youtu.be or Shorts link works. The video opens on YouTube rather than inside the page, because Baori's content security policy allows no outside requests.
+Once a video is on YouTube, put its link in [`src/youtube-links.json`](../../src/youtube-links.json): `long` for the long video, `short` for the Short. The step named in `lesson` then shows "Watch it first" with a button that opens the video on YouTube, and the map adds "video" under that step. An empty link stays hidden. Any youtube.com, youtu.be or Shorts link works. The video opens on YouTube rather than inside the page, because Baori's content security policy allows no outside requests.
